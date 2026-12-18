@@ -122,7 +122,7 @@ reviewSubmitUrl: "http://pf.kakao.com/_aWxmxmX",
 
 ## 5. GitHub Pages 로 올리기 (배포)
 
-1. GitHub에 `Beaksul-Jang/bs-studio` 저장소가 있고 Pickle(GitHub 연결)에 공유돼 있으면, 이 폴더를 그대로 푸시하면 돼요.
+1. GitHub에 `Beaksul-Jang/bs-studio` 저장소가 있고 Pickle(GitHub 연결)에 공유돼 있으면, 이 폴더에서 `bash deploy.sh` 를 실행하면 커밋·푸시·Pages 활성화를 한 번에 해요. (직접 `git push` 해도 돼요.)
 2. 저장소 **Settings → Pages → Build and deployment**
    - Source: `Deploy from a branch`
    - Branch: `main` / `/ (root)` → **Save**

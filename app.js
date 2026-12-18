@@ -54,6 +54,7 @@
     var h = D.hero || {};
     var img = $("#heroImage");
     if (img && h.image) { img.src = h.image; img.alt = h.imageAlt || ""; }
+    var hb = $("#heroBrand"); if (hb) hb.textContent = (D.brand && D.brand.name) || "";
     var eb = $("#heroEyebrow"); if (eb) eb.textContent = h.eyebrow || "";
     var t = $("#heroTitle"); if (t) t.textContent = h.title || "";
     var d = $("#heroDesc"); if (d) d.textContent = h.description || "";

@@ -245,6 +245,24 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .hero-content > * { max-width: 680px; }
 
+.hero-brand {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.12rem;
+  letter-spacing: 0.26em;
+  color: #fff;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.3);
+}
+.hero-brand::after {
+  content: "";
+  width: 46px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.55);
+}
 .hero-eyebrow {
   font-size: 0.78rem;
   letter-spacing: 0.16em;
@@ -915,6 +933,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 
   .hero { min-height: 560px; }
   .hero-content { padding-left: 22px; padding-right: 22px; }
+  .hero-brand { font-size: 1rem; letter-spacing: 0.24em; margin-bottom: 12px; gap: 10px; }
+  .hero-brand::after { width: 30px; }
   .hero-eyebrow { font-size: 0.7rem; letter-spacing: 0.07em; gap: 8px; line-height: 1.6; margin-bottom: 16px; }
   .hero-eyebrow::before { width: 18px; }
   .hero-title { font-size: clamp(2.1rem, 10.5vw, 2.7rem); }
