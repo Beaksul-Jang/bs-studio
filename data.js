@@ -10,6 +10,9 @@
         { src: "images/wedding-01.jpg", category: "커플", caption: "캡션 글" },
         · category 는 "커플" / "홈스냅" / "개인프로필" / "맞춤 스냅" 중 하나
         · 첫 사진(hero)은 맨 위 큰 배경 사진이에요.
+        · 아직 사진이 없는 분류는 galleryPlaceholders 의
+          "여러분의 추억으로 채워집니다" 카드가 대신 보여요.
+          그 분류에 사진을 한 장이라도 넣으면 플레이스홀더는 자동으로 사라져요.
    ▶ 후기 추가하기 → 아래 reviews 목록
      · 실제 후기는 sample: false 로 넣으면 "예시 후기" 표시가 사라져요.
    ▶ 후기 받기 · 외부 연동 → 아래 reviewStorageKey / reviewEndpointUrl / reviewSubmitUrl
@@ -57,15 +60,40 @@ window.SITE_DATA = {
 
   /* ---------- 포트폴리오 갤러리 ----------
      category: "커플" | "홈스냅" | "개인프로필" | "맞춤 스냅"
-     ※ 지금 사진은 분위기용 샘플 이미지(AI 생성)예요. 실제 촬영 사진으로 교체해 주세요. */
+     · 실제 촬영 사진을 여기에 한 줄씩 추가해요.
+     · 지금은 개인프로필 샘플 이미지(AI 생성) 1장만 들어 있어요.
+       (hero 배경은 hero.image 에 따로 들어 있어요.)
+     · 사진이 없는 분류(커플 · 홈스냅 · 맞춤 스냅)는 아래 galleryPlaceholders 카드가 대신 보여요. */
   gallery: [
-    { src: "images/couple-1.jpg", category: "커플", caption: "가을 오후, 웃음이 번지는 순간" },
-    { src: "images/couple-2.jpg", category: "커플", caption: "노을 아래 둘만의 시간" },
-    { src: "images/home-1.jpg", category: "홈스냅", caption: "우리 집 가장 따뜻한 아침" },
     { src: "images/profile-1.jpg", category: "개인프로필", caption: "카페 창가, 나다운 90분" },
-    { src: "images/custom-1.jpg", category: "맞춤 스냅", caption: "졸업을 앞둔 다섯 명의 오후" },
-    { src: "images/hero.jpg", category: "커플", caption: "강바람 부는 은빛 억새길" },
   ],
+
+  /* ---------- 사진이 아직 없는 분류의 플레이스홀더 카드 ----------
+     · gallery 에 그 분류의 사진을 한 장이라도 넣으면 플레이스홀더는 자동으로 사라져요.
+     · label: 카드 맨 위 작은 분류 라벨
+     · title: 가운데 큰 문구 / text: 그 아래 작은 문구
+     · cta: 카드 아래 링크 문구 (누르면 아래 촬영 상품 섹션으로 이동해요)
+     · 분류 이름을 키로 써요. ("커플" · "홈스냅" · "맞춤 스냅") */
+  galleryPlaceholders: {
+    "커플": {
+      label: "커플 스냅",
+      title: "여러분의 추억으로 채워집니다",
+      text: "곧 실제 촬영 사진으로 채워질 예정이에요",
+      cta: "커플 스냅 상품 보기",
+    },
+    "홈스냅": {
+      label: "홈 스냅",
+      title: "여러분의 추억으로 채워집니다",
+      text: "곧 실제 촬영 사진으로 채워질 예정이에요",
+      cta: "홈 스냅 상품 보기",
+    },
+    "맞춤 스냅": {
+      label: "맞춤 스냅",
+      title: "여러분의 추억으로 채워집니다",
+      text: "곧 실제 촬영 사진으로 채워질 예정이에요",
+      cta: "맞춤 스냅 상품 보기",
+    },
+  },
 
   /* ---------- 촬영 상품 5종 ----------
      ※ 가격·시간·제공 내역은 2026-12-18 픽스픽스 예약 페이지(bs-studio.pixpics.io)에

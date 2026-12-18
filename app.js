@@ -96,24 +96,139 @@
 
   /* ------------------------------------------------------------------
      포트폴리오 갤러리 + 라이트박스
+     · 실제 사진(data.js 의 gallery)과
+       아직 사진이 없는 분류의 플레이스홀더 카드(data.js 의 galleryPlaceholders)를
+       한 화면에 같이 그려요.
+     · 플레이스홀더 카드는 라이트박스 대상이 아니고, 누르면 촬영 상품(#products)으로 이동해요.
      ------------------------------------------------------------------ */
-  var galleryItems = [];       // data.js 의 gallery
-  var visibleItems = [];       // 현재 탭에서 보이는 사진
+  var galleryItems = [];       // data.js 의 gallery (실제 사진)
+  var galleryCards = [];       // 화면에 그리는 카드 (사진 카드 + 플레이스홀더 카드)
+  var visibleCards = [];       // 현재 탭에서 보이는 카드 index (galleryCards 기준)
+  var visiblePhotos = [];      // 현재 탭에서 보이는 사진 카드 index (라이트박스용)
   var activeCategory = "전체";
   var lightboxIndex = 0;
   var lastFocused = null;
 
   var CATEGORY_ORDER = ["전체", "커플", "홈스냅", "개인프로필", "맞춤 스냅"];
+  var PLACEHOLDER_LABELS = {
+    "커플": "커플 스냅",
+    "홈스냅": "홈 스냅",
+    "개인프로필": "개인 프로필",
+    "맞춤 스냅": "맞춤 스냅",
+  };
+  var PLACEHOLDER_DEFAULT = {
+    title: "여러분의 추억으로 채워집니다",
+    text: "곧 실제 촬영 사진으로 채워질 예정이에요",
+    cta: "촬영 상품 보러 가기",
+  };
+  var PLACEHOLDER_ICON =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.2a1.5 1.5 0 0 0 1.3-.7l.6-1a1.5 1.5 0 0 1 1.3-.7h2.2a1.5 1.5 0 0 1 1.3.7l.6 1a1.5 1.5 0 0 0 1.3.7h1.2A2.5 2.5 0 0 1 21 8.5v9A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5z"/>' +
+    '<circle cx="12" cy="13" r="3.5"/>' +
+    "</svg>";
+
+  function buildGalleryCards() {
+    galleryItems = (D.gallery || []).filter(function (g) { return g && g.src; });
+    galleryCards = galleryItems.map(function (g) {
+      return { type: "photo", category: g.category || "", photo: g };
+    });
+
+    var placeholders = D.galleryPlaceholders || {};
+    var categoriesWithPhotos = {};
+    galleryItems.forEach(function (g) {
+      if (g.category) categoriesWithPhotos[g.category] = true;
+    });
+
+    // 기본 분류 순서 → 그 밖에 설정에 추가된 분류 순서로 플레이스홀더 카드 만들기
+    var order = CATEGORY_ORDER.filter(function (c) { return c !== "전체"; });
+    Object.keys(placeholders).forEach(function (c) {
+      if (order.indexOf(c) === -1) order.push(c);
+    });
+    order.forEach(function (cat) {
+      if (categoriesWithPhotos[cat]) return;   // 사진이 한 장이라도 있으면 플레이스홀더는 숨겨요
+      var p = placeholders[cat];
+      if (!p) return;
+      if (typeof p === "string") p = { title: p };
+      galleryCards.push({
+        type: "placeholder",
+        category: cat,
+        label: p.label || PLACEHOLDER_LABELS[cat] || cat,
+        title: p.title || PLACEHOLDER_DEFAULT.title,
+        text: p.text || PLACEHOLDER_DEFAULT.text,
+        cta: p.cta || PLACEHOLDER_DEFAULT.cta,
+      });
+    });
+  }
+
+  function buildPhotoCard(g, i) {
+    var btn = el("button", "gallery-item");
+    btn.type = "button";
+    btn.dataset.category = g.category || "";
+    btn.dataset.index = String(i);
+    btn.dataset.kind = "photo";
+    btn.setAttribute("aria-label", (g.caption || g.category || "사진") + " 크게 보기");
+    var img = el("img");
+    img.src = g.src;
+    img.alt = g.caption || g.category || "백설 사진공방 샘플 사진";
+    img.loading = "lazy";
+    img.decoding = "async";
+    btn.appendChild(img);
+    var cap = el("span", "gallery-caption");
+    cap.appendChild(el("span", "gallery-cat", g.category || ""));
+    cap.appendChild(el("span", "gallery-cap-text", g.caption || ""));
+    btn.appendChild(cap);
+    btn.addEventListener("click", function () {
+      var vi = visiblePhotos.indexOf(i);
+      if (vi >= 0) openLightbox(vi);
+    });
+    return btn;
+  }
+
+  function buildPlaceholderCard(card, i) {
+    var link = el("a", "gallery-item gallery-placeholder");
+    link.href = "#products";
+    link.dataset.category = card.category || "";
+    link.dataset.index = String(i);
+    link.dataset.kind = "placeholder";
+    link.setAttribute("aria-label",
+      card.label + " 사진 자리. " + card.title + ". " + card.text + ". 누르면 " + card.cta);
+
+    var inner = el("span", "placeholder-inner");
+    var icon = el("span", "placeholder-icon");
+    icon.setAttribute("aria-hidden", "true");
+    icon.innerHTML = PLACEHOLDER_ICON;
+    inner.appendChild(icon);
+
+    inner.appendChild(el("span", "placeholder-label", card.label));
+    inner.appendChild(el("span", "placeholder-title", card.title));
+    inner.appendChild(el("span", "placeholder-text", card.text));
+
+    var cta = el("span", "placeholder-cta");
+    cta.appendChild(document.createTextNode(card.cta));
+    var arrow = el("span", "placeholder-arrow", "→");
+    arrow.setAttribute("aria-hidden", "true");
+    cta.appendChild(arrow);
+    inner.appendChild(cta);
+
+    link.appendChild(inner);
+    return link;
+  }
 
   function renderGallery() {
-    galleryItems = (D.gallery || []).filter(function (g) { return g && g.src; });
+    buildGalleryCards();
     var tabsBox = $("#galleryTabs");
     var grid = $("#galleryGrid");
     if (!tabsBox || !grid) return;
 
-    // 탭 목록: 기본 순서 + 데이터에 있는 기타 분류
-    var cats = CATEGORY_ORDER.filter(function (c) { return c === "전체" || galleryItems.some(function (g) { return g.category === c; }); });
-    galleryItems.forEach(function (g) { if (g.category && cats.indexOf(g.category) === -1) cats.push(g.category); });
+    // 탭 목록: 카드가 하나라도 있는 분류만 (기본 순서 → 그 밖의 분류)
+    var cats = CATEGORY_ORDER.filter(function (c) {
+      if (c === "전체") return galleryCards.length > 0;
+      return galleryCards.some(function (card) { return card.category === c; });
+    });
+    galleryCards.forEach(function (card) {
+      if (card.category && cats.indexOf(card.category) === -1) cats.push(card.category);
+    });
+    if (cats.indexOf(activeCategory) === -1) activeCategory = "전체";
 
     tabsBox.innerHTML = "";
     cats.forEach(function (cat) {
@@ -135,27 +250,10 @@
     });
 
     grid.innerHTML = "";
-    galleryItems.forEach(function (g, i) {
-      var btn = el("button", "gallery-item");
-      btn.type = "button";
-      btn.dataset.category = g.category || "";
-      btn.dataset.index = String(i);
-      btn.setAttribute("aria-label", (g.caption || g.category || "사진") + " 크게 보기");
-      var img = el("img");
-      img.src = g.src;
-      img.alt = g.caption || g.category || "백설 사진공방 샘플 사진";
-      img.loading = "lazy";
-      img.decoding = "async";
-      btn.appendChild(img);
-      var cap = el("span", "gallery-caption");
-      cap.appendChild(el("span", "gallery-cat", g.category || ""));
-      cap.appendChild(el("span", "gallery-cap-text", g.caption || ""));
-      btn.appendChild(cap);
-      btn.addEventListener("click", function () {
-        var vi = visibleItems.indexOf(i);
-        if (vi >= 0) openLightbox(vi);
-      });
-      grid.appendChild(btn);
+    galleryCards.forEach(function (card, i) {
+      grid.appendChild(card.type === "placeholder"
+        ? buildPlaceholderCard(card, i)
+        : buildPhotoCard(card.photo, i));
     });
 
     applyFilter();
@@ -164,21 +262,30 @@
   function applyFilter() {
     var grid = $("#galleryGrid");
     var empty = $("#galleryEmpty");
-    visibleItems = [];
-    $$(".gallery-item", grid).forEach(function (btn) {
-      var idx = Number(btn.dataset.index);
-      var show = activeCategory === "전체" || btn.dataset.category === activeCategory;
-      btn.hidden = !show;
-      if (show) visibleItems.push(idx);
+    visibleCards = [];
+    visiblePhotos = [];
+    $$(".gallery-item", grid).forEach(function (node) {
+      var idx = Number(node.dataset.index);
+      var card = galleryCards[idx];
+      var show = activeCategory === "전체" || (card && card.category === activeCategory);
+      node.hidden = !show;
+      if (show) {
+        visibleCards.push(idx);
+        if (card && card.type === "photo") visiblePhotos.push(idx);
+      }
     });
-    if (empty) empty.hidden = visibleItems.length > 0;
+    if (grid) {
+      grid.classList.toggle("is-single", visibleCards.length === 1);
+      grid.dataset.count = String(visibleCards.length);
+    }
+    if (empty) empty.hidden = visibleCards.length > 0;
   }
 
   var lightbox;
   function openLightbox(index) {
     lightbox = $("#lightbox");
-    if (!lightbox || !visibleItems.length) return;
-    lightboxIndex = (index + visibleItems.length) % visibleItems.length;
+    if (!lightbox || !visiblePhotos.length) return;
+    lightboxIndex = (index + visiblePhotos.length) % visiblePhotos.length;
     lastFocused = document.activeElement;
     lightbox.hidden = false;
     document.body.style.overflow = "hidden";
@@ -186,15 +293,16 @@
     $("#lightboxClose").focus();
   }
   function updateLightbox() {
-    var g = galleryItems[visibleItems[lightboxIndex]];
+    var card = galleryCards[visiblePhotos[lightboxIndex]];
+    var g = card && card.photo;
     if (!g) return;
     var img = $("#lightboxImage");
     img.src = g.src;
     img.alt = g.caption || g.category || "백설 사진공방 샘플 사진";
     $("#lightboxCategory").textContent = g.category || "";
     $("#lightboxCaption").textContent = g.caption || "";
-    $("#lightboxCount").textContent = (lightboxIndex + 1) + " / " + visibleItems.length;
-    var multi = visibleItems.length > 1;
+    $("#lightboxCount").textContent = (lightboxIndex + 1) + " / " + visiblePhotos.length;
+    var multi = visiblePhotos.length > 1;
     $("#lightboxPrev").hidden = !multi;
     $("#lightboxNext").hidden = !multi;
   }
@@ -205,8 +313,8 @@
     if (lastFocused && lastFocused.focus) lastFocused.focus();
   }
   function stepLightbox(dir) {
-    if (!lightbox || lightbox.hidden) return;
-    lightboxIndex = (lightboxIndex + dir + visibleItems.length) % visibleItems.length;
+    if (!lightbox || lightbox.hidden || !visiblePhotos.length) return;
+    lightboxIndex = (lightboxIndex + dir + visiblePhotos.length) % visiblePhotos.length;
     updateLightbox();
   }
 

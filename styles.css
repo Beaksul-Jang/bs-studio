@@ -438,21 +438,32 @@ ul { margin: 0; padding: 0; list-style: none; }
   color: var(--paper);
 }
 
-.gallery-grid { columns: 3; column-gap: 20px; }
+.gallery-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 20px;
+}
 .gallery-item {
   position: relative;
   display: block;
-  width: 100%;
-  margin: 0 0 20px;
+  flex: 1 1 250px;
+  max-width: 360px;
+  aspect-ratio: 3 / 4;
+  margin: 0;
   padding: 0;
   border: 0;
   border-radius: 14px;
   overflow: hidden;
   background: var(--paper-soft);
-  break-inside: avoid;
   cursor: zoom-in;
   text-align: left;
   animation: galleryIn 0.45s ease both;
+}
+.gallery-grid.is-single .gallery-item {
+  flex-basis: 420px;
+  max-width: 460px;
 }
 @keyframes galleryIn {
   from { opacity: 0; transform: translateY(10px); }
@@ -460,7 +471,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .gallery-item img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
   transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .gallery-item:hover img { transform: scale(1.045); }
@@ -501,6 +513,96 @@ ul { margin: 0; padding: 0; list-style: none; }
   .gallery-item::after { opacity: 1; }
   .gallery-caption { opacity: 1; transform: none; }
 }
+/* ---------- 플레이스홀더 카드 (사진이 아직 없는 분류) ---------- */
+.gallery-placeholder {
+  display: flex;
+  padding: 13px;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(120% 85% at 82% 0%, rgba(168, 92, 58, 0.13), transparent 58%),
+    linear-gradient(165deg, #FCF8F1 0%, #F2E8DA 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.65), var(--shadow-sm);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.gallery-placeholder::after { display: none; }
+.gallery-placeholder:hover, .gallery-placeholder:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--line-strong);
+  box-shadow: 0 16px 36px rgba(70, 45, 20, 0.13);
+}
+.placeholder-inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 12px;
+  border: 1px dashed rgba(168, 92, 58, 0.3);
+  border-radius: 10px;
+  text-align: center;
+}
+.placeholder-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(168, 92, 58, 0.22);
+  color: var(--accent);
+  transition: transform 0.35s ease, background-color 0.35s ease;
+}
+.placeholder-icon svg { width: 25px; height: 25px; }
+.gallery-placeholder:hover .placeholder-icon { transform: scale(1.06); background: #fff; }
+.placeholder-label {
+  margin-bottom: 10px;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--accent-dark);
+}
+.placeholder-title {
+  font-family: var(--serif);
+  font-size: clamp(1.05rem, 1.45vw, 1.28rem);
+  font-weight: 700;
+  line-height: 1.55;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.placeholder-text {
+  margin-top: 8px;
+  font-size: 0.78rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.placeholder-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 18px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(168, 92, 58, 0.3);
+  background: rgba(255, 255, 255, 0.55);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--accent-dark);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+.gallery-placeholder:hover .placeholder-cta,
+.gallery-placeholder:focus-visible .placeholder-cta {
+  background: var(--accent-soft);
+  border-color: rgba(168, 92, 58, 0.45);
+}
+.placeholder-arrow {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+.gallery-placeholder:hover .placeholder-arrow { transform: translateX(3px); }
+
 .gallery-empty { text-align: center; color: var(--muted); padding: 40px 0; font-size: 0.92rem; }
 
 /* ---------- 라이트박스 ---------- */
@@ -1060,8 +1162,9 @@ legend.review-label { margin-bottom: 7px; }
   .feature-item:nth-child(odd) { padding-left: 0; }
   .feature-item:nth-child(even) { padding-right: 0; padding-left: 16px; border-left: 1px solid var(--line); }
 
-  .gallery-grid { columns: 2; column-gap: 14px; }
-  .gallery-item { margin-bottom: 14px; border-radius: 12px; }
+  .gallery-grid { gap: 14px; }
+  .gallery-item { flex-basis: 220px; border-radius: 12px; }
+  .gallery-grid.is-single .gallery-item { flex-basis: 380px; max-width: 400px; }
 
   .guide-cta { flex-direction: column; align-items: flex-start; padding: 28px 24px; }
 
@@ -1088,7 +1191,8 @@ legend.review-label { margin-bottom: 7px; }
   .hero-actions .btn { flex: 1; padding: 15px 16px; }
   .hero-scroll { display: none; }
 
-  .gallery-grid { columns: 1; }
+  .gallery-item { flex: 1 1 100%; max-width: 400px; }
+  .gallery-grid.is-single .gallery-item { flex-basis: 100%; max-width: 400px; }
   .faq-q { font-size: 1rem; padding: 19px 2px; }
   .faq-a { padding-left: 2px; padding-right: 2px; }
   .faq-q-text { gap: 8px; }
