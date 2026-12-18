@@ -48,8 +48,8 @@ galleryPlaceholders: {
   "커플": {
     label: "커플 스냅",
     title: "여러분의 추억으로 채워집니다",
-    text: "곧 실제 촬영 사진으로 채워질 예정이에요",
-    cta: "커플 스냅 상품 보기",
+    text: "실제 촬영 사진이 준비되는 대로 이 자리에 놓입니다",
+    cta: "상품 보기",
   },
   // ... "홈스냅" · "맞춤 스냅" ...
 },
@@ -58,8 +58,8 @@ galleryPlaceholders: {
 |---|---|
 | `label` | 카드 위 작은 분류 라벨 (예: `커플 스냅`) |
 | `title` | 가운데 큰 문구 (기본 `여러분의 추억으로 채워집니다`) |
-| `text` | 아래 작은 문구 (예: `곧 실제 촬영 사진으로 채워질 예정이에요`) |
-| `cta` | 카드 아래 링크 문구 (예: `커플 스냅 상품 보기`) |
+| `text` | 아래 작은 문구 (예: `실제 촬영 사진이 준비되는 대로 이 자리에 놓입니다`) |
+| `cta` | 카드 아래 링크 문구 (예: `상품 보기`) |
 
 ---
 
@@ -71,8 +71,8 @@ galleryPlaceholders: {
 {
   id: "couple",
   name: "커플스냅",
-  badge: "가장 많은 선택",          // 카드 위 작은 표시 (비우면 안 나와요)
-  tagline: "설레는 두 사람의 하루를...",
+  tag: "야외 · 카페",               // 상품 이름 옆 한 줄 메모 (비우면 안 나와요)
+  tagline: "두 사람의 하루를 자연스러운 빛과 표정으로 담습니다.",
   price: "300,000원",
   priceNote: "2시간 · 기본 2인",
   specs: [
@@ -127,7 +127,7 @@ galleryPlaceholders: {
 | `reviewNotice` | 폼 하단에 보이는 안내 한 줄 |
 | `reviewStorageKey` | 이 기기 브라우저에 저장되는 키 이름 (기본 `bs_studio_reviews_v1`) |
 | `reviewEndpointUrl` | 추후 외부 후기 저장소(JSON API) 주소. 비워 두면 이 기기 저장만 해요 |
-| `reviewSubmitUrl` | 추후 구글폼 · 네이버폼 · 카카오톡 채널 주소. 넣으면 폼 아래에 “외부 폼으로 남기기” 링크가 열려요 |
+| `reviewSubmitUrl` | 추후 구글폼 · 네이버폼 주소. 넣으면 폼 아래에 “외부 폼으로 남기기” 링크가 열려요 |
 
 ### 외부 연동 자리 (추후)
 두 주소 모두 기본값이 빈 문자열(`""`)이라, 지금은 아무 외부 요청도 하지 않아요.
@@ -135,10 +135,10 @@ galleryPlaceholders: {
 - **`reviewEndpointUrl`** — Google Apps Script 웹앱, Firebase, Supabase 함수 같은 **JSON API** 주소.
   - 값을 넣으면 페이지를 열 때 `GET`으로 전체 후기 **JSON 배열**(`[{ name, product, rating, date, text }, ...]`)을 읽어와 기본 후기와 함께 보여 주고,
   - 등록할 때는 `POST`(JSON: `{ name, product, rating, date, text, createdAt }`)로 보내요.
-- **`reviewSubmitUrl`** — 구글폼 · 네이버폼 · 카카오톡 채널처럼 “작성 페이지만” 있는 주소. 값을 넣으면 작성 폼 아래에 **“외부 폼으로 남기기”** 링크가 함께 열려요.
+- **`reviewSubmitUrl`** — 구글폼 · 네이버폼처럼 “작성 페이지만” 있는 주소. 값을 넣으면 작성 폼 아래에 **“외부 폼으로 남기기”** 링크가 함께 열려요.
 - 예전의 인스타그램 DM 안내 창(`reviewFallback`)은 작성 폼으로 바뀌면서 정리했어요.
 - 이 기기에 저장된 후기를 지우려면: 브라우저 개발자 도구 → Application → Local Storage → `bs_studio_reviews_v1` 삭제 (또는 시크릿 창에서 확인).
-- 인스타 주소는 `links.instagram`, 예약 메인 주소는 `links.bookingMain` 에서 바꿔요.
+- 인스타 주소는 `links.instagram`, 예약 메인 주소는 `links.bookingMain`, 픽스픽스 채팅 상담 주소는 `links.chat` 에서 바꿔요. (채팅 상담 버튼은 하단 문의 영역 · 이용 안내 · 푸터 · 모바일 하단 바에 연결돼 있어요.)
 
 ---
 
@@ -147,10 +147,13 @@ galleryPlaceholders: {
 `styles.css` 맨 위 `:root { ... }` 의 색상 값만 바꾸면 홈페이지 전체 분위기가 바뀌어요.
 
 ```css
---cream: #F7F2EA;   /* 밝은 배경 */
---ink: #2C2621;     /* 글자색 */
---accent: #A85C3A;  /* 포인트 색 (버튼·강조) */
+--paper: #FFFFFF;      /* 순백 인화지 배경 */
+--paper-soft: #FAFAFA; /* 섹션 옅은 면 */
+--ink: #111111;        /* 먹색 글자 · 버튼 */
+--line: #E5E5E5;       /* 1px 헤어라인 */
 ```
+
+> 디자인 톤: 백설 사진공방 명함(순백 인화지 + 먹색 + 1px 헤어라인 + 검정 원형 로고)의 에디토리얼 모노그래프 스타일. 둥근 모서리·그림자·그라데이션은 쓰지 않아요.
 
 ---
 

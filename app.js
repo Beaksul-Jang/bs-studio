@@ -42,9 +42,16 @@
   bindLink("#navBookingLink", D.links.bookingMain);
   bindLink("#heroSecondary", D.links.bookingMain);
   bindLink("#guideBookingLink", D.links.bookingMain);
+  bindLink("#contactBookingLink", D.links.bookingMain);
   bindLink("#footerBookingLink", D.links.bookingMain);
   bindLink("#mobileBookingLink", D.links.bookingMain);
+  bindLink("#guideChatLink", D.links.chat);
+  bindLink("#contactChatLink", D.links.chat);
+  bindLink("#contactChatLink2", D.links.chat);
+  bindLink("#footerChatLink", D.links.chat);
+  bindLink("#mobileChatLink", D.links.chat);
   bindLink("#guideInstaLink", D.links.instagram);
+  bindLink("#contactInstaLink", D.links.instagram);
   bindLink("#footerInstaLink", D.links.instagram);
 
   /* ------------------------------------------------------------------
@@ -54,7 +61,7 @@
     var h = D.hero || {};
     var img = $("#heroImage");
     if (img && h.image) { img.src = h.image; img.alt = h.imageAlt || ""; }
-    var hb = $("#heroBrand"); if (hb) hb.textContent = (D.brand && D.brand.name) || "";
+    var cap = $("#heroCaption"); if (cap) cap.textContent = h.imageCaption || "";
     var eb = $("#heroEyebrow"); if (eb) eb.textContent = h.eyebrow || "";
     var t = $("#heroTitle"); if (t) t.textContent = h.title || "";
     var d = $("#heroDesc"); if (d) d.textContent = h.description || "";
@@ -71,24 +78,20 @@
   /* ------------------------------------------------------------------
      한 줄 특징
      ------------------------------------------------------------------ */
-  var ICONS = {
-    calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/></svg>',
-    pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>',
-    frame: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-5-5-8 8"/></svg>',
-    heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 5.6a5 5 0 0 0-7.1 0L12 6.9l-1.3-1.3a5 5 0 0 0-7.1 7.1L12 21l8.4-8.3a5 5 0 0 0 0-7.1z"/></svg>'
-  };
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+  /* 특징 4줄 — 아이콘 대신 01~04 텍스트 인덱스 */
   function renderFeatures() {
     var list = $("#featureList");
     if (!list) return;
-    (D.features || []).forEach(function (f) {
+    (D.features || []).forEach(function (f, i) {
       var li = el("li", "feature-item");
-      var ic = el("span", "feature-icon");
-      ic.innerHTML = ICONS[f.icon] || ICONS.heart;
-      ic.setAttribute("aria-hidden", "true");
+      var no = el("span", "feature-index", pad2(i + 1));
+      no.setAttribute("aria-hidden", "true");
+      li.appendChild(no);
       var box = el("div", "feature-text-wrap");
       box.appendChild(el("p", "feature-title", f.title));
       box.appendChild(el("p", "feature-text", f.text));
-      li.appendChild(ic);
       li.appendChild(box);
       list.appendChild(li);
     });
@@ -118,14 +121,9 @@
   };
   var PLACEHOLDER_DEFAULT = {
     title: "여러분의 추억으로 채워집니다",
-    text: "곧 실제 촬영 사진으로 채워질 예정이에요",
-    cta: "촬영 상품 보러 가기",
+    text: "실제 촬영 사진이 준비되는 대로 이 자리에 놓입니다",
+    cta: "상품 보기",
   };
-  var PLACEHOLDER_ICON =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' +
-    '<path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.2a1.5 1.5 0 0 0 1.3-.7l.6-1a1.5 1.5 0 0 1 1.3-.7h2.2a1.5 1.5 0 0 1 1.3.7l.6 1a1.5 1.5 0 0 0 1.3.7h1.2A2.5 2.5 0 0 1 21 8.5v9A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5z"/>' +
-    '<circle cx="12" cy="13" r="3.5"/>' +
-    "</svg>";
 
   function buildGalleryCards() {
     galleryItems = (D.gallery || []).filter(function (g) { return g && g.src; });
@@ -144,14 +142,17 @@
     Object.keys(placeholders).forEach(function (c) {
       if (order.indexOf(c) === -1) order.push(c);
     });
+    var plateNo = 0;
     order.forEach(function (cat) {
       if (categoriesWithPhotos[cat]) return;   // 사진이 한 장이라도 있으면 플레이스홀더는 숨겨요
       var p = placeholders[cat];
       if (!p) return;
       if (typeof p === "string") p = { title: p };
+      plateNo += 1;
       galleryCards.push({
         type: "placeholder",
         category: cat,
+        plateNo: plateNo,
         label: p.label || PLACEHOLDER_LABELS[cat] || cat,
         title: p.title || PLACEHOLDER_DEFAULT.title,
         text: p.text || PLACEHOLDER_DEFAULT.text,
@@ -194,14 +195,19 @@
       card.label + " 사진 자리. " + card.title + ". " + card.text + ". 누르면 " + card.cta);
 
     var inner = el("span", "placeholder-inner");
-    var icon = el("span", "placeholder-icon");
-    icon.setAttribute("aria-hidden", "true");
-    icon.innerHTML = PLACEHOLDER_ICON;
-    inner.appendChild(icon);
 
-    inner.appendChild(el("span", "placeholder-label", card.label));
-    inner.appendChild(el("span", "placeholder-title", card.title));
-    inner.appendChild(el("span", "placeholder-text", card.text));
+    /* 인화지 위 인덱스 캡션처럼: 위 = 분류 + PLATE 번호 */
+    var top = el("span", "placeholder-top");
+    top.appendChild(el("span", "placeholder-label", card.label));
+    top.appendChild(el("span", "placeholder-index", "PLATE " + pad2(card.plateNo || 1)));
+    var topNo = top.querySelector(".placeholder-index");
+    if (topNo) topNo.setAttribute("aria-hidden", "true");
+    inner.appendChild(top);
+
+    var body = el("span", "placeholder-body");
+    body.appendChild(el("span", "placeholder-title", card.title));
+    body.appendChild(el("span", "placeholder-text", card.text));
+    inner.appendChild(body);
 
     var cta = el("span", "placeholder-cta");
     cta.appendChild(document.createTextNode(card.cta));
@@ -324,37 +330,47 @@
   function renderProducts() {
     var grid = $("#productGrid");
     if (!grid) return;
-    (D.products || []).forEach(function (p) {
-      var card = el("article", "product-card");
-      card.dataset.id = p.id || "";
+    grid.innerHTML = "";
+    (D.products || []).forEach(function (p, i) {
+      var row = el("article", "product-row");
+      row.dataset.id = p.id || "";
 
-      var top = el("div", "product-top");
-      top.appendChild(el("span", "product-badge", p.badge || ""));
-      top.appendChild(el("span", "product-en", p.en || ""));
-      card.appendChild(top);
+      /* 01~05 인덱스 + 영문명 */
+      var index = el("div", "product-index");
+      index.appendChild(el("span", "product-no", pad2(i + 1)));
+      index.appendChild(el("span", "product-en", p.en || ""));
+      row.appendChild(index);
 
-      card.appendChild(el("h3", "product-name", p.name || ""));
-      card.appendChild(el("p", "product-tagline", p.tagline || ""));
+      /* 이름 · 한 줄 소개 · 포함 내용 */
+      var info = el("div", "product-info");
+      var head = el("div", "product-head");
+      head.appendChild(el("h3", "product-name", p.name || ""));
+      if (p.tag) head.appendChild(el("span", "product-tag", p.tag));
+      info.appendChild(head);
+      info.appendChild(el("p", "product-tagline", p.tagline || ""));
+      var ul = el("ul", "product-points");
+      (p.points || []).forEach(function (pt) { ul.appendChild(el("li", null, pt)); });
+      info.appendChild(ul);
+      row.appendChild(info);
 
+      /* 1px 라인 테이블: 촬영 시간 · 원본 · 수정본 */
+      var dl = el("dl", "product-specs");
+      (p.specs || []).forEach(function (s) {
+        var spec = el("div", "product-spec");
+        spec.appendChild(el("dt", null, s.label));
+        spec.appendChild(el("dd", null, s.value));
+        dl.appendChild(spec);
+      });
+      row.appendChild(dl);
+
+      /* 가격 · 예약 버튼 */
+      var buy = el("div", "product-buy");
       var price = el("div", "product-price");
       price.appendChild(el("span", "product-price-value", p.price || ""));
       price.appendChild(el("span", "product-price-note", p.priceNote || ""));
-      card.appendChild(price);
+      buy.appendChild(price);
 
-      var dl = el("dl", "product-specs");
-      (p.specs || []).forEach(function (s) {
-        var row = el("div", "product-spec");
-        row.appendChild(el("dt", null, s.label));
-        row.appendChild(el("dd", null, s.value));
-        dl.appendChild(row);
-      });
-      card.appendChild(dl);
-
-      var ul = el("ul", "product-points");
-      (p.points || []).forEach(function (pt) { ul.appendChild(el("li", null, pt)); });
-      card.appendChild(ul);
-
-      var a = el("a", "btn btn-primary product-cta");
+      var a = el("a", "btn btn-ink product-cta");
       if (/^https?:/i.test(p.bookingUrl || "")) { a.href = p.bookingUrl; a.target = "_blank"; a.rel = "noopener"; }
       else { a.href = "#"; }
       a.setAttribute("aria-label", p.name + " 예약하기 (새 창)");
@@ -362,9 +378,10 @@
       var arrow = el("span", "arrow", "→");
       arrow.setAttribute("aria-hidden", "true");
       a.appendChild(arrow);
-      card.appendChild(a);
+      buy.appendChild(a);
+      row.appendChild(buy);
 
-      grid.appendChild(card);
+      grid.appendChild(row);
     });
 
     var note = $("#productNote");
@@ -388,7 +405,7 @@
       btn.setAttribute("aria-controls", pId);
 
       var qt = el("span", "faq-q-text");
-      var mark = el("span", "faq-q-mark", "Q" + (i + 1));
+      var mark = el("span", "faq-q-mark", pad2(i + 1));
       mark.setAttribute("aria-hidden", "true");
       qt.appendChild(mark);
       qt.appendChild(el("span", null, item.q));
@@ -748,11 +765,11 @@
     body.appendChild(form);
 
     /* 모달 하단 버튼 */
-    var submit = el("button", "btn btn-primary", "등록하기");
+    var submit = el("button", "btn btn-ink", "등록하기");
     submit.type = "submit";
     submit.setAttribute("form", "reviewForm");
     actions.appendChild(submit);
-    var cancel = el("button", "btn btn-outline", "닫기");
+    var cancel = el("button", "btn btn-line", "닫기");
     cancel.type = "button";
     cancel.setAttribute("data-close-modal", "");
     actions.appendChild(cancel);
@@ -768,7 +785,7 @@
 
     /* 모달 하단 안내 한 줄 */
     actions.appendChild(el("p", "review-form-note",
-      D.reviewNotice || "지금 남긴 후기는 이 기기 브라우저에 먼저 저장돼요. 추후 구글·네이버·카카오톡 연동이 열리면 전체 방문자에게도 함께 보여 드려요."));
+      D.reviewNotice || "지금 남긴 후기는 이 기기 브라우저에 먼저 저장됩니다. 추후 외부 저장소 연동이 열리면 전체 방문자에게도 함께 보여 드립니다."));
   }
 
   function openReviewModal() {
