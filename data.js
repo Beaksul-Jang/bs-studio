@@ -12,8 +12,11 @@
         · 첫 사진(hero)은 맨 위 큰 배경 사진이에요.
    ▶ 후기 추가하기 → 아래 reviews 목록
      · 실제 후기는 sample: false 로 넣으면 "예시 후기" 표시가 사라져요.
-   ▶ 후기 받기 링크 연결하기 → 아래 reviewSubmitUrl 에 주소를 넣으면
-     [후기 남기기] 버튼이 그 링크(구글폼 · 카카오톡 채널 등)를 새 탭으로 열어요.
+   ▶ 후기 받기 · 외부 연동 → 아래 reviewStorageKey / reviewEndpointUrl / reviewSubmitUrl
+     · 지금은 방문자가 [후기 남기기]에서 쓴 후기가 이 기기 브라우저(localStorage)에 먼저 저장돼요.
+     · reviewEndpointUrl 에 JSON API 주소를 넣으면 전체 방문자와 함께 보이게 연동할 수 있어요.
+     · reviewSubmitUrl 에 구글폼 · 네이버폼 · 카카오톡 채널 주소를 넣으면
+       작성 폼 아래에 "외부 폼으로 남기기" 링크가 함께 열려요.
    ===================================================================== */
 
 window.SITE_DATA = {
@@ -220,14 +223,23 @@ window.SITE_DATA = {
   reviewsNote:
     "지금 보시는 후기는 홈페이지 분위기를 보여 드리기 위한 예시 후기예요. 촬영을 마친 고객님들의 실제 후기로 차례로 채워 갈게요.",
 
-  /* ↓↓↓ 구글폼 · 카카오톡 채널 등 후기를 받을 주소를 넣어 주세요 ↓↓↓
-     비워 두면 [후기 남기기] 버튼을 눌렀을 때 안내 창이 열려요. */
-  reviewSubmitUrl: "",
+  /* ---------- 후기 작성 폼 · 저장 · 외부 연동 설정 ----------
+     · reviewProducts: [후기 남기기] 폼의 "촬영 상품" 선택 목록
+     · reviewNotice: 폼 하단에 보이는 안내 한 줄
+     · reviewStorageKey: 이 기기 브라우저(localStorage)에 저장되는 키 이름
+       (값을 바꾸면 기존에 이 기기에 저장된 후기는 보이지 않아요)
+     · reviewEndpointUrl / reviewSubmitUrl: 추후 외부 연동 자리 (아래 설명 참고) */
+  reviewProducts: ["커플스냅", "홈스냅", "개인프로필", "맞춤 스냅", "대학생·수험표·신학기 특가"],
+  reviewNotice:
+    "지금 남긴 후기는 이 기기 브라우저에 먼저 저장돼요. 추후 구글·네이버·카카오톡 연동이 열리면 전체 방문자에게도 함께 보여 드려요.",
+  reviewStorageKey: "bs_studio_reviews_v1",
 
-  /* 후기 받기 링크가 없을 때 안내 창에 보여 줄 문의처 */
-  reviewFallback: {
-    label: "인스타그램 DM으로 보내기",
-    url: "https://www.instagram.com/beaksul_photo/",
-    text: "촬영을 마치신 고객님이에요? 인스타그램 DM(@beaksul_photo)으로 후기나 사진을 보내 주세요. 정성껏 확인하고 홈페이지에 올려 드릴게요.",
-  },
+  /* ↓↓↓ 추후 외부 연동할 때 주소를 넣어 주세요 ↓↓↓
+     · reviewEndpointUrl: 후기 저장소(JSON API) 주소. 비워 두면 이 기기 저장만 해요.
+         값을 넣으면 홈페이지를 열 때 GET으로 전체 후기를 읽어와 기본 후기와 함께 보여 주고,
+         등록할 때는 POST(JSON)로 보내요. (예: Google Apps Script 웹앱, Firebase, Supabase 함수)
+     · reviewSubmitUrl: 구글폼 · 네이버폼 · 카카오톡 채널처럼 작성 페이지만 있는 주소.
+         값을 넣으면 작성 폼 아래에 "외부 폼으로 남기기" 링크가 함께 열려요. */
+  reviewEndpointUrl: "",
+  reviewSubmitUrl: "",
 };
