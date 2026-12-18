@@ -1,0 +1,231 @@
+/* =====================================================================
+   백설 사진공방 홈페이지 설정 파일  (data.js)
+   ---------------------------------------------------------------------
+   홈페이지의 사진 · 상품 · 이용 안내 · 후기는 모두 이 파일에서 고쳐요.
+   따옴표(" ")와 쉼표(,)만 지켜 주시면 HTML은 몰라도 괜찮아요.
+
+   ▶ 사진 바꾸기 / 추가하기
+     1) 새 사진 파일을 images/ 폴더에 넣어요. (예: images/wedding-01.jpg)
+     2) 아래 gallery 목록에 한 줄을 추가해요.
+        { src: "images/wedding-01.jpg", category: "커플", caption: "캡션 글" },
+        · category 는 "커플" / "홈스냅" / "개인프로필" / "맞춤 스냅" 중 하나
+        · 첫 사진(hero)은 맨 위 큰 배경 사진이에요.
+   ▶ 후기 추가하기 → 아래 reviews 목록
+     · 실제 후기는 sample: false 로 넣으면 "예시 후기" 표시가 사라져요.
+   ▶ 후기 받기 링크 연결하기 → 아래 reviewSubmitUrl 에 주소를 넣으면
+     [후기 남기기] 버튼이 그 링크(구글폼 · 카카오톡 채널 등)를 새 탭으로 열어요.
+   ===================================================================== */
+
+window.SITE_DATA = {
+
+  /* ---------- 브랜드 · 링크 ---------- */
+  brand: {
+    name: "백설 사진공방",
+    english: "Baeksul Photo Studio",
+    tagline: "기억이 머무는 온도를 찍습니다",
+    area: "경남 진주 · 사천 야외·홈 스냅",
+    schedule: "매주 월·화요일 촬영",
+  },
+
+  links: {
+    bookingMain: "https://bs-studio.pixpics.io",              // 픽스픽스 예약 메인
+    instagram: "https://www.instagram.com/beaksul_photo/",   // 인스타그램 @beaksul_photo
+  },
+
+  /* ---------- 히어로 (맨 위 큰 사진) ---------- */
+  hero: {
+    image: "images/hero.jpg",
+    imageAlt: "노을 진 억새밭 길을 나란히 걷는 두 사람의 뒷모습 (샘플 이미지)",
+    eyebrow: "경남 진주·사천 야외·홈 스냅 · 월·화요일 촬영",
+    title: "기억이 머무는\n온도를 찍습니다",
+    description:
+      "백설 사진공방은 경남 진주·사천을 무대로 활동하는 스냅 사진공방이에요. 두 분의 설레는 순간, 우리 집의 따뜻한 하루를 필름 같은 빛과 자연스러운 표정으로 담아드려요.",
+    primaryCta: { label: "촬영 상품 보기", href: "#products" },
+    secondaryCta: { label: "예약하기", href: "https://bs-studio.pixpics.io" },
+  },
+
+  /* ---------- 히어로 아래 한 줄 특징 ---------- */
+  features: [
+    { icon: "calendar", title: "매주 월·화요일", text: "공휴일 가능, 명절 연휴 휴무" },
+    { icon: "pin", title: "진주·사천 무료 출장", text: "경남 전역은 출장비 안내" },
+    { icon: "frame", title: "원본 전체 제공", text: "촬영한 사진을 모두 드려요" },
+    { icon: "heart", title: "2주 내 수정본", text: "자연스러운 빛과 표정 그대로" },
+  ],
+
+  /* ---------- 포트폴리오 갤러리 ----------
+     category: "커플" | "홈스냅" | "개인프로필" | "맞춤 스냅"
+     ※ 지금 사진은 분위기용 샘플 이미지(AI 생성)예요. 실제 촬영 사진으로 교체해 주세요. */
+  gallery: [
+    { src: "images/couple-1.jpg", category: "커플", caption: "가을 오후, 웃음이 번지는 순간" },
+    { src: "images/couple-2.jpg", category: "커플", caption: "노을 아래 둘만의 시간" },
+    { src: "images/home-1.jpg", category: "홈스냅", caption: "우리 집 가장 따뜻한 아침" },
+    { src: "images/profile-1.jpg", category: "개인프로필", caption: "카페 창가, 나다운 90분" },
+    { src: "images/custom-1.jpg", category: "맞춤 스냅", caption: "졸업을 앞둔 다섯 명의 오후" },
+    { src: "images/hero.jpg", category: "커플", caption: "강바람 부는 은빛 억새길" },
+  ],
+
+  /* ---------- 촬영 상품 5종 ----------
+     bookingUrl 의 상품 이름이 예약 페이지 주소와 같아야 해요.
+     (픽스픽스 슬러그를 바꾸면 여기도 같이 바꿔 주세요.) */
+  products: [
+    {
+      id: "couple",
+      name: "커플스냅",
+      en: "Couple",
+      badge: "가장 많은 선택",
+      tagline: "설레는 두 사람의 하루를 자연스럽게 담아드려요.",
+      price: "300,000원",
+      priceNote: "2시간 · 기본 2인",
+      specs: [
+        { label: "촬영 시간", value: "2시간 (120분)" },
+        { label: "원본", value: "약 300장 전체 제공" },
+        { label: "수정본", value: "5장 · SNS 동의 시 +2장 (총 7장)" },
+      ],
+      points: ["야외·카페 등 장소 상의", "의상 추가·장소 추가 선택 가능", "매주 월·화요일 촬영"],
+      bookingUrl: "https://bs-studio.pixpics.io/booking/" + encodeURIComponent("커플스냅"),
+    },
+    {
+      id: "home",
+      name: "홈스냅",
+      en: "Home",
+      badge: "만삭 · 베이비 · 가족",
+      tagline: "가장 편한 우리 집에서 가족의 자연스러운 하루를 담아요.",
+      price: "200,000원",
+      priceNote: "90분 · 기본 3인",
+      specs: [
+        { label: "촬영 시간", value: "90분" },
+        { label: "원본", value: "120~180장 전체 제공" },
+        { label: "수정본", value: "10장 · SNS 동의 시 +2장 (총 12장)" },
+      ],
+      points: ["만삭 · 베이비 · 가족 홈스냅", "고객님 자택에서 촬영", "재방문은 회당 180,000원 (10% 할인)"],
+      bookingUrl: "https://bs-studio.pixpics.io/booking/" + encodeURIComponent("홈스냅"),
+    },
+    {
+      id: "profile",
+      name: "개인프로필",
+      en: "Profile",
+      badge: "1인 전용",
+      tagline: "90분 동안 야외·카페에서 나다운 분위기를 담는 감성 화보.",
+      price: "180,000원",
+      priceNote: "90분 · 1인 전용",
+      specs: [
+        { label: "촬영 시간", value: "90분" },
+        { label: "원본", value: "100~150장 전체 제공" },
+        { label: "수정본", value: "5장 · SNS 동의 시 +2장 (총 7장)" },
+      ],
+      points: ["증명사진이 아닌 감성 화보", "90분 안 가벼운 착장 변경 1~2벌", "작가·브랜드·SNS 프로필에"],
+      bookingUrl: "https://bs-studio.pixpics.io/booking/" + encodeURIComponent("개인프로필"),
+    },
+    {
+      id: "custom",
+      name: "맞춤 스냅",
+      en: "Custom",
+      badge: "졸업 · 우정 · 가족·단체",
+      tagline: "우정·졸업·가족·단체까지, 인원과 구성에 맞춰 함께 준비해요.",
+      price: "250,000원~",
+      priceNote: "상담 후 확정 견적 · 기본 120분",
+      specs: [
+        { label: "촬영 시간", value: "120분 내외 (구성에 따라 조율)" },
+        { label: "원본", value: "전체 제공" },
+        { label: "수정본", value: "최대 15장 · SNS 동의 시 +2장" },
+      ],
+      points: ["우정·졸업 2인 250,000원부터", "야외 가족·단체 4인 350,000원부터", "상담 후 확정 견적서 안내"],
+      bookingUrl: "https://bs-studio.pixpics.io/booking/" + encodeURIComponent("맞춤-스냅"),
+    },
+    {
+      id: "student",
+      name: "대학생·수험표·신학기 특가",
+      en: "Special",
+      badge: "2027. 3. 31까지",
+      tagline: "대학생·수험표·신학기를 맞는 두 분을 위한 한정 특가예요.",
+      price: "150,000원",
+      priceNote: "2시간 · 2인 (커플·친구)",
+      specs: [
+        { label: "촬영 시간", value: "2시간 (120분)" },
+        { label: "원본", value: "150~200장 전체 제공" },
+        { label: "수정본", value: "3장 + SNS 동의 시 2장 (총 5장)" },
+      ],
+      points: ["두 분 중 한 분만 해당돼도 OK", "학생증·수험표 사전 확인", "SNS 포트폴리오 동의 필수"],
+      bookingUrl: "https://bs-studio.pixpics.io/booking/" + encodeURIComponent("대학생-수험표-신학기-특가"),
+    },
+  ],
+
+  productNote:
+    "모든 상품은 매주 월·화요일 촬영 · 촬영일 기준 최소 2주(14일) 전까지 예약 · 진주·사천 무료 출장이에요. 자세한 옵션과 일정은 예약 페이지에서 확인할 수 있어요.",
+
+  /* ---------- 이용 안내 & FAQ ---------- */
+  faq: [
+    {
+      q: "언제 촬영할 수 있나요?",
+      a: "촬영은 <strong>매주 월·화요일</strong>에 진행해요. 공휴일도 촬영이 가능하지만, 설·추석 같은 <strong>명절 연휴 기간</strong>은 쉽니다.",
+    },
+    {
+      q: "예약은 언제까지 해야 하나요?",
+      a: "촬영일 기준 <strong>최소 2주(14일) 전까지</strong> 예약을 받아요. 원하는 날짜가 있으시면 조금 더 여유 있게 신청해 주시면 좋아요.",
+    },
+    {
+      q: "촬영 지역과 출장비는 어떻게 되나요?",
+      a: "<strong>진주·사천은 추가 비용 없이</strong> 촬영해요.<br>· 인접 지역(하동·산청·의령·함안·고성·남해·통영) <strong>+30,000원</strong><br>· 확장 지역(창원·김해·밀양·거제·양산) <strong>+60,000원</strong><br>· 광역(부산·울산·대구) <strong>+100,000원</strong><br>그 밖의 지역은 예약 전에 편하게 문의해 주세요.",
+    },
+    {
+      q: "의상과 준비물은 어떻게 준비하나요?",
+      a: "의상·헤어·메이크업은 직접 준비해 주세요. 커플스냅은 기본 1벌로 진행하고, <strong>의상 추가 1벌 +50,000원</strong> 옵션이 있어요. 개인프로필은 90분 안에 가벼운 착장 변경(1~2벌)이 무료예요. 편하게 입고 싶은 옷과 좋아하는 소품을 챙겨 주시면 돼요. (카페 대관·음료비는 별도예요.)",
+    },
+    {
+      q: "비가 오면 어떻게 되나요?",
+      a: "비 오는 날은 <strong>비 오는 컨셉으로 그대로 진행</strong>하거나, <strong>무상 일정 변경 또는 전액 환불</strong>을 먼저 함께 협의해요. 실내 대체 촬영은 따로 없어요.",
+    },
+    {
+      q: "일정 변경과 환불 기준은 어떻게 되나요?",
+      a: "<strong>일정 변경</strong>은 촬영일 7일 전까지 <strong>1회 무상</strong>으로 가능해요.<br><strong>취소·환불</strong>은 촬영일 기준으로<br>· 14일 전까지 <strong>100%</strong><br>· 7일 전까지 <strong>70%</strong><br>· 3일 전까지 <strong>50%</strong><br>· 2일 전부터 당일·노쇼는 <strong>환불 불가</strong>예요.",
+    },
+    {
+      q: "결제는 어떻게 하고, 현금영수증도 받을 수 있나요?",
+      a: "상품마다 결제 방식이 조금 달라요. 예약 페이지의 안내에 따라 결제해 주시면 돼요. 출장비·반려동물 동반·추가 수정본 같은 <strong>추가 옵션</strong>은 마지막 결제 화면의 <strong>‘추가 옵션 선택’</strong>을 눌러 고를 수 있어요.<br>현재 <strong>가오픈 기간</strong>이라 현금영수증 발급은 어려워요. 정식 오픈 후 발급 가능하도록 준비할게요.",
+    },
+  ],
+
+  /* ---------- 고객 후기 ----------
+     sample: true  → 카드에 "예시 후기" 표시가 붙어요.
+     실제 후기를 넣을 때는 sample: false 로 적어 주세요. */
+  reviews: [
+    {
+      name: "김*연",
+      product: "커플스냅",
+      rating: 5,
+      date: "2026.12",
+      text: "예약 전부터 장소를 같이 골라 주셔서 편했어요. 어색하게 웃지 않아도 되는 순간을 많이 남겨 주셨고, 원본 색감이 너무 예뻐서 고르기 힘들 정도였어요.",
+      sample: true,
+    },
+    {
+      name: "박*지",
+      product: "홈스냅",
+      rating: 5,
+      date: "2026.12",
+      text: "아이가 울고 난리여도 평소처럼 놀게 두고 찍어 주셨어요. 집 안이 조금 어수선했는데 그게 오히려 우리 집다워서 마음에 들어요. 사진 받고 가족이 다 같이 울었어요.",
+      sample: true,
+    },
+    {
+      name: "이*민",
+      product: "개인프로필",
+      rating: 5,
+      date: "2026.12",
+      text: "혼자서도 어색하지 않게 포즈를 하나씩 알려 주셔서 90분이 금방 갔어요. 프로필 사진으로 쓰려고 받은 사진인데 개인 기록으로도 정말 소중해요.",
+      sample: true,
+    },
+  ],
+
+  reviewsNote:
+    "지금 보시는 후기는 홈페이지 분위기를 보여 드리기 위한 예시 후기예요. 촬영을 마친 고객님들의 실제 후기로 차례로 채워 갈게요.",
+
+  /* ↓↓↓ 구글폼 · 카카오톡 채널 등 후기를 받을 주소를 넣어 주세요 ↓↓↓
+     비워 두면 [후기 남기기] 버튼을 눌렀을 때 안내 창이 열려요. */
+  reviewSubmitUrl: "",
+
+  /* 후기 받기 링크가 없을 때 안내 창에 보여 줄 문의처 */
+  reviewFallback: {
+    label: "인스타그램 DM으로 보내기",
+    url: "https://www.instagram.com/beaksul_photo/",
+    text: "촬영을 마치신 고객님이에요? 인스타그램 DM(@beaksul_photo)으로 후기나 사진을 보내 주세요. 정성껏 확인하고 홈페이지에 올려 드릴게요.",
+  },
+};

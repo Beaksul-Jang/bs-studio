@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>백설 사진공방 | 경남 진주·사천 야외·홈 스냅</title>
+  <meta name="description" content="경남 진주·사천을 무대로 활동하는 백설 사진공방(Baeksul Photo Studio) 공식 홈페이지. 커플스냅·홈스냅·개인프로필·맞춤 스냅·대학생 특가, 매주 월·화요일 촬영." />
+  <meta property="og:title" content="백설 사진공방 | 기억이 머무는 온도를 찍습니다" />
+  <meta property="og:description" content="경남 진주·사천 야외·홈 스냅. 커플스냅·홈스냅·개인프로필·맞춤 스냅·대학생 특가 예약 안내." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="images/hero.jpg" />
+  <meta name="theme-color" content="#F7F2EA" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===================== 헤더 ===================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="백설 사진공방 맨 위로">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="36" height="36">
+            <circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <g stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <line x1="20" y1="8" x2="20" y2="32"/>
+              <line x1="9.6" y1="14" x2="30.4" y2="26"/>
+              <line x1="30.4" y1="14" x2="9.6" y2="26"/>
+              <path d="M20 11l-3 3M20 11l3 3M20 29l-3-3M20 29l3-3" fill="none"/>
+              <path d="M11.8 16.2l4 .3M12.2 18.6l3.2-2.2M28.2 23.8l-4-.3M27.8 21.4l-3.2 2.2" fill="none" stroke-width="1.2"/>
+              <path d="M28.2 16.2l-4 .3M27.8 18.6l-3.2-2.2M11.8 23.8l4-.3M12.2 21.4l3.2 2.2" fill="none" stroke-width="1.2"/>
+            </g>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">백설 사진공방</span>
+          <span class="brand-en">BAEKSUL PHOTO STUDIO</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+        <a href="#portfolio">포트폴리오</a>
+        <a href="#products">촬영 상품</a>
+        <a href="#guide">이용 안내</a>
+        <a href="#reviews">고객 후기</a>
+        <a class="nav-cta" id="navBookingLink" href="https://bs-studio.pixpics.io" target="_blank" rel="noopener">예약하기</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ===================== 히어로 ===================== -->
+    <section class="hero" id="hero" aria-label="백설 사진공방 소개">
+      <div class="hero-media">
+        <img id="heroImage" src="images/hero.jpg" alt="" fetchpriority="high" />
+        <div class="hero-overlay"></div>
+      </div>
+      <div class="hero-content">
+        <p class="hero-eyebrow" id="heroEyebrow"></p>
+        <h1 class="hero-title" id="heroTitle"></h1>
+        <p class="hero-desc" id="heroDesc"></p>
+        <div class="hero-actions">
+          <a class="btn btn-light" id="heroPrimary" href="#products"></a>
+          <a class="btn btn-ghost-light" id="heroSecondary" href="https://bs-studio.pixpics.io" target="_blank" rel="noopener"></a>
+        </div>
+        <p class="hero-scroll" aria-hidden="true"><span>SCROLL</span><i></i></p>
+      </div>
+    </section>
+
+    <!-- ===================== 한 줄 특징 ===================== -->
+    <section class="features" aria-label="백설 사진공방 특징">
+      <ul class="features-list" id="featureList"></ul>
+    </section>
+
+    <!-- ===================== 포트폴리오 ===================== -->
+    <section class="section portfolio" id="portfolio" aria-labelledby="portfolioTitle">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">PORTFOLIO</p>
+          <h2 class="section-title" id="portfolioTitle">빛과 표정이 머무는 순간</h2>
+          <p class="section-lead">필름 같은 따뜻한 색감으로, 있는 그대로의 순간을 담아요.<br class="pc-only" /> 사진을 누르면 크게 볼 수 있어요.</p>
+        </header>
+
+        <div class="gallery-tabs reveal" id="galleryTabs" role="tablist" aria-label="포트폴리오 분류"></div>
+        <div class="gallery-grid" id="galleryGrid" aria-live="polite"></div>
+        <p class="gallery-empty" id="galleryEmpty" hidden>이 분류의 사진은 곧 채워질 예정이에요.</p>
+      </div>
+    </section>
+
+    <!-- ===================== 촬영 상품 ===================== -->
+    <section class="section products" id="products" aria-labelledby="productsTitle">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">SERVICE</p>
+          <h2 class="section-title" id="productsTitle">촬영 상품</h2>
+          <p class="section-lead">원하는 순간에 꼭 맞는 촬영을 골라 보세요.<br class="pc-only" /> [예약하기]를 누르면 픽스픽스 예약 페이지가 새 창으로 열려요.</p>
+        </header>
+
+        <div class="product-grid" id="productGrid"></div>
+        <p class="product-note reveal" id="productNote"></p>
+      </div>
+    </section>
+
+    <!-- ===================== 이용 안내 & FAQ ===================== -->
+    <section class="section guide" id="guide" aria-labelledby="guideTitle">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">GUIDE &amp; FAQ</p>
+          <h2 class="section-title" id="guideTitle">예약 전에 알아 두세요</h2>
+          <p class="section-lead">자주 묻는 질문을 모았어요. 궁금한 항목을 눌러 펼쳐 보세요.</p>
+        </header>
+
+        <div class="faq-list" id="faqList"></div>
+
+        <div class="guide-cta reveal">
+          <div>
+            <h3>더 궁금한 점이 있나요?</h3>
+            <p>인스타그램 DM(@beaksul_photo)으로 편하게 물어봐 주세요.</p>
+          </div>
+          <div class="guide-cta-actions">
+            <a class="btn btn-primary" id="guideBookingLink" href="https://bs-studio.pixpics.io" target="_blank" rel="noopener">예약 페이지 가기</a>
+            <a class="btn btn-outline" id="guideInstaLink" href="https://www.instagram.com/beaksul_photo/" target="_blank" rel="noopener">인스타그램 DM</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 고객 후기 ===================== -->
+    <section class="section reviews" id="reviews" aria-labelledby="reviewsTitle">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">REVIEWS</p>
+          <h2 class="section-title" id="reviewsTitle">촬영을 마친 분들의 이야기</h2>
+          <p class="section-lead" id="reviewsNote"></p>
+        </header>
+
+        <div class="review-grid" id="reviewGrid"></div>
+
+        <div class="review-cta reveal">
+          <p>촬영 후기를 들려주세요. 다음 촬영을 준비하는 분들에게 큰 힘이 돼요.</p>
+          <button class="btn btn-primary" id="reviewOpenBtn" type="button">후기 남기기</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== 푸터 ===================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <p class="footer-name">백설 사진공방</p>
+        <p class="footer-en">Baeksul Photo Studio</p>
+        <p class="footer-tagline">기억이 머무는 온도를 찍습니다</p>
+      </div>
+      <nav class="footer-links" aria-label="바로가기">
+        <a href="#portfolio">포트폴리오</a>
+        <a href="#products">촬영 상품</a>
+        <a href="#guide">이용 안내</a>
+        <a href="#reviews">고객 후기</a>
+      </nav>
+      <div class="footer-contact">
+        <p class="footer-label">예약 · 문의</p>
+        <a id="footerBookingLink" href="https://bs-studio.pixpics.io" target="_blank" rel="noopener">픽스픽스 예약 페이지</a>
+        <a id="footerInstaLink" href="https://www.instagram.com/beaksul_photo/" target="_blank" rel="noopener">인스타그램 @beaksul_photo</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>경남 진주 · 사천 야외·홈 스냅 · 매주 월·화요일 촬영</p>
+      <p>© 2026 백설 사진공방. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ===================== 라이트박스 ===================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기" hidden>
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="닫기">×</button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" type="button" aria-label="이전 사진">‹</button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImage" src="" alt="" />
+      <figcaption>
+        <span class="lightbox-category" id="lightboxCategory"></span>
+        <span class="lightbox-caption" id="lightboxCaption"></span>
+        <span class="lightbox-count" id="lightboxCount"></span>
+      </figcaption>
+    </figure>
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" type="button" aria-label="다음 사진">›</button>
+  </div>
+
+  <!-- ===================== 후기 남기기 모달 ===================== -->
+  <div class="modal" id="reviewModal" role="dialog" aria-modal="true" aria-labelledby="reviewModalTitle" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card" role="document">
+      <button class="modal-close" id="reviewModalClose" type="button" aria-label="닫기">×</button>
+      <p class="modal-eyebrow">REVIEW</p>
+      <h2 class="modal-title" id="reviewModalTitle">후기 남기기</h2>
+      <div class="modal-body" id="reviewModalBody"></div>
+      <div class="modal-actions" id="reviewModalActions"></div>
+    </div>
+  </div>
+
+  <!-- ===================== 모바일 하단 예약 바 ===================== -->
+  <div class="mobile-bar" id="mobileBar">
+    <a class="mobile-bar-btn" id="mobileBookingLink" href="https://bs-studio.pixpics.io" target="_blank" rel="noopener">예약하기</a>
+    <a class="mobile-bar-btn mobile-bar-ghost" href="#products">상품 보기</a>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
