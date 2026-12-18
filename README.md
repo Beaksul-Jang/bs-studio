@@ -9,8 +9,8 @@ bs-studio/
 ├── styles.css      ← 색감·글꼴·여백 (맨 위 변수만 바꾸면 분위기 바뀜)
 ├── app.js          ← 화면 동작 (보통 안 건드려요)
 ├── data.js         ← ★ 사진·상품·안내·후기·링크를 고치는 곳
-├── images/         ← ★ 사진을 넣는 폴더
-├── favicon.svg     ← 탭 아이콘
+├── images/         ← ★ 사진을 넣는 폴더 (브랜드 로고 `logo.png` 포함)
+├── favicon.png     ← 탭 아이콘 (로고로 만든 것)
 └── .nojekyll       ← GitHub Pages에서 그대로 서빙되게 하는 빈 파일
 ```
 
