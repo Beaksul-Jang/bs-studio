@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://beaksul-jang.github.io/bs-studio/sitemap.xml
