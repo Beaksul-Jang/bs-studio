@@ -183,10 +183,12 @@
     btn.dataset.category = g.category || "";
     btn.dataset.index = String(i);
     btn.dataset.kind = "photo";
-    btn.setAttribute("aria-label", (g.caption || g.category || "사진") + " 크게 보기");
+    btn.setAttribute("aria-label", (g.alt || g.caption || g.category || "사진") + " 크게 보기");
     var img = el("img");
     img.src = g.src;
-    img.alt = g.caption || g.category || "백설 사진공방 샘플 사진";
+    img.alt = g.alt || g.caption || g.category || "백설 사진공방 사진";
+    /* 3:4 썸네일 크롭 기준점 — 사진마다 얼굴·눈이 잘리지 않는 위치를 data.js 에서 지정 */
+    if (g.objectPosition) img.style.objectPosition = g.objectPosition;
     img.loading = "lazy";
     img.decoding = "async";
     btn.appendChild(img);
@@ -324,7 +326,7 @@
     if (!g) return;
     var img = $("#lightboxImage");
     img.src = g.src;
-    img.alt = g.caption || g.category || "백설 사진공방 샘플 사진";
+    img.alt = g.alt || g.caption || g.category || "백설 사진공방 사진";
     var lbCap = String(g.caption || "").trim();
     var lbCapEl = $("#lightboxCaption");
     if (lbCapEl) { lbCapEl.textContent = lbCap; lbCapEl.hidden = !lbCap; }

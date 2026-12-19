@@ -10,6 +10,8 @@
         { src: "images/wedding-01.jpg", category: "커플" },
         · category 는 "커플" / "홈스냅" / "개인프로필" / "맞춤 스냅" 중 하나
         · caption(사진 아래 캡션 문구)은 쓰지 않아요. 비워 두면 표시되지 않아요.
+        · alt 는 화면에는 안 보이고 검색·화면 읽기용 사진 설명이에요.
+        · objectPosition 은 3:4 썸네일에서 사진의 어느 부분을 보여 줄지 정해요. (예: "15% center")
         · 첫 사진(hero)은 맨 위 대표 사진이에요.
         · 아직 사진이 없는 분류는 galleryPlaceholders 의
           "여러분의 추억으로 채워집니다" 카드가 대신 보여요.
@@ -67,11 +69,26 @@ window.SITE_DATA = {
      category: "커플" | "홈스냅" | "개인프로필" | "맞춤 스냅"
      · 실제 촬영 사진을 여기에 한 줄씩 추가해요.
      · caption(사진 아래 캡션 문구)은 쓰지 않아요. 비워 두면 캡션이 표시되지 않아요.
-     · 지금은 개인프로필 샘플 이미지(AI 생성) 1장만 들어 있어요.
+     · alt: 화면에는 안 보이는 사진 설명(검색·화면 읽기용)
+     · objectPosition: 3:4 썸네일 크롭 기준점 (CSS object-position 값, 생략하면 "center")
+     · 지금은 커플 3장 · 개인프로필 6장 · 맞춤 스냅 5장, 실제 촬영 사진 14장이 들어 있어요.
        (hero 배경은 hero.image 에 따로 들어 있어요.)
-     · 사진이 없는 분류(커플 · 홈스냅 · 맞춤 스냅)는 아래 galleryPlaceholders 카드가 대신 보여요. */
+     · 사진이 아직 없는 분류(홈스냅)는 아래 galleryPlaceholders 카드가 대신 보여요. */
   gallery: [
-    { src: "images/profile-1.jpg", category: "개인프로필", caption: "" },   // 캡션 미사용
+    { src: "images/couple-1.jpg", category: "커플", caption: "", alt: "놀이터 구조물에 기대 이마에 손을 얹고 먼 곳을 바라보는 남성", objectPosition: "62% center" },
+    { src: "images/couple-2.jpg", category: "커플", caption: "", alt: "등나무꽃이 드리운 벤치에서 입을 맞추는 커플" },
+    { src: "images/couple-3.jpg", category: "커플", caption: "", alt: "놀이터 사다리에 앉아 옆을 바라보는 흰 원피스 여성", objectPosition: "55% center" },
+    { src: "images/profile-1.jpg", category: "개인프로필", caption: "", alt: "역광이 비치는 정원에서 어깨너머로 돌아보는 여성", objectPosition: "15% center" },
+    { src: "images/profile-2.jpg", category: "개인프로필", caption: "", alt: "창가 햇살을 받으며 왼쪽을 바라보는 여성", objectPosition: "35% center" },
+    { src: "images/profile-3.jpg", category: "개인프로필", caption: "", alt: "머리카락 사이로 카메라를 응시하는 눈 클로즈업", objectPosition: "40% center" },
+    { src: "images/profile-4.jpg", category: "개인프로필", caption: "", alt: "야외 테라스에서 두 손을 포갠 채 위를 올려다보는 여성" },
+    { src: "images/profile-5.jpg", category: "개인프로필", caption: "", alt: "창가 빛을 등진 채 옆모습을 보이는 여성", objectPosition: "100% center" },
+    { src: "images/profile-6.jpg", category: "개인프로필", caption: "", alt: "어두운 배경 앞에서 카메라를 바라보는 얼굴 클로즈업", objectPosition: "25% center" },
+    { src: "images/custom-1.jpg", category: "맞춤 스냅", caption: "", alt: "가을 들판에서 손을 잡고 걸어가는 두 아이의 뒷모습" },
+    { src: "images/custom-2.jpg", category: "맞춤 스냅", caption: "", alt: "햇살 내린 오솔길에서 다정하게 선 두 아이" },
+    { src: "images/custom-3.jpg", category: "맞춤 스냅", caption: "", alt: "역광 속에서 서로를 꼭 안고 카메라를 바라보는 두 아이" },
+    { src: "images/custom-4.jpg", category: "맞춤 스냅", caption: "", alt: "나무가 우거진 오솔길을 아이와 손잡고 걸어가는 엄마의 뒷모습", objectPosition: "45% center" },
+    { src: "images/custom-5.jpg", category: "맞춤 스냅", caption: "", alt: "물가에서 나란히 선 여섯 가족 (얼굴은 흐림 처리)" },
   ],
 
   /* ---------- 사진이 아직 없는 분류의 플레이스홀더 카드 ----------
@@ -79,22 +96,10 @@ window.SITE_DATA = {
      · label: 카드 맨 위 작은 분류 라벨
      · title: 가운데 명조 문구 / text: 그 아래 작은 문구
      · cta: 카드 아래 링크 문구 (누르면 아래 촬영 상품 섹션으로 이동해요)
-     · 분류 이름을 키로 써요. ("커플" · "홈스냅" · "맞춤 스냅") */
+     · 분류 이름을 키로 써요. (지금은 "홈스냅" 하나만 남아 있어요) */
   galleryPlaceholders: {
-    "커플": {
-      label: "커플 스냅",
-      title: "여러분의 추억으로 채워집니다",
-      text: "실제 촬영 사진이 준비되는 대로 이 자리에 놓입니다",
-      cta: "상품 보기",
-    },
     "홈스냅": {
       label: "홈 스냅",
-      title: "여러분의 추억으로 채워집니다",
-      text: "실제 촬영 사진이 준비되는 대로 이 자리에 놓입니다",
-      cta: "상품 보기",
-    },
-    "맞춤 스냅": {
-      label: "맞춤 스냅",
       title: "여러분의 추억으로 채워집니다",
       text: "실제 촬영 사진이 준비되는 대로 이 자리에 놓입니다",
       cta: "상품 보기",
