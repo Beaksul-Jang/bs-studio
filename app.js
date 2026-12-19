@@ -123,7 +123,7 @@
      · 실제 사진(data.js 의 gallery)과
        아직 사진이 없는 분류의 플레이스홀더 카드(data.js 의 galleryPlaceholders)를
        한 화면에 같이 그려요.
-     · 플레이스홀더 카드는 라이트박스 대상이 아니고, 누르면 촬영 상품(#products)으로 이동해요.
+     · 플레이스홀더 카드는 라이트박스 대상이 아니고, 누르면 촬영 상품 페이지(products.html)로 이동해요.
      ------------------------------------------------------------------ */
   var galleryItems = [];       // data.js 의 gallery (실제 사진)
   var galleryCards = [];       // 화면에 그리는 카드 (사진 카드 + 플레이스홀더 카드)
@@ -1291,7 +1291,7 @@
       body.appendChild(notes);
     }
 
-    /* 하단 버튼 — 페이지 안 주소(#products)는 상세 창을 닫고 그 위치로 이동해요 */
+    /* 하단 버튼 — 페이지 안 주소(#...)는 상세 창을 닫고 그 위치로 이동하고, 페이지 주소(products.html 등)는 그 페이지로 이동해요 */
     var cta = d.cta || (ev.linkUrl ? { label: ev.linkLabel || "자세히 보기", href: ev.linkUrl } : null);
     if (cta && cta.href && cta.label) {
       var a = el("a", "btn btn-ink event-modal-cta");
