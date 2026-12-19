@@ -628,6 +628,31 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .event-card:first-child { border-left: 0; padding-left: 0; }
 .event-card:last-child { padding-right: 0; }
 
+/* 이벤트가 1개만 남았을 때: 사진(왼쪽) + 글(오른쪽) 가로형 카드로 균형 유지 */
+.event-grid-single { grid-template-columns: minmax(0, 1fr); }
+.event-grid-single > .event-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  grid-template-rows: auto auto auto 1fr;
+  column-gap: clamp(28px, 4vw, 56px);
+  align-items: start;
+  padding: 30px 0 32px;
+}
+.event-grid-single > .event-card .event-photo {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  margin: 0;
+}
+.event-grid-single > .event-card .event-meta { grid-column: 2; grid-row: 1; }
+.event-grid-single > .event-card .event-title { grid-column: 2; grid-row: 2; }
+.event-grid-single > .event-card .event-text { grid-column: 2; grid-row: 3; }
+.event-grid-single > .event-card .event-link {
+  grid-column: 2;
+  grid-row: 4;
+  align-self: end;
+  justify-self: start;
+}
+
 .event-photo {
   margin: 0 0 24px;
   padding: 8px;
@@ -1600,6 +1625,9 @@ legend.review-label { margin-bottom: 7px; }
   .event-card:last-child { padding: 26px 0 30px; border-left: 0; }
   .event-card:first-child { padding-top: 28px; }
   .event-card + .event-card { border-top: 1px solid var(--line); }
+  .event-grid-single > .event-card { display: flex; flex-direction: column; padding: 26px 0 30px; }
+  .event-grid-single > .event-card .event-photo { margin: 0 0 20px; }
+  .event-grid-single > .event-card .event-link { grid-column: auto; grid-row: auto; align-self: flex-start; margin-top: 22px; }
 
   .mobile-bar { display: flex; }
   .site-footer { padding-bottom: 104px; }

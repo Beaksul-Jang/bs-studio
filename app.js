@@ -590,17 +590,22 @@
      진행 중인 이벤트 (data.js 의 events)
      · enabled: false 이거나 항목이 없으면 섹션을 통째로 숨겨요.
      ------------------------------------------------------------------ */
+  function visibleEvents() {
+    return (D.events || []).filter(function (ev) {
+      return ev && ev.enabled !== false && ev.title;
+    });
+  }
+
   function renderEvents() {
     var section = $("#events");
     var grid = $("#eventGrid");
     if (!section || !grid) return;
-    var list = (D.events || []).filter(function (ev) {
-      return ev && ev.enabled !== false && ev.title;
-    });
+    var list = visibleEvents();
     if (!list.length) { section.hidden = true; return; }
     section.hidden = false;
+    grid.classList.toggle("event-grid-single", list.length === 1);
     grid.innerHTML = "";
-    list.forEach(function (ev) {
+    list.forEach(function (ev, index) {
       var card = el("article", "event-card");
       card.dataset.id = ev.id || "";
       var detailed = !!(ev.detail && typeof ev.detail === "object");
@@ -618,12 +623,15 @@
         card.appendChild(fig);
       }
 
-      /* 작은 영문 라벨 — EVENT 01 · ~2027.03.31 */
+      /* 작은 영문 라벨 — 보이는 순서대로 EVENT 01 · 02 … 가 자동으로 붙어요 */
       var meta = el("p", "event-meta");
-      if (ev.label) meta.appendChild(el("span", "event-no", ev.label));
-      if (ev.label && ev.period) meta.appendChild(el("span", "event-sep", "·"));
-      if (ev.period) meta.appendChild(el("span", "event-period", ev.period));
-      if (meta.childNodes.length) card.appendChild(meta);
+      var no = "EVENT " + pad2(index + 1);
+      meta.appendChild(el("span", "event-no", no));
+      if (ev.period) {
+        meta.appendChild(el("span", "event-sep", "·"));
+        meta.appendChild(el("span", "event-period", ev.period));
+      }
+      card.appendChild(meta);
 
       card.appendChild(el("h3", "event-title", ev.title));
       if (ev.text) card.appendChild(el("p", "event-text", ev.text));
@@ -662,7 +670,7 @@
     var grid = $("#productGrid");
     if (!grid) return;
     grid.innerHTML = "";
-    (D.products || []).forEach(function (p, i) {
+    (D.products || []).filter(function (p) { return p && p.enabled !== false; }).forEach(function (p, i) {
       var row = el("article", "product-row");
       row.dataset.id = p.id || "";
 
@@ -776,7 +784,7 @@
   var REVIEW_MAX_TEXT = 500;
   var reviewProducts = (Array.isArray(D.reviewProducts) && D.reviewProducts.length)
     ? D.reviewProducts.slice()
-    : (D.products || []).map(function (p) { return p.name; }).filter(Boolean);
+    : (D.products || []).filter(function (p) { return p && p.enabled !== false; }).map(function (p) { return p.name; }).filter(Boolean);
   var localReviews = [];    // 이 기기 브라우저에 저장된 후기 (최신순)
   var remoteReviews = [];   // 외부 저장소(reviewEndpointUrl)에서 읽어 온 후기
   var reviewStatusEl = null;
@@ -1261,7 +1269,10 @@
     actions.innerHTML = "";
 
     var eyebrow = $("#eventModalEyebrow");
-    if (eyebrow) eyebrow.textContent = [ev.label, d.period || ev.period].filter(Boolean).join(" · ") || "EVENT";
+    var visible = visibleEvents();
+    var visibleIndex = visible.indexOf(ev);
+    var modalNo = visibleIndex >= 0 ? "EVENT " + pad2(visibleIndex + 1) : (ev.label || "");
+    if (eyebrow) eyebrow.textContent = [modalNo, d.period || ev.period].filter(Boolean).join(" · ") || "EVENT";
     var title = $("#eventModalTitle");
     if (title) title.textContent = ev.title || "";
 

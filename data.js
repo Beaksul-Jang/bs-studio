@@ -109,9 +109,13 @@ window.SITE_DATA = {
     },
   },
 
-  /* ---------- 진행 중인 이벤트 (촬영 상품 위 2열 카드) ----------
+  /* ---------- 진행 중인 이벤트 (촬영 상품 위 카드) ----------
      · enabled: true 이면 홈페이지에 보이고, false 로 바꾸면 잠시 숨겨요.
-     · 화면에는 label · period 가 "EVENT 01 · ~2027.03.31" 처럼 작은 영문 라벨로 보여요.
+     · 2개면 2열, 1개만 보이면 사진 왼쪽·글 오른쪽의 가로 카드로 자동 정리돼요.
+     · [2026-12-19 보관] 대학생·수험표·신학기 특가는 2027년 2월 1일 재오픈 예정이라
+       지금은 enabled: false 로 내려 두었어요. 2월에 true 로만 바꾸면 카드·상세 모달이 바로 살아나요.
+       (기간 문구·배너도 2027.02.01 ~ 05.31 기준으로 미리 정비해 두었습니다.)
+     · 화면에는 보이는 순서대로 붙는 `EVENT 01` 번호와 period 가 `EVENT 01 · 상시` 처럼 작은 영문 라벨로 보여요. (label 값은 쓰지 않아요)
      · image: images/ 폴더의 실제 촬영 사진 (가로 3:2 비율 권장)
      · 카드를 누르면 상세 창(모달)이 열려요. 상세 창 내용은 각 이벤트의 detail 안에 적어요.
        detail 이 없는 이벤트는 카드 링크(linkUrl)로 바로 이동해요.
@@ -127,19 +131,19 @@ window.SITE_DATA = {
   events: [
     {
       id: "student",
-      enabled: true,
+      enabled: false,   // 2027.02.01(월) 특가 재오픈 예정 — 2월에 true 로 바꾸면 바로 복구
       label: "EVENT 01",
-      period: "~2027.03.31",
+      period: "2027.02.01 ~ 05.31",
       title: "대학생 · 수험표 · 신학기 특가",
       text: "두 분 중 한 분만 대학생이거나 수험표가 있어도 적용됩니다. 2인 2시간 150,000원으로 신학기의 한 장면을 담아 드립니다.",
       image: "images/event-student.png",
-      imageAlt: "대학생 · 수험표 · 신학기 특가 — SPECIAL OFFER · ~2027.03.31, 2인 2시간 · 150,000원 타이포 배너", 
+      imageAlt: "대학생 · 수험표 · 신학기 특가 — SPECIAL OFFER · 2027.02.01 ~ 05.31, 2인 2시간 · 150,000원 타이포 배너", 
       linkLabel: "자세히 보기",
       linkUrl: "https://bs-studio.pixpics.io/booking/" + encodeURIComponent("대학생-수험표-신학기-특가"),
       detail: {
-        period: "~2027. 3. 31까지",
+        period: "2027. 2. 1 ~ 5. 31까지",
         facts: [
-          { label: "기간", value: "~2027. 3. 31까지" },
+          { label: "기간", value: "2027. 2. 1 ~ 5. 31까지" },
           { label: "요금 · 시간", value: "2인 150,000원 · 2시간 (120분)" },
           { label: "대상", value: "두 분 중 한 분만 대학생(재학·휴학)이거나 수험표 소지자여도 적용" },
           { label: "제공 내역", value: "원본 150~200장 전체 제공 · 수정본 3장 제공 + SNS 동의 시 2장 (총 5장) · 추가 구매 가능" },
@@ -171,7 +175,7 @@ window.SITE_DATA = {
         period: "상시 진행",
         facts: [
           { label: "기간", value: "상시 진행" },
-          { label: "적용 상품", value: "커플스냅 · 홈스냅 · 개인프로필 · 맞춤 스냅 · 특가 전 상품" },
+          { label: "적용 상품", value: "커플스냅 · 홈스냅 · 개인프로필 · 맞춤 스냅" },
           { label: "혜택", value: "백설 사진공방 인스타그램(@beaksul_photo)·홈페이지 포트폴리오 게시에 동의해 주시면 수정본 2장을 추가로 드립니다" },
           { label: "참여 방법", value: "예약 시 사전 설문 내 'SNS 포트폴리오 동의' 항목에서 동의를 선택해 주세요" },
         ],
@@ -256,9 +260,10 @@ window.SITE_DATA = {
     },
     {
       id: "student",
+      enabled: false,   // 2027.02.01(월) 특가 재오픈 예정 — true 로 바꾸면 상품 목록에 다시 보여요 (reviewProducts 에도 이름 추가)
       name: "대학생·수험표·신학기 특가",
       en: "Special",
-      tag: "2027. 3. 31까지",
+      tag: "2027. 2. 1 ~ 5. 31",
       tagline: "대학생·수험표·신학기를 맞는 두 분을 위한 한정 특가입니다.",
       price: "150,000원",
       priceNote: "2시간 · 2인 (커플·친구)",
@@ -353,7 +358,7 @@ window.SITE_DATA = {
      · reviewStorageKey: 이 기기 브라우저(localStorage)에 저장되는 키 이름
        (값을 바꾸면 기존에 이 기기에 저장된 후기는 보이지 않아요)
      · reviewEndpointUrl / reviewSubmitUrl: 추후 외부 연동 자리 (아래 설명 참고) */
-  reviewProducts: ["커플스냅", "홈스냅", "개인프로필", "맞춤 스냅", "대학생·수험표·신학기 특가"],
+  reviewProducts: ["커플스냅", "홈스냅", "개인프로필", "맞춤 스냅"],   // 2027.02.01 특가 재오픈 시 "대학생·수험표·신학기 특가" 다시 추가
   reviewNotice:
     "지금 남긴 후기는 이 기기 브라우저에 먼저 저장됩니다. 추후 외부 저장소 연동이 열리면 전체 방문자에게도 함께 보여 드립니다.",
   reviewStorageKey: "bs_studio_reviews_v1",
