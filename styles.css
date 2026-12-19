@@ -679,6 +679,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   color: var(--muted);
 }
 .event-no { color: var(--ink); }
+.event-badge { color: var(--ink); }
 .event-sep { color: var(--muted-light); letter-spacing: 0; }
 .event-period { color: var(--muted); }
 

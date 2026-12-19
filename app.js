@@ -627,6 +627,10 @@
       var meta = el("p", "event-meta");
       var no = "EVENT " + pad2(index + 1);
       meta.appendChild(el("span", "event-no", no));
+      if (ev.badge) {
+        meta.appendChild(el("span", "event-sep", "·"));
+        meta.appendChild(el("span", "event-badge", ev.badge));
+      }
       if (ev.period) {
         meta.appendChild(el("span", "event-sep", "·"));
         meta.appendChild(el("span", "event-period", ev.period));
