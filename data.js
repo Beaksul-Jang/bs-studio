@@ -44,8 +44,8 @@ window.SITE_DATA = {
   /* ---------- 히어로 (맨 위 대표 사진) ---------- */
   hero: {
     image: "images/hero.jpg",
-    imageAlt: "노을 진 억새밭 길을 나란히 걷는 두 사람의 뒷모습 (샘플 이미지)",
-    imageCaption: "Fig. 01 — 억새밭 산책 (샘플 이미지)",
+    imageAlt: "초록 들판에 서서 하얀 꽃다발을 두 손으로 쥔 여성의 모습",
+    imageCaption: "Fig. 01 — 초록 들판의 하얀 꽃다발",
     eyebrow: "장준승 작가 · 경남 진주·사천 · 매주 월·화요일 촬영",
     title: "빛과 여백으로,\n그날의 장면을 남깁니다",
     description:

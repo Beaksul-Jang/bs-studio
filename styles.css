@@ -267,7 +267,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
-  object-position: center 55%;
+  /* 와이드 파노라마 대표 사진: 왼쪽 여백(로고 자리)을 남기고 인물을 오른쪽에 둔다 */
+  object-position: 70% center;
   background: var(--paper-mute);
 }
 /* 명함 앞면처럼 사진 왼쪽 가장자리에 걸쳐 놓인 검정 원형 로고 */
@@ -1255,7 +1256,7 @@ legend.review-label { margin-bottom: 7px; }
   .hero-eyebrow { font-size: 0.68rem; letter-spacing: 0.1em; gap: 10px; }
   .hero-eyebrow::before { width: 20px; }
   .hero-title { font-size: clamp(2.05rem, 9.6vw, 2.6rem); line-height: 1.4; }
-  .hero-frame #heroImage { aspect-ratio: 4 / 3; }
+  .hero-frame #heroImage { aspect-ratio: 4 / 3; object-position: 80% center; }
   .hero-desc { font-size: 0.9rem; line-height: 1.9; margin-bottom: 24px; }
   .hero-actions { gap: 14px 20px; }
   .hero-actions .btn { flex: 1; min-width: 150px; }
