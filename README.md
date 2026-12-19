@@ -65,7 +65,33 @@ galleryPlaceholders: {
 
 ---
 
-## 2. 촬영 상품 고치기
+## 2. 진행 중인 이벤트 (events)
+
+`data.js`의 **`events: [`** 안에 이벤트가 들어 있어요. 지금은 촬영 상품 바로 위에 2열 카드로 보여요.
+카드에는 **실제 촬영 사진 · 작은 영문 라벨 · 명조 제목 · 한두 줄 설명 · 얇은 링크**만 담겨 있어요.
+
+```js
+{
+  id: "student",
+  enabled: true,                 // ★ false 로 바꾸면 이 이벤트를 잠깐 숨겨요
+  label: "EVENT 01",
+  period: "~2027.03.31",         // 화면에는 "EVENT 01 · ~2027.03.31" 로 붙어 보여요
+  title: "대학생 · 수험표 · 신학기 특가",
+  text: "두 분 중 한 분만 대학생이거나 수험표가 있어도 적용됩니다. ...",
+  image: "images/couple-1.jpg",   // images/ 폴더의 실제 촬영 사진 (가로 3:2 권장)
+  imageAlt: "사진 설명 (화면에는 안 보여요)",
+  linkLabel: "예약하기",
+  linkUrl: "https://bs-studio.pixpics.io/booking/" + encodeURIComponent("대학생-수험표-신학기-특가"),
+},
+```
+
+- `linkUrl` 은 **같은 창에서** 이동해요. (`#products` 처럼 페이지 안 주소도 쓸 수 있어요.)
+- 이벤트를 켜고 끌 때는 `enabled: true/false` 만 바꾸면 돼요. 목록이 비거나 모두 `false` 이면 이벤트 섹션 자체가 숨겨져요.
+- 카드 순서는 목록의 줄 순서를 따르고, 이벤트는 지금 2개(대학생 특가 · SNS 포트폴리오 동의 시 수정본 +2장)가 들어 있어요.
+
+---
+
+## 3. 촬영 상품 고치기
 
 `data.js`의 **`products: [`** 안에 상품 5종이 들어 있어요. 가격·시간·제공 내역·링크를 글자만 바꾸면 홈페이지에 바로 반영돼요.
 
@@ -94,7 +120,7 @@ galleryPlaceholders: {
 
 ---
 
-## 3. 후기 남기기 · 후기 관리
+## 4. 후기 남기기 · 후기 관리
 
 ### [후기 남기기] 작성 폼
 홈페이지의 **[후기 남기기]** 버튼을 누르면 바로 후기를 쓸 수 있는 폼이 열려요.
@@ -144,7 +170,7 @@ galleryPlaceholders: {
 
 ---
 
-## 4. 색감·글꼴 바꾸기 (선택)
+## 5. 색감·글꼴 바꾸기 (선택)
 
 `styles.css` 맨 위 `:root { ... }` 의 색상 값만 바꾸면 홈페이지 전체 분위기가 바뀌어요.
 
@@ -159,7 +185,7 @@ galleryPlaceholders: {
 
 ---
 
-## 5. GitHub Pages 로 올리기 (배포)
+## 6. GitHub Pages 로 올리기 (배포)
 
 1. GitHub에 `Beaksul-Jang/bs-studio` 저장소가 있고 Pickle(GitHub 연결)에 공유돼 있으면, 이 폴더에서 `bash deploy.sh` 를 실행하면 커밋·푸시·Pages 활성화를 한 번에 해요. (직접 `git push` 해도 돼요.)
 2. 저장소 **Settings → Pages → Build and deployment**

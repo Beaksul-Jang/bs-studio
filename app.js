@@ -355,6 +355,62 @@
   }
 
   /* ------------------------------------------------------------------
+     진행 중인 이벤트 (data.js 의 events)
+     · enabled: false 이거나 항목이 없으면 섹션을 통째로 숨겨요.
+     ------------------------------------------------------------------ */
+  function renderEvents() {
+    var section = $("#events");
+    var grid = $("#eventGrid");
+    if (!section || !grid) return;
+    var list = (D.events || []).filter(function (ev) {
+      return ev && ev.enabled !== false && ev.title;
+    });
+    if (!list.length) { section.hidden = true; return; }
+    section.hidden = false;
+    grid.innerHTML = "";
+    list.forEach(function (ev) {
+      var card = el("article", "event-card");
+      card.dataset.id = ev.id || "";
+
+      /* 실제 촬영 사진 — 얇은 헤어라인 프레임 안에 가로 3:2로 담아요 */
+      if (ev.image) {
+        var fig = el("figure", "event-photo");
+        var img = el("img");
+        img.src = ev.image;
+        img.alt = ev.imageAlt || ev.title || "백설 사진공방 이벤트 사진";
+        img.loading = "lazy";
+        img.decoding = "async";
+        fig.appendChild(img);
+        card.appendChild(fig);
+      }
+
+      /* 작은 영문 라벨 — EVENT 01 · ~2027.03.31 */
+      var meta = el("p", "event-meta");
+      if (ev.label) meta.appendChild(el("span", "event-no", ev.label));
+      if (ev.label && ev.period) meta.appendChild(el("span", "event-sep", "·"));
+      if (ev.period) meta.appendChild(el("span", "event-period", ev.period));
+      if (meta.childNodes.length) card.appendChild(meta);
+
+      card.appendChild(el("h3", "event-title", ev.title));
+      if (ev.text) card.appendChild(el("p", "event-text", ev.text));
+
+      /* 얇은 링크 — 예약·상품 링크는 같은 창에서 이동해요 */
+      if (ev.linkUrl && ev.linkLabel) {
+        var a = el("a", "event-link");
+        a.href = ev.linkUrl;
+        a.setAttribute("aria-label", ev.linkLabel + " — " + ev.title);
+        a.appendChild(document.createTextNode(ev.linkLabel));
+        var arrow = el("span", "arrow", "→");
+        arrow.setAttribute("aria-hidden", "true");
+        a.appendChild(arrow);
+        card.appendChild(a);
+      }
+
+      grid.appendChild(card);
+    });
+  }
+
+  /* ------------------------------------------------------------------
      촬영 상품 카드
      ------------------------------------------------------------------ */
   function renderProducts() {
@@ -1037,6 +1093,7 @@
   renderHero();
   renderFeatures();
   renderGallery();
+  renderEvents();
   renderProducts();
   renderFaq();
   ensureReviewStatus();

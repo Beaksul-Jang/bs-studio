@@ -109,6 +109,39 @@ window.SITE_DATA = {
     },
   },
 
+  /* ---------- 진행 중인 이벤트 (촬영 상품 위 2열 카드) ----------
+     · enabled: true 이면 홈페이지에 보이고, false 로 바꾸면 잠시 숨겨요.
+     · 화면에는 label · period 가 "EVENT 01 · ~2027.03.31" 처럼 작은 영문 라벨로 보여요.
+     · image: images/ 폴더의 실제 촬영 사진 (가로 3:2 비율 권장)
+     · linkUrl: 픽스픽스 예약 주소(같은 창에서 이동) 또는 "#products" 같은 페이지 안 주소
+     · events 가 비어 있거나 모두 enabled: false 이면 이벤트 섹션 자체가 숨겨져요. */
+  events: [
+    {
+      id: "student",
+      enabled: true,
+      label: "EVENT 01",
+      period: "~2027.03.31",
+      title: "대학생 · 수험표 · 신학기 특가",
+      text: "두 분 중 한 분만 대학생이거나 수험표가 있어도 적용됩니다. 2인 2시간 150,000원으로 신학기의 한 장면을 담아 드립니다.",
+      image: "images/couple-1.jpg",
+      imageAlt: "놀이터 조형물에 기대 손을 얹고 먼 곳을 바라보는 남성",
+      linkLabel: "예약하기",
+      linkUrl: "https://bs-studio.pixpics.io/booking/" + encodeURIComponent("대학생-수험표-신학기-특가"),
+    },
+    {
+      id: "sns",
+      enabled: true,
+      label: "EVENT 02",
+      period: "상시",
+      title: "SNS 포트폴리오 동의 시 수정본 +2장",
+      text: "인스타그램·홈페이지 게시에 동의해 주시면, 모든 상품의 수정본을 2장 더 드립니다.",
+      image: "images/profile-2.jpg",
+      imageAlt: "창가 햇살을 받으며 왼쪽을 바라보는 여성",
+      linkLabel: "촬영 상품 보기",
+      linkUrl: "#products",
+    },
+  ],
+
   /* ---------- 촬영 상품 5종 ----------
      ※ 가격·시간·제공 내역은 2026-12-18 픽스픽스 예약 페이지(bs-studio.pixpics.io)에
         실제로 안내되고 있는 값이에요. 픽스픽스에서 상품을 바꾸면 여기도 같이 바꿔 주세요.
