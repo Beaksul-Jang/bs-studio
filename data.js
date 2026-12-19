@@ -113,7 +113,16 @@ window.SITE_DATA = {
      · enabled: true 이면 홈페이지에 보이고, false 로 바꾸면 잠시 숨겨요.
      · 화면에는 label · period 가 "EVENT 01 · ~2027.03.31" 처럼 작은 영문 라벨로 보여요.
      · image: images/ 폴더의 실제 촬영 사진 (가로 3:2 비율 권장)
-     · linkUrl: 픽스픽스 예약 주소(같은 창에서 이동) 또는 "#products" 같은 페이지 안 주소
+     · 카드를 누르면 상세 창(모달)이 열려요. 상세 창 내용은 각 이벤트의 detail 안에 적어요.
+       detail 이 없는 이벤트는 카드 링크(linkUrl)로 바로 이동해요.
+     · detail 구성
+         period     : 상세 창 위쪽 라벨 옆에 붙는 기간 (예: "~2027. 3. 31까지")
+         intro      : 제목 아래 한 줄 소개 (비우면 카드의 text 를 써요)
+         facts      : 1px 라인 표에 들어가는 항목들 [{ label, value }, ...]
+         notesTitle : 유의사항 제목 (기본 "안내 · 유의사항")
+         notes      : 유의사항 목록 (없으면 그 영역을 숨겨요)
+         cta        : 아래 버튼 { label, href } — href 가 "#products" 처럼 페이지 안 주소면
+                      상세 창을 닫고 그 위치로 이동해요.
      · events 가 비어 있거나 모두 enabled: false 이면 이벤트 섹션 자체가 숨겨져요. */
   events: [
     {
@@ -125,8 +134,27 @@ window.SITE_DATA = {
       text: "두 분 중 한 분만 대학생이거나 수험표가 있어도 적용됩니다. 2인 2시간 150,000원으로 신학기의 한 장면을 담아 드립니다.",
       image: "images/event-student.png",
       imageAlt: "대학생 · 수험표 · 신학기 특가 — SPECIAL OFFER · ~2027.03.31, 2인 2시간 · 150,000원 타이포 배너", 
-      linkLabel: "예약하기",
+      linkLabel: "자세히 보기",
       linkUrl: "https://bs-studio.pixpics.io/booking/" + encodeURIComponent("대학생-수험표-신학기-특가"),
+      detail: {
+        period: "~2027. 3. 31까지",
+        facts: [
+          { label: "기간", value: "~2027. 3. 31까지" },
+          { label: "요금 · 시간", value: "2인 150,000원 · 2시간 (120분)" },
+          { label: "대상", value: "두 분 중 한 분만 대학생(재학·휴학)이거나 수험표 소지자여도 적용" },
+          { label: "제공 내역", value: "원본 150~200장 전체 제공 · 수정본 3장 제공 + SNS 동의 시 2장 (총 5장) · 추가 구매 가능" },
+        ],
+        notesTitle: "안내 · 유의사항",
+        notes: [
+          "예약 시 사전 설문에 학생증·수험표 첨부 및 촬영 당일 실물 확인(미확인 시 정상가 차액 안내)",
+          "SNS 포트폴리오 동의 필수",
+          "매주 월·화요일 촬영 · 진주·사천 무료 출장(경남 출장비 별도)",
+        ],
+        cta: {
+          label: "예약하기",
+          href: "https://bs-studio.pixpics.io/booking/" + encodeURIComponent("대학생-수험표-신학기-특가"),
+        },
+      },
     },
     {
       id: "sns",
@@ -137,8 +165,21 @@ window.SITE_DATA = {
       text: "인스타그램·홈페이지 게시에 동의해 주시면, 모든 상품의 수정본을 2장 더 드립니다.",
       image: "images/event-sns.png",
       imageAlt: "SNS 동의 시 수정본 +2장 — ALL PACKAGES · 상시 혜택 타이포 배너", 
-      linkLabel: "촬영 상품 보기",
+      linkLabel: "자세히 보기",
       linkUrl: "#products",
+      detail: {
+        period: "상시 진행",
+        facts: [
+          { label: "기간", value: "상시 진행" },
+          { label: "적용 상품", value: "커플스냅 · 홈스냅 · 개인프로필 · 맞춤 스냅 · 특가 전 상품" },
+          { label: "혜택", value: "백설 사진공방 인스타그램(@beaksul_photo)·홈페이지 포트폴리오 게시에 동의해 주시면 수정본 2장을 추가로 드립니다" },
+          { label: "참여 방법", value: "예약 시 사전 설문 내 'SNS 포트폴리오 동의' 항목에서 동의를 선택해 주세요" },
+        ],
+        cta: {
+          label: "촬영 상품 보기",
+          href: "#products",
+        },
+      },
     },
   ],
 

@@ -371,6 +371,8 @@
     list.forEach(function (ev) {
       var card = el("article", "event-card");
       card.dataset.id = ev.id || "";
+      var detailed = !!(ev.detail && typeof ev.detail === "object");
+      if (detailed) card.classList.add("event-card-open");
 
       /* 실제 촬영 사진 — 얇은 헤어라인 프레임 안에 가로 3:2로 담아요 */
       if (ev.image) {
@@ -394,8 +396,19 @@
       card.appendChild(el("h3", "event-title", ev.title));
       if (ev.text) card.appendChild(el("p", "event-text", ev.text));
 
-      /* 얇은 링크 — 예약·상품 링크는 같은 창에서 이동해요 */
-      if (ev.linkUrl && ev.linkLabel) {
+      /* 얇은 링크 — detail 이 있으면 상세 창을 열고(카드 어디를 눌러도 열려요),
+         없으면 기존처럼 linkUrl 로 같은 창에서 이동해요 */
+      if (detailed) {
+        var btn = el("button", "event-link");
+        btn.type = "button";
+        btn.setAttribute("aria-label", "자세히 보기 — " + ev.title);
+        btn.appendChild(document.createTextNode("자세히 보기"));
+        var btnArrow = el("span", "arrow", "→");
+        btnArrow.setAttribute("aria-hidden", "true");
+        btn.appendChild(btnArrow);
+        btn.addEventListener("click", function () { openEventModal(ev.id); });
+        card.appendChild(btn);
+      } else if (ev.linkUrl && ev.linkLabel) {
         var a = el("a", "event-link");
         a.href = ev.linkUrl;
         a.setAttribute("aria-label", ev.linkLabel + " — " + ev.title);
@@ -993,6 +1006,103 @@
   }
 
   /* ------------------------------------------------------------------
+     이벤트 상세 모달 (data.js 의 events[].detail)
+     · 카드를 누르면 열리고, 배경·× 버튼·ESC 로 닫혀요.
+     · detail 이 없는 이벤트는 열지 않아요.
+     ------------------------------------------------------------------ */
+  var eventModal, eventLastFocus;
+
+  function findEvent(id) {
+    var list = D.events || [];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i] && list[i].id === id) return list[i];
+    }
+    return null;
+  }
+
+  function buildEventDetail(ev) {
+    var d = ev.detail || {};
+    var body = $("#eventModalBody");
+    var actions = $("#eventModalActions");
+    if (!body || !actions) return;
+    body.innerHTML = "";
+    actions.innerHTML = "";
+
+    var eyebrow = $("#eventModalEyebrow");
+    if (eyebrow) eyebrow.textContent = [ev.label, d.period || ev.period].filter(Boolean).join(" · ") || "EVENT";
+    var title = $("#eventModalTitle");
+    if (title) title.textContent = ev.title || "";
+
+    var intro = d.intro || ev.text;
+    if (intro) body.appendChild(el("p", "event-modal-intro", intro));
+
+    /* 1px 라인 표: 기간 · 대상 · 혜택 등 */
+    if (d.facts && d.facts.length) {
+      var dl = el("dl", "event-detail");
+      d.facts.forEach(function (f) {
+        if (!f) return;
+        var row = el("div", "event-detail-row");
+        row.appendChild(el("dt", null, f.label || ""));
+        row.appendChild(el("dd", null, f.value || ""));
+        dl.appendChild(row);
+      });
+      body.appendChild(dl);
+    }
+
+    /* 유의사항 */
+    if (d.notes && d.notes.length) {
+      var notes = el("div", "event-notes");
+      notes.appendChild(el("p", "event-notes-title", d.notesTitle || "안내 · 유의사항"));
+      var ul = el("ul", "event-notes-list");
+      d.notes.forEach(function (n) { if (n) ul.appendChild(el("li", null, n)); });
+      notes.appendChild(ul);
+      body.appendChild(notes);
+    }
+
+    /* 하단 버튼 — 페이지 안 주소(#products)는 상세 창을 닫고 그 위치로 이동해요 */
+    var cta = d.cta || (ev.linkUrl ? { label: ev.linkLabel || "자세히 보기", href: ev.linkUrl } : null);
+    if (cta && cta.href && cta.label) {
+      var a = el("a", "btn btn-ink event-modal-cta");
+      a.href = cta.href;
+      if (cta.href.charAt(0) === "#") {
+        a.addEventListener("click", function (e) {
+          var target = document.querySelector(cta.href);
+          if (!target) return;
+          e.preventDefault();
+          closeEventModal(true);
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+          if (window.history && history.replaceState) history.replaceState(null, "", cta.href);
+        });
+      }
+      a.appendChild(document.createTextNode(cta.label));
+      var arrow = el("span", "arrow", "→");
+      arrow.setAttribute("aria-hidden", "true");
+      a.appendChild(arrow);
+      actions.appendChild(a);
+    }
+  }
+
+  function openEventModal(id) {
+    eventModal = $("#eventModal");
+    var ev = findEvent(id);
+    if (!eventModal || !ev || !ev.detail) return;
+    eventLastFocus = document.activeElement;
+    buildEventDetail(ev);
+    var card = $(".modal-card", eventModal);
+    if (card) card.scrollTop = 0;
+    eventModal.hidden = false;
+    document.body.style.overflow = "hidden";
+    var closeBtn = $("#eventModalClose");
+    if (closeBtn) closeBtn.focus();
+  }
+  function closeEventModal(skipFocus) {
+    if (!eventModal || eventModal.hidden) return;
+    eventModal.hidden = true;
+    document.body.style.overflow = "";
+    if (!skipFocus && eventLastFocus && eventLastFocus.focus) eventLastFocus.focus();
+  }
+
+  /* ------------------------------------------------------------------
      헤더 · 모바일 메뉴 · 하단 바
      ------------------------------------------------------------------ */
   function initChrome() {
@@ -1071,10 +1181,19 @@
       });
     }
 
+    var evModal = $("#eventModal");
+    if (evModal) {
+      $("#eventModalClose").addEventListener("click", function () { closeEventModal(); });
+      evModal.addEventListener("click", function (e) {
+        if (e.target.closest("[data-close-modal]")) closeEventModal();
+      });
+    }
+
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") {
         closeLightbox();
         closeReviewModal();
+        closeEventModal();
         var nav = $("#siteNav"), toggle = $("#menuToggle");
         if (nav && nav.classList.contains("is-open")) {
           nav.classList.remove("is-open");

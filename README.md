@@ -68,7 +68,8 @@ galleryPlaceholders: {
 ## 2. 진행 중인 이벤트 (events)
 
 `data.js`의 **`events: [`** 안에 이벤트가 들어 있어요. 지금은 촬영 상품 바로 위에 2열 카드로 보여요.
-카드에는 **이벤트 배너 이미지 · 작은 영문 라벨 · 명조 제목 · 한두 줄 설명 · 얇은 링크**만 담겨 있어요.
+카드에는 **이벤트 배너 이미지 · 작은 영문 라벨 · 명조 제목 · 한두 줄 설명 · `자세히 보기 →` 버튼**이 담겨 있어요.
+카드(배너·제목·`자세히 보기`)를 누르면 **상세 내용 창(모달)**이 열려요. 배경 클릭 · `×` · `ESC`로 닫혀요.
 지금 배너 2종(`event-student.png`, `event-sns.png`, 1200×800)은 인물 사진 없이 홈페이지 톤(미색·먹색·1px 테두리·명조)으로 만든 타이포 이미지예요. 원본 소스는 `work-pixpics/banner-src/banner.html`에 있어요.
 
 ```js
@@ -81,12 +82,32 @@ galleryPlaceholders: {
   text: "두 분 중 한 분만 대학생이거나 수험표가 있어도 적용됩니다. ...",
   image: "images/event-student.png",   // images/ 폴더의 이벤트 배너 이미지 (가로 3:2 권장)
   imageAlt: "사진 설명 (화면에는 안 보여요)",
-  linkLabel: "예약하기",
+  linkLabel: "자세히 보기",
   linkUrl: "https://bs-studio.pixpics.io/booking/" + encodeURIComponent("대학생-수험표-신학기-특가"),
+  detail: {                      // ★ 카드를 눌렀을 때 열리는 상세 창 내용
+    period: "~2027. 3. 31까지", // 상세 창 위쪽 라벨 옆에 붙는 기간
+    facts: [
+      { label: "기간", value: "~2027. 3. 31까지" },
+      { label: "요금 · 시간", value: "2인 150,000원 · 2시간 (120분)" },
+    ],
+    notesTitle: "안내 · 유의사항",
+    notes: ["SNS 포트폴리오 동의 필수"],
+    cta: { label: "예약하기", href: "https://bs-studio.pixpics.io/booking/" + encodeURIComponent("대학생-수험표-신학기-특가") },
+  },
 },
 ```
 
-- `linkUrl` 은 **같은 창에서** 이동해요. (`#products` 처럼 페이지 안 주소도 쓸 수 있어요.)
+| 필드 | 설명 |
+|---|---|
+| `detail.period` | 상세 창 위쪽 라벨에 붙는 기간 (`EVENT 01 · ~2027. 3. 31까지`) |
+| `detail.intro` | 제목 아래 한 줄 소개. 비우면 카드의 `text`를 써요 |
+| `detail.facts` | 1px 라인 표에 들어가는 `{ label, value }` 목록 (기간·요금·대상·혜택 등) |
+| `detail.notesTitle` | 유의사항 제목. 비우면 `안내 · 유의사항` |
+| `detail.notes` | 유의사항 목록. 비워 두면 그 영역이 숨겨져요 |
+| `detail.cta` | 상세 창 아래 버튼 `{ label, href }`. `href`가 `#products` 같은 페이지 안 주소면 상세 창을 닫고 그 위치로 이동해요 |
+
+- 카드에는 항상 `자세히 보기 →`가 붙고, 카드 어디를 눌러도 `detail` 상세 창이 열려요.
+- `detail`을 빼면 상세 창 없이 예전처럼 `linkUrl`로 바로 이동해요. `linkUrl`은 **같은 창에서** 이동해요.
 - 이벤트를 켜고 끌 때는 `enabled: true/false` 만 바꾸면 돼요. 목록이 비거나 모두 `false` 이면 이벤트 섹션 자체가 숨겨져요.
 - 카드 순서는 목록의 줄 순서를 따르고, 이벤트는 지금 2개(대학생 특가 · SNS 포트폴리오 동의 시 수정본 +2장)가 들어 있어요.
 

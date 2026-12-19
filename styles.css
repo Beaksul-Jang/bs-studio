@@ -615,12 +615,16 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   border-top: 1px solid var(--ink);
 }
 .event-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-width: 0;
   padding: 30px 32px 32px;
   border-left: 1px solid var(--line);
 }
+.event-card-open { cursor: pointer; }
+.event-card-open .event-photo img { transition: opacity 0.25s ease; }
+.event-card-open:hover .event-photo img { opacity: 0.88; }
 .event-card:first-child { border-left: 0; padding-left: 0; }
 .event-card:last-child { padding-right: 0; }
 
@@ -683,6 +687,16 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .event-link .arrow { transition: transform 0.25s ease; }
 .event-link:hover .arrow { transform: translateX(4px); }
+/* 카드 하단 "자세히 보기" 버튼 — ::after 로 카드 전체가 클릭 영역이 돼요 */
+button.event-link {
+  padding: 0 0 4px;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  background: none;
+  text-align: left;
+}
+.event-card-open .event-link::after { content: ""; position: absolute; inset: 0; }
+.event-card-open .event-link:focus-visible { outline-offset: 4px; }
 
 /* =====================================================================
    촬영 상품 — 1px 라인 테이블형 에디토리얼 인덱스 (01~05)
@@ -1059,6 +1073,64 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .modal-body strong { color: var(--ink); font-weight: 500; }
 .modal-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; }
 .modal-actions .btn { width: 100%; }
+
+/* ---------- 이벤트 상세 모달 (EVENT 01 · 02) ---------- */
+.event-modal-card { max-width: 560px; }
+.event-modal-intro {
+  margin-bottom: 22px;
+  font-size: 0.88rem;
+  line-height: 1.85;
+  color: var(--ink-soft);
+}
+.event-detail {
+  margin: 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+.event-detail-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+.event-detail-row:last-child { border-bottom: 0; }
+.event-detail-row dt {
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.95;
+  color: var(--muted);
+}
+.event-detail-row dd {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.8;
+  color: var(--ink);
+}
+.event-notes { margin-top: 22px; }
+.event-notes-title {
+  margin-bottom: 8px;
+  font-size: 0.64rem;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+}
+.event-notes-list li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 0.82rem;
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+.event-notes-list li + li { margin-top: 5px; }
+.event-notes-list li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--muted-light);
+}
+.event-modal-cta .arrow { transition: transform 0.25s ease; }
+.event-modal-cta:hover .arrow { transform: translateX(4px); }
 
 .review-form { display: flex; flex-direction: column; gap: 18px; margin-top: 4px; text-align: left; }
 .review-field { display: flex; flex-direction: column; gap: 7px; min-width: 0; margin: 0; padding: 0; border: 0; }
@@ -1460,6 +1532,10 @@ legend.review-label { margin-bottom: 7px; }
   .lightbox-figure img { max-height: 66svh; }
   .modal { padding: 12px; }
   .modal-card { padding: 32px 20px 24px; max-height: 94svh; }
+  .event-modal-card { padding: 30px 20px 22px; }
+  .event-detail-row { grid-template-columns: 1fr; gap: 2px; padding: 11px 0; }
+  .event-detail-row dt { line-height: 1.6; }
+  .event-detail-row dd { font-size: 0.86rem; }
 }
 
 @media (max-width: 380px) {
