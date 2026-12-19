@@ -26,6 +26,21 @@
     return node;
   }
 
+  /* 고객 이름 가운데 글자 가리기
+     · 2글자: 김철 → 김*
+     · 3글자: 홍길동 → 홍*동
+     · 4글자 이상: 남궁민수 → 남**수
+     · 이미 *가 들어 있으면 그대로 유지 */
+  function maskName(name) {
+    var s = String(name == null ? "" : name).trim().replace(/\s+/g, " ");
+    if (!s) return "";
+    if (s.indexOf("*") !== -1) return s;
+    var chars = Array.from(s);
+    if (chars.length <= 1) return s;
+    if (chars.length === 2) return chars[0] + "*";
+    return chars[0] + new Array(chars.length - 1).join("*") + chars[chars.length - 1];
+  }
+
   /* ------------------------------------------------------------------
      링크 연결 (data.js 의 links 값으로)
      ------------------------------------------------------------------ */
@@ -175,10 +190,14 @@
     img.loading = "lazy";
     img.decoding = "async";
     btn.appendChild(img);
-    var cap = el("span", "gallery-caption");
-    cap.appendChild(el("span", "gallery-cat", g.category || ""));
-    cap.appendChild(el("span", "gallery-cap-text", g.caption || ""));
-    btn.appendChild(cap);
+    /* 사진 아래 캡션은 쓰지 않아요 (caption 이 비어 있으면 캡션 영역 자체를 그리지 않음) */
+    var capText = String(g.caption || "").trim();
+    if (capText) {
+      var cap = el("span", "gallery-caption");
+      cap.appendChild(el("span", "gallery-cat", g.category || ""));
+      cap.appendChild(el("span", "gallery-cap-text", capText));
+      btn.appendChild(cap);
+    }
     btn.addEventListener("click", function () {
       var vi = visiblePhotos.indexOf(i);
       if (vi >= 0) openLightbox(vi);
@@ -306,8 +325,11 @@
     var img = $("#lightboxImage");
     img.src = g.src;
     img.alt = g.caption || g.category || "백설 사진공방 샘플 사진";
-    $("#lightboxCategory").textContent = g.category || "";
-    $("#lightboxCaption").textContent = g.caption || "";
+    var lbCap = String(g.caption || "").trim();
+    var lbCapEl = $("#lightboxCaption");
+    if (lbCapEl) { lbCapEl.textContent = lbCap; lbCapEl.hidden = !lbCap; }
+    var lbCatEl = $("#lightboxCategory");
+    if (lbCatEl) { lbCatEl.textContent = g.category || ""; lbCatEl.hidden = !g.category; }
     $("#lightboxCount").textContent = (lightboxIndex + 1) + " / " + visiblePhotos.length;
     var multi = visiblePhotos.length > 1;
     $("#lightboxPrev").hidden = !multi;
@@ -461,7 +483,7 @@
   }
   function cleanReview(r) {
     if (!r || typeof r !== "object") return null;
-    var name = String(r.name == null ? "" : r.name).trim().slice(0, REVIEW_MAX_NAME);
+    var name = maskName(r.name).slice(0, REVIEW_MAX_NAME);
     var text = String(r.text == null ? "" : r.text).trim().slice(0, REVIEW_MAX_TEXT);
     if (!name || !text) return null;
     return {
@@ -517,7 +539,7 @@
     card.appendChild(el("p", "review-text", "“" + (r.text || "") + "”"));
 
     var meta = el("div", "review-meta");
-    meta.appendChild(el("span", "review-name", r.name || ""));
+    meta.appendChild(el("span", "review-name", maskName(r.name || "")));
     if (r.product) meta.appendChild(el("span", "review-product", r.product));
     meta.appendChild(el("span", "review-date", r.date || ""));
     card.appendChild(meta);
@@ -613,7 +635,7 @@
     nameInput.placeholder = "예: 김*연 또는 닉네임";
     nameInput.required = true;
     nameInput.setAttribute("aria-describedby", "reviewNameHint");
-    var nameHint = el("p", "review-hint", "실제 이름 대신 닉네임을 적어도 괜찮아요.");
+    var nameHint = el("p", "review-hint", "이름은 가운데 글자가 *로 가려져 보여요. 실제 이름 대신 닉네임을 적어도 괜찮아요.");
     nameHint.id = "reviewNameHint";
     nameField.appendChild(nameLabel);
     nameField.appendChild(nameInput);
@@ -720,7 +742,7 @@
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var name = nameInput.value.trim().replace(/\s+/g, " ");
+      var name = maskName(nameInput.value.trim().replace(/\s+/g, " "));
       var product = productSelect.value;
       var checked = form.querySelector('input[name="reviewRating"]:checked');
       var rating = clampRating(checked ? checked.value : 5);

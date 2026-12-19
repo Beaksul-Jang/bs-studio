@@ -7,8 +7,9 @@
    ▶ 사진 바꾸기 / 추가하기
      1) 새 사진 파일을 images/ 폴더에 넣어요. (예: images/wedding-01.jpg)
      2) 아래 gallery 목록에 한 줄을 추가해요.
-        { src: "images/wedding-01.jpg", category: "커플", caption: "캡션 글" },
+        { src: "images/wedding-01.jpg", category: "커플" },
         · category 는 "커플" / "홈스냅" / "개인프로필" / "맞춤 스냅" 중 하나
+        · caption(사진 아래 캡션 문구)은 쓰지 않아요. 비워 두면 표시되지 않아요.
         · 첫 사진(hero)은 맨 위 대표 사진이에요.
         · 아직 사진이 없는 분류는 galleryPlaceholders 의
           "여러분의 추억으로 채워집니다" 카드가 대신 보여요.
@@ -45,7 +46,7 @@ window.SITE_DATA = {
   hero: {
     image: "images/hero.jpg",
     imageAlt: "초록 들판에 서서 하얀 꽃다발을 두 손으로 쥔 여성의 모습",
-    imageCaption: "",   // 빈 문자열이면 대문 사진 아래 캡션을 숨긴다
+    imageCaption: "",   // 캡션 미사용 (빈 문자열이면 대문 사진 아래 캡션을 숨김)
     eyebrow: "장준승 작가 · 경남 진주·사천 · 매주 월·화요일 촬영",
     title: "빛과 여백으로,\n그날의 장면을 남깁니다",
     description:
@@ -65,11 +66,12 @@ window.SITE_DATA = {
   /* ---------- 포트폴리오 갤러리 ----------
      category: "커플" | "홈스냅" | "개인프로필" | "맞춤 스냅"
      · 실제 촬영 사진을 여기에 한 줄씩 추가해요.
+     · caption(사진 아래 캡션 문구)은 쓰지 않아요. 비워 두면 캡션이 표시되지 않아요.
      · 지금은 개인프로필 샘플 이미지(AI 생성) 1장만 들어 있어요.
        (hero 배경은 hero.image 에 따로 들어 있어요.)
      · 사진이 없는 분류(커플 · 홈스냅 · 맞춤 스냅)는 아래 galleryPlaceholders 카드가 대신 보여요. */
   gallery: [
-    { src: "images/profile-1.jpg", category: "개인프로필", caption: "카페 창가에서 남긴 90분 (샘플 이미지)" },
+    { src: "images/profile-1.jpg", category: "개인프로필", caption: "" },   // 캡션 미사용
   ],
 
   /* ---------- 사진이 아직 없는 분류의 플레이스홀더 카드 ----------
@@ -225,7 +227,9 @@ window.SITE_DATA = {
 
   /* ---------- 고객 후기 ----------
      sample: true  → 카드에 "예시 후기" 표시가 붙어요.
-     실제 후기를 넣을 때는 sample: false 로 적어 주세요. */
+     실제 후기를 넣을 때는 sample: false 로 적어 주세요.
+     name 은 가운데 글자를 *로 가려서 적어 주세요 (예: 김민수 → 김*수, 이진 → 이*).
+     화면에서도 maskName() 으로 한 번 더 가려요. */
   reviews: [
     {
       name: "김*연",
