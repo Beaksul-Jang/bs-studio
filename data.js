@@ -136,7 +136,7 @@ window.SITE_DATA = {
       title: "SNS 포트폴리오 동의 시 수정본 +2장",
       text: "인스타그램·홈페이지 게시에 동의해 주시면, 모든 상품의 수정본을 2장 더 드립니다.",
       image: "images/event-sns.png",
-      imageAlt: "포트폴리오 동의 시 수정본 +2장 — ALL PACKAGES · 상시 혜택 타이포 배너", 
+      imageAlt: "SNS 동의 시 수정본 +2장 — ALL PACKAGES · 상시 혜택 타이포 배너", 
       linkLabel: "촬영 상품 보기",
       linkUrl: "#products",
     },
