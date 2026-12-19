@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>고객 후기 | 백설 사진공방 — 촬영을 마친 분들의 이야기</title>
-  <meta name="description" content="백설 사진공방 촬영을 마친 고객님들의 실제 후기입니다. 촬영 후기는 홈페이지에서 사진과 함께 바로 남길 수 있습니다." />
+  <meta name="description" content="백설 사진공방 촬영을 마친 고객님들의 실제 후기입니다. 커플스냅·홈스냅·개인프로필·맞춤 스냅 촬영 후기를 모았습니다." />
   <meta name="keywords" content="백설 사진공방 후기, 진주 스냅 후기, 커플스냅 후기, 홈스냅 후기, 개인프로필 후기, 맞춤 스냅 후기" />
   <meta name="author" content="백설 사진공방" />
   <link rel="canonical" href="https://beaksul-jang.github.io/bs-studio/reviews.html" />
   <meta property="og:title" content="고객 후기 | 백설 사진공방" />
-  <meta property="og:description" content="촬영을 마친 분들의 이야기. 촬영 후기를 사진과 함께 남겨 주세요." />
+  <meta property="og:description" content="촬영을 마친 분들의 이야기. 백설 사진공방 고객 후기." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://beaksul-jang.github.io/bs-studio/reviews.html" />
   <meta property="og:site_name" content="백설 사진공방" />
@@ -102,11 +102,6 @@
       <div class="container">
         <div class="review-grid" id="reviewGrid"></div>
 
-        <div class="review-cta reveal">
-          <p>촬영 후기를 들려주세요. 다음 촬영을 준비하는 분들에게 큰 힘이 됩니다.</p>
-          <button class="btn btn-ink" id="reviewOpenBtn" type="button">후기 남기기</button>
-        </div>
-
         <div class="page-next reveal">
           <p class="page-next-text">촬영을 망설이고 있다면</p>
           <div class="page-next-links">
@@ -127,23 +122,22 @@
         <p class="contact-text">촬영 문의나 일정 상담은 채팅으로 편하게 남겨 주세요.<br class="pc-only" /> 확인하는 대로 답변드리겠습니다.</p>
         <div class="contact-actions">
           <a class="btn btn-paper" id="contactChatLink" href="https://bs-studio.pixpics.io/?tab=chat">채팅 상담 <span class="arrow" aria-hidden="true">→</span></a>
+          <ul class="contact-links reveal">
+            <li>
+              <span class="contact-link-label">채팅 상담</span>
+              <a id="contactChatLink2" href="https://bs-studio.pixpics.io/?tab=chat">채팅 상담 <span aria-hidden="true">→</span></a>
+            </li>
+            <li>
+              <span class="contact-link-label">예약</span>
+              <a id="contactBookingLink" href="https://bs-studio.pixpics.io">예약 페이지 <span aria-hidden="true">→</span></a>
+            </li>
+            <li>
+              <span class="contact-link-label">인스타그램</span>
+              <a id="contactInstaLink" href="https://www.instagram.com/beaksul_photo/" target="_blank" rel="noopener">@beaksul_photo <span aria-hidden="true">→</span></a>
+            </li>
+          </ul>
         </div>
       </div>
-
-      <ul class="contact-links reveal">
-        <li>
-          <span class="contact-link-label">채팅 상담</span>
-          <a id="contactChatLink2" href="https://bs-studio.pixpics.io/?tab=chat">채팅 상담 <span aria-hidden="true">→</span></a>
-        </li>
-        <li>
-          <span class="contact-link-label">예약</span>
-          <a id="contactBookingLink" href="https://bs-studio.pixpics.io">예약 페이지 <span aria-hidden="true">→</span></a>
-        </li>
-        <li>
-          <span class="contact-link-label">인스타그램</span>
-          <a id="contactInstaLink" href="https://www.instagram.com/beaksul_photo/" target="_blank" rel="noopener">@beaksul_photo <span aria-hidden="true">→</span></a>
-        </li>
-      </ul>
     </div>
   </section>
 
@@ -176,18 +170,6 @@
       <p>© 2026 백설 사진공방. All rights reserved.</p>
     </div>
   </footer>
-
-  <!-- ===================== 후기 남기기 모달 ===================== -->
-  <div class="modal" id="reviewModal" role="dialog" aria-modal="true" aria-labelledby="reviewModalTitle" hidden>
-    <div class="modal-backdrop" data-close-modal></div>
-    <div class="modal-card" role="document">
-      <button class="modal-close" id="reviewModalClose" type="button" aria-label="닫기">×</button>
-      <p class="modal-eyebrow">REVIEW</p>
-      <h2 class="modal-title" id="reviewModalTitle">후기 남기기</h2>
-      <div class="modal-body" id="reviewModalBody"></div>
-      <div class="modal-actions" id="reviewModalActions"></div>
-    </div>
-  </div>
 
   <!-- ===================== 모바일 하단 바 ===================== -->
   <div class="mobile-bar" id="mobileBar">

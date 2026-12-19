@@ -781,103 +781,17 @@
   }
 
   /* ------------------------------------------------------------------
-     고객 후기 — 기본 후기(data.js) + 이 기기에서 남긴 후기(localStorage)
+     고객 후기 — data.js 의 reviews 목록으로 카드를 그려요
      ------------------------------------------------------------------ */
-  var REVIEW_STORAGE_KEY = D.reviewStorageKey || "bs_studio_reviews_v1";
-  var REVIEW_MAX_NAME = 20;
-  var REVIEW_MAX_TEXT = 500;
-  var reviewProducts = (Array.isArray(D.reviewProducts) && D.reviewProducts.length)
-    ? D.reviewProducts.slice()
-    : (D.products || []).filter(function (p) { return p && p.enabled !== false; }).map(function (p) { return p.name; }).filter(Boolean);
-  var localReviews = [];    // 이 기기 브라우저에 저장된 후기 (최신순)
-  var remoteReviews = [];   // 외부 저장소(reviewEndpointUrl)에서 읽어 온 후기
-  var reviewStatusEl = null;
-
-  /* 후기 사진 — 고른 파일을 웹용으로 가볍게 줄여 Data URL로 돌려줘요 */
-  var REVIEW_IMAGE_MAX = 1200;
-  var REVIEW_IMAGE_QUALITY = 0.78;
-  function readReviewImage(file, done) {
-    if (!file || !/^image\//.test(file.type || "")) { done(""); return; }
-    var reader = new FileReader();
-    reader.onload = function () {
-      var img = new Image();
-      img.onload = function () {
-        try {
-          var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
-          if (!w || !h) { done(""); return; }
-          var scale = Math.min(1, REVIEW_IMAGE_MAX / Math.max(w, h));
-          var cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
-          var canvas = document.createElement("canvas");
-          canvas.width = cw; canvas.height = ch;
-          canvas.getContext("2d").drawImage(img, 0, 0, cw, ch);
-          var url = canvas.toDataURL("image/jpeg", REVIEW_IMAGE_QUALITY);
-          if (url.length > 320000) url = canvas.toDataURL("image/jpeg", 0.55);
-          done(url.indexOf("data:image/") === 0 && url.length <= 480000 ? url : "");
-        } catch (err) { done(""); }
-      };
-      img.onerror = function () { done(""); };
-      img.src = String(reader.result || "");
-    };
-    reader.onerror = function () { done(""); };
-    reader.readAsDataURL(file);
-  }
-
   function clampRating(v) {
     var n = Math.round(Number(v));
     if (!isFinite(n)) n = 5;
     return Math.max(1, Math.min(5, n));
   }
-  function formatReviewMonth(d) {
-    return d.getFullYear() + "." + String(d.getMonth() + 1).padStart(2, "0");
-  }
-  function cleanReview(r) {
-    if (!r || typeof r !== "object") return null;
-    var name = maskName(r.name).slice(0, REVIEW_MAX_NAME);
-    var text = String(r.text == null ? "" : r.text).trim().slice(0, REVIEW_MAX_TEXT);
-    if (!name || !text) return null;
-    return {
-      name: name,
-      product: String(r.product == null ? "" : r.product).trim().slice(0, 40),
-      rating: clampRating(r.rating),
-      date: String(r.date == null ? "" : r.date).trim().slice(0, 16),
-      text: text,
-      createdAt: String(r.createdAt == null ? "" : r.createdAt),
-      sample: !!r.sample,
-      image: (typeof r.image === "string" && (r.image.indexOf("data:image/") === 0 || r.image.indexOf("images/") === 0 || /^https?:/i.test(r.image))) ? r.image : "",
-    };
-  }
-  function loadLocalReviews() {
-    try {
-      var raw = window.localStorage.getItem(REVIEW_STORAGE_KEY);
-      if (!raw) return [];
-      var arr = JSON.parse(raw);
-      if (!Array.isArray(arr)) return [];
-      return arr.map(function (r) {
-        var c = cleanReview(r);
-        if (c) { c.local = true; c.sample = false; }
-        return c;
-      }).filter(Boolean).sort(function (a, b) {
-        return String(b.createdAt || "").localeCompare(String(a.createdAt || ""));
-      });
-    } catch (err) {
-      return [];
-    }
-  }
-  function saveLocalReviews(list) {
-    try {
-      window.localStorage.setItem(REVIEW_STORAGE_KEY, JSON.stringify(list.map(function (r) {
-        return { name: r.name, product: r.product, rating: r.rating, date: r.date, text: r.text, createdAt: r.createdAt, image: r.image || "" };
-      })));
-      return true;
-    } catch (err) {
-      return false;
-    }
-  }
 
   function buildReviewCard(r) {
-    var card = el("article", "review-card" + (r.local ? " is-local" : ""));
+    var card = el("article", "review-card");
     if (r.sample) card.appendChild(el("span", "review-sample-badge", "예시 후기"));
-    else if (r.local) card.appendChild(el("span", "review-local-badge", "내가 남긴 후기"));
 
     var rating = clampRating(r.rating);
     var starEl = el("div", "review-stars");
@@ -888,7 +802,7 @@
 
     card.appendChild(el("p", "review-text", "“" + (r.text || "") + "”"));
 
-    /* 후기 사진 — 올린 사진이 있으면 직각 프레임 안에 함께 보여 줘요 */
+    /* 후기 사진 — 사진 주소가 있으면 직각 프레임 안에 함께 보여 줘요 */
     if (r.image) {
       var fig = el("figure", "review-photo");
       var photo = el("img", "review-photo-img");
@@ -914,339 +828,7 @@
     if (note) note.textContent = D.reviewsNote || "";
     if (!grid) return;
     grid.innerHTML = "";
-    localReviews.forEach(function (r) { grid.appendChild(buildReviewCard(r)); });
-    remoteReviews.forEach(function (r) { grid.appendChild(buildReviewCard(r)); });
     (D.reviews || []).forEach(function (r) { grid.appendChild(buildReviewCard(r)); });
-  }
-
-  function ensureReviewStatus() {
-    if (reviewStatusEl) return reviewStatusEl;
-    var grid = $("#reviewGrid");
-    if (!grid) return null;
-    reviewStatusEl = el("p", "review-status");
-    reviewStatusEl.id = "reviewStatus";
-    reviewStatusEl.setAttribute("role", "status");
-    reviewStatusEl.setAttribute("aria-live", "polite");
-    grid.parentNode.insertBefore(reviewStatusEl, grid.nextSibling);
-    return reviewStatusEl;
-  }
-  function setReviewStatus(text) {
-    var node = ensureReviewStatus();
-    if (node) node.textContent = text || "";
-  }
-
-  /* 외부 연동 자리 — data.js 의 reviewEndpointUrl 이 비어 있으면 아무 일도 하지 않아요 */
-  function loadRemoteReviews() {
-    var url = String(D.reviewEndpointUrl || "").trim();
-    if (!url || typeof window.fetch !== "function") return;
-    window.fetch(url, { headers: { Accept: "application/json" } })
-      .then(function (res) { return res.ok ? res.json() : null; })
-      .then(function (data) {
-        if (!Array.isArray(data)) return;
-        remoteReviews = data.map(function (r) {
-          var c = cleanReview(r);
-          if (c) { c.remote = true; c.local = false; c.sample = false; }
-          return c;
-        }).filter(Boolean);
-        renderReviews();
-      })
-      .catch(function () { /* 외부 주소가 응답하지 않아도 기본 후기는 그대로 보여요 */ });
-  }
-  function sendRemoteReview(review) {
-    var url = String(D.reviewEndpointUrl || "").trim();
-    if (!url || typeof window.fetch !== "function") return;
-    try {
-      window.fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: review.name, product: review.product, rating: review.rating,
-          date: review.date, text: review.text, createdAt: review.createdAt,
-        }),
-      }).catch(function () { /* 기기 저장은 이미 끝났어요 */ });
-    } catch (err) { /* 기기 저장은 이미 끝났어요 */ }
-  }
-
-  /* ------------------------------------------------------------------
-     후기 남기기 모달 (작성 폼)
-     ------------------------------------------------------------------ */
-  var reviewModal, modalLastFocus;
-
-  function buildReviewForm() {
-    var body = $("#reviewModalBody");
-    var actions = $("#reviewModalActions");
-    body.innerHTML = "";
-    actions.innerHTML = "";
-
-    var form = el("form", "review-form");
-    form.id = "reviewForm";
-    form.setAttribute("novalidate", "");
-
-    /* 이름 · 닉네임 */
-    var nameField = el("div", "review-field");
-    var nameLabel = el("label", "review-label");
-    nameLabel.setAttribute("for", "reviewName");
-    nameLabel.appendChild(document.createTextNode("이름 · 닉네임"));
-    nameLabel.appendChild(el("span", "review-req", "필수"));
-    var nameInput = el("input", "review-input");
-    nameInput.type = "text";
-    nameInput.id = "reviewName";
-    nameInput.name = "reviewName";
-    nameInput.maxLength = REVIEW_MAX_NAME;
-    nameInput.autocomplete = "nickname";
-    nameInput.placeholder = "예: 김*연 또는 닉네임";
-    nameInput.required = true;
-    nameInput.setAttribute("aria-describedby", "reviewNameHint");
-    var nameHint = el("p", "review-hint", "이름은 가운데 글자가 *로 가려져 보여요. 실제 이름 대신 닉네임을 적어도 괜찮아요.");
-    nameHint.id = "reviewNameHint";
-    nameField.appendChild(nameLabel);
-    nameField.appendChild(nameInput);
-    nameField.appendChild(nameHint);
-    form.appendChild(nameField);
-
-    /* 촬영 상품 */
-    var productField = el("div", "review-field");
-    var productLabel = el("label", "review-label");
-    productLabel.setAttribute("for", "reviewProduct");
-    productLabel.appendChild(document.createTextNode("촬영 상품"));
-    productLabel.appendChild(el("span", "review-req", "필수"));
-    var productSelect = el("select", "review-select");
-    productSelect.id = "reviewProduct";
-    productSelect.name = "reviewProduct";
-    productSelect.required = true;
-    var ph = el("option", null, "상품을 선택해 주세요");
-    ph.value = "";
-    ph.disabled = true;
-    ph.selected = true;
-    productSelect.appendChild(ph);
-    reviewProducts.forEach(function (p) {
-      var o = el("option", null, p);
-      o.value = p;
-      productSelect.appendChild(o);
-    });
-    productField.appendChild(productLabel);
-    productField.appendChild(productSelect);
-    form.appendChild(productField);
-
-    /* 별점 (1~5점) */
-    var ratingField = el("fieldset", "review-field review-rating");
-    var ratingLegend = el("legend", "review-label");
-    ratingLegend.appendChild(document.createTextNode("별점"));
-    ratingLegend.appendChild(el("span", "review-req", "필수"));
-    ratingField.appendChild(ratingLegend);
-    var ratingRow = el("div", "rating-row");
-    var ratingInput = el("div", "rating-input");
-    ratingInput.setAttribute("role", "radiogroup");
-    ratingInput.setAttribute("aria-label", "별점 선택 (1점~5점)");
-    for (var v = 5; v >= 1; v--) {
-      var rid = "reviewRating" + v;
-      var radio = el("input", "rating-input-radio");
-      radio.type = "radio";
-      radio.id = rid;
-      radio.name = "reviewRating";
-      radio.value = String(v);
-      radio.checked = (v === 5);
-      radio.setAttribute("aria-label", v + "점");
-      var star = el("label", "rating-input-star");
-      star.setAttribute("for", rid);
-      star.setAttribute("aria-hidden", "true");
-      star.appendChild(el("span", null, "★"));
-      ratingInput.appendChild(radio);
-      ratingInput.appendChild(star);
-    }
-    var ratingValue = el("span", "rating-value", "5점");
-    ratingValue.id = "reviewRatingValue";
-    ratingValue.setAttribute("aria-live", "polite");
-    ratingInput.addEventListener("change", function (e) {
-      if (e.target && e.target.name === "reviewRating") ratingValue.textContent = e.target.value + "점";
-    });
-    ratingRow.appendChild(ratingInput);
-    ratingRow.appendChild(ratingValue);
-    ratingField.appendChild(ratingRow);
-    form.appendChild(ratingField);
-
-    /* 후기 내용 */
-    var textField = el("div", "review-field");
-    var textHead = el("div", "review-label-row");
-    var textLabel = el("label", "review-label");
-    textLabel.setAttribute("for", "reviewText");
-    textLabel.appendChild(document.createTextNode("후기 내용"));
-    textLabel.appendChild(el("span", "review-req", "필수"));
-    var textCount = el("span", "review-count", "0 / " + REVIEW_MAX_TEXT);
-    textHead.appendChild(textLabel);
-    textHead.appendChild(textCount);
-    var textArea = el("textarea", "review-textarea");
-    textArea.id = "reviewText";
-    textArea.name = "reviewText";
-    textArea.rows = 4;
-    textArea.maxLength = REVIEW_MAX_TEXT;
-    textArea.required = true;
-    textArea.placeholder = "촬영은 어떠셨나요? 좋았던 점을 편하게 적어 주세요.";
-    textArea.addEventListener("input", function () {
-      textCount.textContent = textArea.value.length + " / " + REVIEW_MAX_TEXT;
-    });
-    textField.appendChild(textHead);
-    textField.appendChild(textArea);
-    form.appendChild(textField);
-
-    /* 사진 첨부 (선택) */
-    var photoField = el("div", "review-field");
-    var photoLabel = el("label", "review-label");
-    photoLabel.setAttribute("for", "reviewImage");
-    photoLabel.appendChild(document.createTextNode("사진 첨부"));
-    photoLabel.appendChild(el("span", "review-req", "선택"));
-    var photoInput = el("input", "review-file");
-    photoInput.type = "file";
-    photoInput.id = "reviewImage";
-    photoInput.name = "reviewImage";
-    photoInput.accept = "image/*";
-    photoInput.setAttribute("aria-describedby", "reviewImageHint");
-    var photoHint = el("p", "review-hint", "후기와 함께 보여 줄 사진 한 장을 골라 주세요. 고른 사진은 웹용으로 가볍게 줄여 이 기기 브라우저에 저장돼요.");
-    photoHint.id = "reviewImageHint";
-
-    var photoPreview = el("div", "review-photo-preview");
-    photoPreview.hidden = true;
-    var previewImg = el("img", "review-photo-preview-img");
-    previewImg.alt = "첨부한 사진 미리보기";
-    var photoRemove = el("button", "review-photo-remove", "선택 해제");
-    photoRemove.type = "button";
-    photoPreview.appendChild(previewImg);
-    photoPreview.appendChild(photoRemove);
-
-    var reviewImage = "";
-    photoInput.addEventListener("change", function (e) {
-      if (e && e.stopPropagation) e.stopPropagation();
-      var file = photoInput.files && photoInput.files[0];
-      if (!file) return;
-      readReviewImage(file, function (dataUrl) {
-        if (!dataUrl) {
-          reviewImage = "";
-          photoPreview.hidden = true;
-          previewImg.removeAttribute("src");
-          photoInput.value = "";
-          errorBox.textContent = "사진을 불러오지 못했어요. 다른 사진으로 다시 시도해 주세요.";
-          errorBox.hidden = false;
-          return;
-        }
-        reviewImage = dataUrl;
-        previewImg.src = dataUrl;
-        photoPreview.hidden = false;
-      });
-    });
-    photoRemove.addEventListener("click", function () {
-      reviewImage = "";
-      photoInput.value = "";
-      previewImg.removeAttribute("src");
-      photoPreview.hidden = true;
-    });
-
-    photoField.appendChild(photoLabel);
-    photoField.appendChild(photoInput);
-    photoField.appendChild(photoHint);
-    photoField.appendChild(photoPreview);
-    form.appendChild(photoField);
-
-    /* 검증 안내 */
-    var errorBox = el("p", "review-error");
-    errorBox.id = "reviewError";
-    errorBox.setAttribute("role", "alert");
-    errorBox.hidden = true;
-    form.appendChild(errorBox);
-
-    function clearError() {
-      if (!errorBox.hidden) { errorBox.hidden = true; errorBox.textContent = ""; }
-    }
-    form.addEventListener("input", clearError);
-    form.addEventListener("change", clearError);
-
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var name = maskName(nameInput.value.trim().replace(/\s+/g, " "));
-      var product = productSelect.value;
-      var checked = form.querySelector('input[name="reviewRating"]:checked');
-      var rating = clampRating(checked ? checked.value : 5);
-      var text = textArea.value.trim();
-
-      function fail(message, focusEl) {
-        errorBox.textContent = message;
-        errorBox.hidden = false;
-        if (focusEl && focusEl.focus) focusEl.focus();
-      }
-      if (!name) { fail("이름이나 닉네임을 적어 주세요.", nameInput); return; }
-      if (!product) { fail("촬영하신 상품을 골라 주세요.", productSelect); return; }
-      if (!text) { fail("후기 내용을 적어 주세요.", textArea); return; }
-      errorBox.hidden = true;
-
-      var now = new Date();
-      var review = {
-        name: name,
-        product: product,
-        rating: rating,
-        date: formatReviewMonth(now),
-        text: text,
-        createdAt: now.toISOString(),
-        image: reviewImage || "",
-        local: true,
-      };
-      localReviews.unshift(review);
-      var saved = saveLocalReviews(localReviews);
-      sendRemoteReview(review);
-
-      closeReviewModal();
-      renderReviews();
-
-      var first = $("#reviewGrid .review-card.is-local");
-      if (first) {
-        first.classList.add("is-new");
-        if (first.scrollIntoView) first.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
-      setReviewStatus(saved
-        ? "후기가 등록됐어요. 이 기기 브라우저에 저장했어요."
-        : "후기를 화면에 올렸어요. 다만 브라우저 저장이 막혀 있어 새로고침하면 사라질 수 있어요.");
-    });
-
-    body.appendChild(form);
-
-    /* 모달 하단 버튼 */
-    var submit = el("button", "btn btn-ink", "등록하기");
-    submit.type = "submit";
-    submit.setAttribute("form", "reviewForm");
-    actions.appendChild(submit);
-    var cancel = el("button", "btn btn-line", "닫기");
-    cancel.type = "button";
-    cancel.setAttribute("data-close-modal", "");
-    actions.appendChild(cancel);
-
-    /* 외부 폼 주소를 넣었을 때만 보여 주는 보조 링크 */
-    var submitUrl = String(D.reviewSubmitUrl || "").trim();
-    if (submitUrl) {
-      var ext = el("a", "review-external-link", "외부 폼으로 남기기");
-      ext.href = submitUrl;
-      if (/^https?:/i.test(submitUrl)) { ext.target = "_blank"; ext.rel = "noopener"; }
-      actions.appendChild(ext);
-    }
-
-    /* 모달 하단 안내 한 줄 */
-    actions.appendChild(el("p", "review-form-note",
-      D.reviewNotice || "지금 남긴 후기는 이 기기 브라우저에 먼저 저장됩니다. 추후 외부 저장소 연동이 열리면 전체 방문자에게도 함께 보여 드립니다."));
-  }
-
-  function openReviewModal() {
-    reviewModal = $("#reviewModal");
-    if (!reviewModal) return;
-    modalLastFocus = document.activeElement;
-    buildReviewForm();
-    var card = $(".modal-card", reviewModal);
-    if (card) card.scrollTop = 0;
-    reviewModal.hidden = false;
-    document.body.style.overflow = "hidden";
-    $("#reviewModalClose").focus();
-  }
-  function closeReviewModal() {
-    if (!reviewModal || reviewModal.hidden) return;
-    reviewModal.hidden = true;
-    document.body.style.overflow = "";
-    if (modalLastFocus && modalLastFocus.focus) modalLastFocus.focus();
   }
 
   /* ------------------------------------------------------------------
@@ -1421,17 +1003,6 @@
     }
 
     /* 페이지마다 있는 요소만 골라 연결해요 (없는 요소는 조용히 건너뜀) */
-    var reviewOpenBtn = $("#reviewOpenBtn");
-    if (reviewOpenBtn) reviewOpenBtn.addEventListener("click", openReviewModal);
-    var modal = $("#reviewModal");
-    if (modal) {
-      var reviewModalClose = $("#reviewModalClose");
-      if (reviewModalClose) reviewModalClose.addEventListener("click", closeReviewModal);
-      modal.addEventListener("click", function (e) {
-        if (e.target && e.target.closest && e.target.closest("[data-close-modal]")) closeReviewModal();
-      });
-    }
-
     var evModal = $("#eventModal");
     if (evModal) {
       var eventModalClose = $("#eventModalClose");
@@ -1444,7 +1015,6 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") {
         closeLightbox();
-        closeReviewModal();
         closeEventModal();
         var nav = $("#siteNav"), toggle = $("#menuToggle");
         if (nav && toggle && nav.classList.contains("is-open")) {
@@ -1460,7 +1030,6 @@
   /* ------------------------------------------------------------------
      시작
      ------------------------------------------------------------------ */
-  localReviews = loadLocalReviews();
   renderHero();
   renderFeatures();
   renderGallery();
@@ -1468,9 +1037,7 @@
   renderEvents();
   renderProducts();
   renderFaq();
-  ensureReviewStatus();
   renderReviews();
-  loadRemoteReviews();
   initChrome();
   initReveal();
   initEvents();
