@@ -71,13 +71,16 @@ window.SITE_DATA = {
      · caption(사진 아래 캡션 문구)은 쓰지 않아요. 비워 두면 캡션이 표시되지 않아요.
      · alt: 화면에는 안 보이는 사진 설명(검색·화면 읽기용)
      · objectPosition: 예전 3:4 썸네일 크롭 기준점 (지금은 원본 비율 그대로 보여서 쓰지 않아요)
-     · 지금은 커플 3장 · 개인프로필 6장 · 맞춤 스냅 5장, 실제 촬영 사진 14장이 들어 있어요.
+     · 지금은 커플 3장 · 홈스냅 3장 · 개인프로필 6장 · 맞춤 스냅 5장, 실제 촬영 사진 17장이 들어 있어요.
        (hero 배경은 hero.image 에 따로 들어 있어요.)
-     · 사진이 아직 없는 분류(홈스냅)는 아래 galleryPlaceholders 카드가 대신 보여요. */
+     · 사진이 아직 없는 분류는 아래 galleryPlaceholders 카드가 대신 보여요. */
   gallery: [
     { src: "images/couple-1.jpg", category: "커플", caption: "", alt: "놀이터 구조물에 기대 이마에 손을 얹고 먼 곳을 바라보는 남성", objectPosition: "62% center" },
     { src: "images/couple-2.jpg", category: "커플", caption: "", alt: "등나무꽃이 드리운 벤치에서 입을 맞추는 커플" },
     { src: "images/couple-3.jpg", category: "커플", caption: "", alt: "놀이터 사다리에 앉아 옆을 바라보는 흰 원피스 여성", objectPosition: "55% center" },
+    { src: "images/home-1.jpg", category: "홈스냅", caption: "", alt: "밝은 창가에 마주 앉아 만삭인 배에 글씨를 쓰고 지켜보는 세 여성" },
+    { src: "images/home-2.jpg", category: "홈스냅", caption: "", alt: "만삭인 배에 붉은 펜으로 연두 하트와 D-27을 쓰고 있는 손 클로즈업" },
+    { src: "images/home-3.jpg", category: "홈스냅", caption: "", alt: "창가에 서서 초음파 사진 띠를 들어 보이며 웃는 만삭의 여성" },
     { src: "images/profile-1.jpg", category: "개인프로필", caption: "", alt: "역광이 비치는 정원에서 어깨너머로 돌아보는 여성", objectPosition: "15% center" },
     { src: "images/profile-2.jpg", category: "개인프로필", caption: "", alt: "창가 햇살을 받으며 왼쪽을 바라보는 여성", objectPosition: "35% center" },
     { src: "images/profile-3.jpg", category: "개인프로필", caption: "", alt: "머리카락 사이로 카메라를 응시하는 눈 클로즈업", objectPosition: "40% center" },
