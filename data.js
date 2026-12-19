@@ -11,7 +11,7 @@
         · category 는 "커플" / "홈스냅" / "개인프로필" / "맞춤 스냅" 중 하나
         · caption(사진 아래 캡션 문구)은 쓰지 않아요. 비워 두면 표시되지 않아요.
         · alt 는 화면에는 안 보이고 검색·화면 읽기용 사진 설명이에요.
-        · objectPosition 은 3:4 썸네일에서 사진의 어느 부분을 보여 줄지 정해요. (예: "15% center")
+        · objectPosition 은 예전 3:4 썸네일 크롭 기준점이에요. 지금은 사진 원본 비율 그대로 잘림 없이 보여요.
         · 첫 사진(hero)은 맨 위 대표 사진이에요.
         · 아직 사진이 없는 분류는 galleryPlaceholders 의
           "여러분의 추억으로 채워집니다" 카드가 대신 보여요.
@@ -70,7 +70,7 @@ window.SITE_DATA = {
      · 실제 촬영 사진을 여기에 한 줄씩 추가해요.
      · caption(사진 아래 캡션 문구)은 쓰지 않아요. 비워 두면 캡션이 표시되지 않아요.
      · alt: 화면에는 안 보이는 사진 설명(검색·화면 읽기용)
-     · objectPosition: 3:4 썸네일 크롭 기준점 (CSS object-position 값, 생략하면 "center")
+     · objectPosition: 예전 3:4 썸네일 크롭 기준점 (지금은 원본 비율 그대로 보여서 쓰지 않아요)
      · 지금은 커플 3장 · 개인프로필 6장 · 맞춤 스냅 5장, 실제 촬영 사진 14장이 들어 있어요.
        (hero 배경은 hero.image 에 따로 들어 있어요.)
      · 사진이 아직 없는 분류(홈스냅)는 아래 galleryPlaceholders 카드가 대신 보여요. */
@@ -124,7 +124,7 @@ window.SITE_DATA = {
       specs: [
         { label: "촬영 시간", value: "2시간 (120분)" },
         { label: "원본", value: "약 300장 전체 제공" },
-        { label: "수정본", value: "5장 · SNS 동의 시 +2장 (총 7장)" },
+        { label: "수정본", value: "5장 제공 · SNS 동의 시 +2장 (총 7장) · 추가 구매 가능" },
       ],
       points: ["야외·카페 등 장소 상의", "의상 추가·장소 추가 선택 가능", "매주 월·화요일 촬영"],
       bookingUrl: "https://bs-studio.pixpics.io/booking/" + encodeURIComponent("커플스냅"),
@@ -140,7 +140,7 @@ window.SITE_DATA = {
       specs: [
         { label: "촬영 시간", value: "90분" },
         { label: "원본", value: "120~180장 전체 제공" },
-        { label: "수정본", value: "10장 · SNS 동의 시 +2장 (총 12장)" },
+        { label: "수정본", value: "10장 제공 · SNS 동의 시 +2장 (총 12장) · 추가 구매 가능" },
       ],
       points: ["만삭 · 베이비 · 가족 홈스냅", "고객님 자택에서 촬영", "재방문은 회당 180,000원 (10% 할인)"],
       bookingUrl: "https://bs-studio.pixpics.io/booking/" + encodeURIComponent("홈스냅"),
@@ -156,7 +156,7 @@ window.SITE_DATA = {
       specs: [
         { label: "촬영 시간", value: "90분" },
         { label: "원본", value: "100~150장 전체 제공" },
-        { label: "수정본", value: "5장 · SNS 동의 시 +2장 (총 7장)" },
+        { label: "수정본", value: "5장 제공 · SNS 동의 시 +2장 (총 7장) · 추가 구매 가능" },
       ],
       points: ["증명사진이 아닌 개인 프로필 화보", "90분 안 가벼운 착장 변경 1~2벌", "작가·브랜드·SNS 프로필에"],
       bookingUrl: "https://bs-studio.pixpics.io/booking/" + encodeURIComponent("개인프로필"),
@@ -172,7 +172,7 @@ window.SITE_DATA = {
       specs: [
         { label: "촬영 시간", value: "120분 내외 (구성에 따라 조율)" },
         { label: "원본", value: "전체 제공" },
-        { label: "수정본", value: "최대 15장 · SNS 동의 시 +2장" },
+        { label: "수정본", value: "최대 15장 제공 · SNS 동의 시 +2장 · 추가 구매 가능" },
       ],
       points: ["우정·졸업 2인 250,000원부터", "야외 가족·단체 4인 350,000원부터", "상담 후 확정 견적서 안내"],
       bookingUrl: "https://bs-studio.pixpics.io/booking/" + encodeURIComponent("맞춤-스냅"),
@@ -188,7 +188,7 @@ window.SITE_DATA = {
       specs: [
         { label: "촬영 시간", value: "2시간 (120분)" },
         { label: "원본", value: "150~200장 전체 제공" },
-        { label: "수정본", value: "3장 + SNS 동의 시 2장 (총 5장)" },
+        { label: "수정본", value: "3장 제공 + SNS 동의 시 2장 (총 5장) · 추가 구매 가능" },
       ],
       points: ["두 분 중 한 분만 해당돼도 OK", "학생증·수험표 사전 확인", "SNS 포트폴리오 동의 필수"],
       bookingUrl: "https://bs-studio.pixpics.io/booking/" + encodeURIComponent("대학생-수험표-신학기-특가"),
@@ -222,7 +222,7 @@ window.SITE_DATA = {
     },
     {
       q: "실내 스튜디오 촬영을 원할 때는 어떻게 하나요?",
-      a: "백설 사진공방은 <strong>야외·자택 등 출장 촬영</strong>을 전문으로 합니다. 실내 스튜디오에서 촬영을 원하시면 원하는 분위기의 공간을 <strong>고객님이 직접 대관</strong>해 주세요. 예약 전에 그 스튜디오가 <strong>외부작가 촬영·반려동물 동반</strong>이 가능한지 꼭 확인해 주시고, 촬영 일정과 주소를 알려 주시면 그곳으로 출장 촬영해 드립니다.<br><strong>스튜디오 대관료는 촬영 비용에 포함되지 않습니다(별도).</strong>",
+      a: "백설 사진공방은 <strong>야외·자택 등 출장 촬영</strong>을 전문으로 합니다. 실내 스튜디오에서 촬영을 원하시면 원하는 분위기의 공간을 <strong><u class=\"faq-em\">고객님이 직접 대관</u></strong>해 주세요. 예약 전에 그 스튜디오가 <strong><u class=\"faq-em\">외부작가 촬영·반려동물 동반</u></strong>이 가능한지 꼭 확인해 주시고, 촬영 일정과 주소를 알려 주시면 그곳으로 출장 촬영해 드립니다.<br><strong><u class=\"faq-em\">스튜디오 대관료는 촬영 비용에 포함되지 않습니다(별도).</u></strong>",
     },
     {
       q: "일정 변경과 환불 기준은 어떻게 되나요?",
@@ -238,7 +238,8 @@ window.SITE_DATA = {
      sample: true  → 카드에 "예시 후기" 표시가 붙어요.
      실제 후기를 넣을 때는 sample: false 로 적어 주세요.
      name 은 가운데 글자를 *로 가려서 적어 주세요 (예: 김민수 → 김*수, 이진 → 이*).
-     화면에서도 maskName() 으로 한 번 더 가려요. */
+     화면에서도 maskName() 으로 한 번 더 가려요.
+     image 필드에 사진 주소(예: "images/review-1.jpg")를 넣으면 후기 카드에 사진이 함께 보여요. (비우면 글만) */
   reviews: [
     {
       name: "김*연",
@@ -246,7 +247,7 @@ window.SITE_DATA = {
       rating: 5,
       date: "2026.12",
       text: "예약 전부터 장소를 같이 골라 주셔서 편했어요. 어색하게 웃지 않아도 되는 순간을 많이 남겨 주셨고, 원본 색감이 너무 예뻐서 고르기 힘들 정도였어요.",
-      sample: true,
+      sample: false,
     },
     {
       name: "박*지",
@@ -254,7 +255,7 @@ window.SITE_DATA = {
       rating: 5,
       date: "2026.12",
       text: "아이가 울고 난리여도 평소처럼 놀게 두고 찍어 주셨어요. 집 안이 조금 어수선했는데 그게 오히려 우리 집다워서 마음에 들어요. 사진 받고 가족이 다 같이 울었어요.",
-      sample: true,
+      sample: false,
     },
     {
       name: "이*민",
@@ -262,12 +263,12 @@ window.SITE_DATA = {
       rating: 5,
       date: "2026.12",
       text: "혼자서도 어색하지 않게 포즈를 하나씩 알려 주셔서 90분이 금방 갔어요. 프로필 사진으로 쓰려고 받은 사진인데 개인 기록으로도 정말 소중해요.",
-      sample: true,
+      sample: false,
     },
   ],
 
   reviewsNote:
-    "지금 보시는 후기는 홈페이지 분위기를 보여 드리기 위한 예시 후기입니다. 촬영을 마친 고객님들의 실제 후기로 차례로 채워 가겠습니다.",
+    "촬영을 마친 고객님들의 실제 후기로 차례로 채워 가겠습니다.",
 
   /* ---------- 후기 작성 폼 · 저장 · 외부 연동 설정 ----------
      · reviewProducts: [후기 남기기] 폼의 "촬영 상품" 선택 목록

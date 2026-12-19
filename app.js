@@ -48,9 +48,13 @@
     $$(selector).forEach(function (a) {
       if (!url) return;
       a.setAttribute("href", url);
-      if (/^https?:/i.test(url)) {
+      /* 픽스픽스 예약·채팅은 같은 창에서 바로 이동하고, 인스타그램만 새 창으로 열어요 */
+      if (/instagram\.com/i.test(url)) {
         a.setAttribute("target", "_blank");
         a.setAttribute("rel", "noopener");
+      } else {
+        a.removeAttribute("target");
+        a.removeAttribute("rel");
       }
     });
   }
@@ -87,7 +91,8 @@
     if (s && h.secondaryCta) {
       s.textContent = h.secondaryCta.label;
       s.setAttribute("href", h.secondaryCta.href);
-      if (/^https?:/i.test(h.secondaryCta.href)) { s.setAttribute("target", "_blank"); s.setAttribute("rel", "noopener"); }
+      s.removeAttribute("target");
+      s.removeAttribute("rel");
     }
   }
 
@@ -396,9 +401,9 @@
       buy.appendChild(price);
 
       var a = el("a", "btn btn-ink product-cta");
-      if (/^https?:/i.test(p.bookingUrl || "")) { a.href = p.bookingUrl; a.target = "_blank"; a.rel = "noopener"; }
+      if (/^https?:/i.test(p.bookingUrl || "")) { a.href = p.bookingUrl; }
       else { a.href = "#"; }
-      a.setAttribute("aria-label", p.name + " 예약하기 (새 창)");
+      a.setAttribute("aria-label", p.name + " 예약하기");
       a.appendChild(document.createTextNode("예약하기"));
       var arrow = el("span", "arrow", "→");
       arrow.setAttribute("aria-hidden", "true");
@@ -475,6 +480,35 @@
   var remoteReviews = [];   // 외부 저장소(reviewEndpointUrl)에서 읽어 온 후기
   var reviewStatusEl = null;
 
+  /* 후기 사진 — 고른 파일을 웹용으로 가볍게 줄여 Data URL로 돌려줘요 */
+  var REVIEW_IMAGE_MAX = 1200;
+  var REVIEW_IMAGE_QUALITY = 0.78;
+  function readReviewImage(file, done) {
+    if (!file || !/^image\//.test(file.type || "")) { done(""); return; }
+    var reader = new FileReader();
+    reader.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+          if (!w || !h) { done(""); return; }
+          var scale = Math.min(1, REVIEW_IMAGE_MAX / Math.max(w, h));
+          var cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
+          var canvas = document.createElement("canvas");
+          canvas.width = cw; canvas.height = ch;
+          canvas.getContext("2d").drawImage(img, 0, 0, cw, ch);
+          var url = canvas.toDataURL("image/jpeg", REVIEW_IMAGE_QUALITY);
+          if (url.length > 320000) url = canvas.toDataURL("image/jpeg", 0.55);
+          done(url.indexOf("data:image/") === 0 && url.length <= 480000 ? url : "");
+        } catch (err) { done(""); }
+      };
+      img.onerror = function () { done(""); };
+      img.src = String(reader.result || "");
+    };
+    reader.onerror = function () { done(""); };
+    reader.readAsDataURL(file);
+  }
+
   function clampRating(v) {
     var n = Math.round(Number(v));
     if (!isFinite(n)) n = 5;
@@ -496,6 +530,7 @@
       text: text,
       createdAt: String(r.createdAt == null ? "" : r.createdAt),
       sample: !!r.sample,
+      image: (typeof r.image === "string" && (r.image.indexOf("data:image/") === 0 || r.image.indexOf("images/") === 0 || /^https?:/i.test(r.image))) ? r.image : "",
     };
   }
   function loadLocalReviews() {
@@ -518,7 +553,7 @@
   function saveLocalReviews(list) {
     try {
       window.localStorage.setItem(REVIEW_STORAGE_KEY, JSON.stringify(list.map(function (r) {
-        return { name: r.name, product: r.product, rating: r.rating, date: r.date, text: r.text, createdAt: r.createdAt };
+        return { name: r.name, product: r.product, rating: r.rating, date: r.date, text: r.text, createdAt: r.createdAt, image: r.image || "" };
       })));
       return true;
     } catch (err) {
@@ -539,6 +574,18 @@
     card.appendChild(starEl);
 
     card.appendChild(el("p", "review-text", "“" + (r.text || "") + "”"));
+
+    /* 후기 사진 — 올린 사진이 있으면 직각 프레임 안에 함께 보여 줘요 */
+    if (r.image) {
+      var fig = el("figure", "review-photo");
+      var photo = el("img", "review-photo-img");
+      photo.src = r.image;
+      photo.alt = (r.product ? r.product + " " : "") + "후기 사진";
+      photo.loading = "lazy";
+      photo.decoding = "async";
+      fig.appendChild(photo);
+      card.appendChild(fig);
+    }
 
     var meta = el("div", "review-meta");
     meta.appendChild(el("span", "review-name", maskName(r.name || "")));
@@ -729,6 +776,63 @@
     textField.appendChild(textArea);
     form.appendChild(textField);
 
+    /* 사진 첨부 (선택) */
+    var photoField = el("div", "review-field");
+    var photoLabel = el("label", "review-label");
+    photoLabel.setAttribute("for", "reviewImage");
+    photoLabel.appendChild(document.createTextNode("사진 첨부"));
+    photoLabel.appendChild(el("span", "review-req", "선택"));
+    var photoInput = el("input", "review-file");
+    photoInput.type = "file";
+    photoInput.id = "reviewImage";
+    photoInput.name = "reviewImage";
+    photoInput.accept = "image/*";
+    photoInput.setAttribute("aria-describedby", "reviewImageHint");
+    var photoHint = el("p", "review-hint", "후기와 함께 보여 줄 사진 한 장을 골라 주세요. 고른 사진은 웹용으로 가볍게 줄여 이 기기 브라우저에 저장돼요.");
+    photoHint.id = "reviewImageHint";
+
+    var photoPreview = el("div", "review-photo-preview");
+    photoPreview.hidden = true;
+    var previewImg = el("img", "review-photo-preview-img");
+    previewImg.alt = "첨부한 사진 미리보기";
+    var photoRemove = el("button", "review-photo-remove", "선택 해제");
+    photoRemove.type = "button";
+    photoPreview.appendChild(previewImg);
+    photoPreview.appendChild(photoRemove);
+
+    var reviewImage = "";
+    photoInput.addEventListener("change", function (e) {
+      if (e && e.stopPropagation) e.stopPropagation();
+      var file = photoInput.files && photoInput.files[0];
+      if (!file) return;
+      readReviewImage(file, function (dataUrl) {
+        if (!dataUrl) {
+          reviewImage = "";
+          photoPreview.hidden = true;
+          previewImg.removeAttribute("src");
+          photoInput.value = "";
+          errorBox.textContent = "사진을 불러오지 못했어요. 다른 사진으로 다시 시도해 주세요.";
+          errorBox.hidden = false;
+          return;
+        }
+        reviewImage = dataUrl;
+        previewImg.src = dataUrl;
+        photoPreview.hidden = false;
+      });
+    });
+    photoRemove.addEventListener("click", function () {
+      reviewImage = "";
+      photoInput.value = "";
+      previewImg.removeAttribute("src");
+      photoPreview.hidden = true;
+    });
+
+    photoField.appendChild(photoLabel);
+    photoField.appendChild(photoInput);
+    photoField.appendChild(photoHint);
+    photoField.appendChild(photoPreview);
+    form.appendChild(photoField);
+
     /* 검증 안내 */
     var errorBox = el("p", "review-error");
     errorBox.id = "reviewError";
@@ -768,6 +872,7 @@
         date: formatReviewMonth(now),
         text: text,
         createdAt: now.toISOString(),
+        image: reviewImage || "",
         local: true,
       };
       localReviews.unshift(review);
