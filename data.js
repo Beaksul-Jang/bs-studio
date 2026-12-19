@@ -45,7 +45,7 @@ window.SITE_DATA = {
   hero: {
     image: "images/hero.jpg",
     imageAlt: "초록 들판에 서서 하얀 꽃다발을 두 손으로 쥔 여성의 모습",
-    imageCaption: "Fig. 01 — 초록 들판의 하얀 꽃다발",
+    imageCaption: "",   // 빈 문자열이면 대문 사진 아래 캡션을 숨긴다
     eyebrow: "장준승 작가 · 경남 진주·사천 · 매주 월·화요일 촬영",
     title: "빛과 여백으로,\n그날의 장면을 남깁니다",
     description:
