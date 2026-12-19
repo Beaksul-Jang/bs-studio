@@ -31,7 +31,7 @@ window.SITE_DATA = {
   brand: {
     name: "백설 사진공방",
     english: "Baeksul Photo Studio",
-    photographer: "장준승",
+    photographer: "백설",
     role: "사진작가",
     tagline: "빛과 여백으로, 그날의 장면을 남깁니다",
     area: "경남 진주 · 사천 야외·홈 스냅",
@@ -49,7 +49,7 @@ window.SITE_DATA = {
     image: "images/hero.jpg",
     imageAlt: "초록 들판에 서서 하얀 꽃다발을 두 손으로 쥔 여성의 모습",
     imageCaption: "",   // 캡션 미사용 (빈 문자열이면 대문 사진 아래 캡션을 숨김)
-    eyebrow: "장준승 작가 · 경남 진주·사천 · 매주 월·화요일 촬영",
+    eyebrow: "백설 작가 · 경남 진주·사천 · 매주 월·화요일 촬영",
     title: "빛과 여백으로,\n그날의 장면을 남깁니다",
     description:
       "경남 진주·사천에서 월·화요일에 촬영하는 백설 사진공방입니다. 과한 연출보다 자연스러운 빛의 결, 시간이 지나도 다시 꺼내 보게 되는 한 장면을 찍습니다.",
