@@ -68,7 +68,8 @@ galleryPlaceholders: {
 ## 2. 진행 중인 이벤트 (events)
 
 `data.js`의 **`events: [`** 안에 이벤트가 들어 있어요. 지금은 촬영 상품 바로 위에 2열 카드로 보여요.
-카드에는 **실제 촬영 사진 · 작은 영문 라벨 · 명조 제목 · 한두 줄 설명 · 얇은 링크**만 담겨 있어요.
+카드에는 **이벤트 배너 이미지 · 작은 영문 라벨 · 명조 제목 · 한두 줄 설명 · 얇은 링크**만 담겨 있어요.
+지금 배너 2종(`event-student.png`, `event-sns.png`, 1200×800)은 인물 사진 없이 홈페이지 톤(미색·먹색·1px 테두리·명조)으로 만든 타이포 이미지예요. 원본 소스는 `work-pixpics/banner-src/banner.html`에 있어요.
 
 ```js
 {
@@ -78,7 +79,7 @@ galleryPlaceholders: {
   period: "~2027.03.31",         // 화면에는 "EVENT 01 · ~2027.03.31" 로 붙어 보여요
   title: "대학생 · 수험표 · 신학기 특가",
   text: "두 분 중 한 분만 대학생이거나 수험표가 있어도 적용됩니다. ...",
-  image: "images/couple-1.jpg",   // images/ 폴더의 실제 촬영 사진 (가로 3:2 권장)
+  image: "images/event-student.png",   // images/ 폴더의 이벤트 배너 이미지 (가로 3:2 권장)
   imageAlt: "사진 설명 (화면에는 안 보여요)",
   linkLabel: "예약하기",
   linkUrl: "https://bs-studio.pixpics.io/booking/" + encodeURIComponent("대학생-수험표-신학기-특가"),
