@@ -53,7 +53,7 @@ window.SITE_DATA = {
     title: "빛과 여백으로,\n그날의 장면을 남깁니다",
     description:
       "경남 진주·사천에서 월·화요일에 촬영하는 백설 사진공방입니다. 과한 연출보다 자연스러운 빛의 결, 시간이 지나도 다시 꺼내 보게 되는 한 장면을 찍습니다.",
-    primaryCta: { label: "촬영 상품 보기", href: "#products" },
+    primaryCta: { label: "촬영 상품 보기", href: "products.html" },
     secondaryCta: { label: "예약하기", href: "https://bs-studio.pixpics.io" },
   },
 
@@ -98,7 +98,7 @@ window.SITE_DATA = {
      · gallery 에 그 분류의 사진을 한 장이라도 넣으면 플레이스홀더는 자동으로 사라져요.
      · label: 카드 맨 위 작은 분류 라벨
      · title: 가운데 명조 문구 / text: 그 아래 작은 문구
-     · cta: 카드 아래 링크 문구 (누르면 아래 촬영 상품 섹션으로 이동해요)
+     · cta: 카드 아래 링크 문구 (누르면 촬영 상품 페이지 products.html 로 이동해요)
      · 분류 이름을 키로 써요. (지금은 "홈스냅" 하나만 남아 있어요) */
   galleryPlaceholders: {
     "홈스냅": {
@@ -121,8 +121,8 @@ window.SITE_DATA = {
          facts      : 1px 라인 표에 들어가는 항목들 [{ label, value }, ...]
          notesTitle : 유의사항 제목 (기본 "안내 · 유의사항")
          notes      : 유의사항 목록 (없으면 그 영역을 숨겨요)
-         cta        : 아래 버튼 { label, href } — href 가 "#products" 처럼 페이지 안 주소면
-                      상세 창을 닫고 그 위치로 이동해요.
+         cta        : 아래 버튼 { label, href } — href 가 "#guide" 처럼 #으로 시작하는 페이지 안 주소면
+                      상세 창을 닫고 그 위치로 이동하고, "products.html" 같은 페이지 주소면 그 페이지로 이동해요.
      · events 가 비어 있거나 모두 enabled: false 이면 이벤트 섹션 자체가 숨겨져요. */
   events: [
     {
@@ -166,7 +166,7 @@ window.SITE_DATA = {
       image: "images/event-sns.png",
       imageAlt: "SNS 동의 시 수정본 +2장 — ALL PACKAGES · 상시 혜택 타이포 배너", 
       linkLabel: "자세히 보기",
-      linkUrl: "#products",
+      linkUrl: "products.html",
       detail: {
         period: "상시 진행",
         facts: [
@@ -177,7 +177,7 @@ window.SITE_DATA = {
         ],
         cta: {
           label: "촬영 상품 보기",
-          href: "#products",
+          href: "products.html",
         },
       },
     },

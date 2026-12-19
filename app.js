@@ -129,7 +129,9 @@
   var galleryCards = [];       // 화면에 그리는 카드 (사진 카드 + 플레이스홀더 카드)
   var visibleCards = [];       // 현재 탭에서 보이는 카드 index (galleryCards 기준)
   var visiblePhotos = [];      // 현재 탭에서 보이는 사진 카드 index (라이트박스용)
+  var visibleGalleryPhotos = []; // 위 index 에 해당하는 사진 객체 (라이트박스에 넘길 목록)
   var activeCategory = "전체";
+  var lightboxPhotos = [];     // 지금 라이트박스가 보여 주는 사진 목록 (포트폴리오 탭 또는 홈 슬라이드)
   var lightboxIndex = 0;
   var lastFocused = null;
 
@@ -207,14 +209,14 @@
     }
     btn.addEventListener("click", function () {
       var vi = visiblePhotos.indexOf(i);
-      if (vi >= 0) openLightbox(vi);
+      if (vi >= 0) openLightbox(vi, visibleGalleryPhotos);
     });
     return btn;
   }
 
   function buildPlaceholderCard(card, i) {
     var link = el("a", "gallery-item gallery-placeholder");
-    link.href = "#products";
+    link.href = "products.html";
     link.dataset.category = card.category || "";
     link.dataset.index = String(i);
     link.dataset.kind = "placeholder";
@@ -294,9 +296,11 @@
 
   function applyFilter() {
     var grid = $("#galleryGrid");
+    if (!grid) return;
     var empty = $("#galleryEmpty");
     visibleCards = [];
     visiblePhotos = [];
+    visibleGalleryPhotos = [];
     $$(".gallery-item", grid).forEach(function (node) {
       var idx = Number(node.dataset.index);
       var card = galleryCards[idx];
@@ -304,7 +308,10 @@
       node.hidden = !show;
       if (show) {
         visibleCards.push(idx);
-        if (card && card.type === "photo") visiblePhotos.push(idx);
+        if (card && card.type === "photo") {
+          visiblePhotos.push(idx);
+          visibleGalleryPhotos.push(card.photo);
+        }
       }
     });
     if (grid) {
@@ -315,21 +322,25 @@
   }
 
   var lightbox;
-  function openLightbox(index) {
+  /* photos 를 넘기면 그 목록으로 라이트박스를 열어요 (포트폴리오 탭 · 홈 슬라이드 공용) */
+  function openLightbox(index, photos) {
     lightbox = $("#lightbox");
-    if (!lightbox || !visiblePhotos.length) return;
-    lightboxIndex = (index + visiblePhotos.length) % visiblePhotos.length;
+    if (!lightbox) return;
+    if (photos && photos.length) lightboxPhotos = photos;
+    if (!lightboxPhotos.length) return;
+    lightboxIndex = ((index || 0) + lightboxPhotos.length) % lightboxPhotos.length;
     lastFocused = document.activeElement;
     lightbox.hidden = false;
     document.body.style.overflow = "hidden";
     updateLightbox();
-    $("#lightboxClose").focus();
+    var closeBtn = $("#lightboxClose");
+    if (closeBtn) closeBtn.focus();
   }
   function updateLightbox() {
-    var card = galleryCards[visiblePhotos[lightboxIndex]];
-    var g = card && card.photo;
+    var g = lightboxPhotos[lightboxIndex];
     if (!g) return;
     var img = $("#lightboxImage");
+    if (!img) return;
     img.src = g.src;
     img.alt = g.alt || g.caption || g.category || "백설 사진공방 사진";
     var lbCap = String(g.caption || "").trim();
@@ -337,10 +348,12 @@
     if (lbCapEl) { lbCapEl.textContent = lbCap; lbCapEl.hidden = !lbCap; }
     var lbCatEl = $("#lightboxCategory");
     if (lbCatEl) { lbCatEl.textContent = g.category || ""; lbCatEl.hidden = !g.category; }
-    $("#lightboxCount").textContent = (lightboxIndex + 1) + " / " + visiblePhotos.length;
-    var multi = visiblePhotos.length > 1;
-    $("#lightboxPrev").hidden = !multi;
-    $("#lightboxNext").hidden = !multi;
+    var countEl = $("#lightboxCount");
+    if (countEl) countEl.textContent = (lightboxIndex + 1) + " / " + lightboxPhotos.length;
+    var multi = lightboxPhotos.length > 1;
+    var prevEl = $("#lightboxPrev"), nextEl = $("#lightboxNext");
+    if (prevEl) prevEl.hidden = !multi;
+    if (nextEl) nextEl.hidden = !multi;
   }
   function closeLightbox() {
     if (!lightbox || lightbox.hidden) return;
@@ -349,9 +362,228 @@
     if (lastFocused && lastFocused.focus) lastFocused.focus();
   }
   function stepLightbox(dir) {
-    if (!lightbox || lightbox.hidden || !visiblePhotos.length) return;
-    lightboxIndex = (lightboxIndex + dir + visiblePhotos.length) % visiblePhotos.length;
+    if (!lightbox || lightbox.hidden || lightboxPhotos.length < 2) return;
+    lightboxIndex = (lightboxIndex + dir + lightboxPhotos.length) % lightboxPhotos.length;
     updateLightbox();
+  }
+
+  /* ------------------------------------------------------------------
+     홈 대표 포트폴리오 — 가로 필름 스트립 자동 슬라이드
+     · data.js 의 gallery 전체 사진을 원본 비율 그대로 이어 붙여요.
+     · 천천히 자동으로 흐르고, 마우스를 올리거나 잡고 있으면 멈춰요.
+     · ‹ › 버튼 · 좌우 스와이프/드래그로 직접 넘길 수 있고,
+       사진을 누르면 라이트박스로 크게 봐요.
+     ------------------------------------------------------------------ */
+  var stripState = null;
+
+  function setupWorkStrip() {
+    var viewport = $("#workViewport");
+    var track = $("#workTrack");
+    if (!viewport || !track) return;
+
+    var photos = (D.gallery || []).filter(function (g) { return g && g.src; });
+    if (!photos.length) return;
+    var count = photos.length;
+
+    var reduceMotion = false;
+    try {
+      reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    } catch (err) { reduceMotion = false; }
+
+    var state = {
+      offset: 0,
+      setWidth: 0,
+      starts: [],
+      hover: false,
+      focus: false,
+      dragging: false,
+      suppressClick: false,
+      anim: null,
+      lastTs: 0,
+      speed: 30,          // px / 초 — 천천히 흐르는 속도
+      raf: 0,
+      ready: false,       // 첫 벌 사진이 모두 자리를 잡기 전에는 자동으로 흐르지 않아요
+      pending: count,
+      dragStartX: 0,
+      dragStartOffset: 0,
+      dragMoved: false,
+      dragPointer: null,
+      lastInputWasKey: false,
+    };
+    stripState = state;
+
+    /* 한 벌 + 이어 붙일 복제 한 벌 — 복제본은 화면 읽기·키보드 순서에서 숨겨요 */
+    function buildSlide(photo, index, clone) {
+      var btn = el("button", "strip-slide" + (clone ? " is-clone" : ""));
+      btn.type = "button";
+      if (clone) { btn.setAttribute("aria-hidden", "true"); btn.tabIndex = -1; }
+      btn.setAttribute("aria-label", (photo.alt || photo.category || "사진") + " 크게 보기");
+      btn.dataset.index = String(index);
+      var img = el("img");
+      if (clone) img.loading = "lazy";
+      img.src = photo.src;
+      img.alt = clone ? "" : (photo.alt || photo.category || "백설 사진공방 사진");
+      img.draggable = false;
+      img.decoding = "async";
+      btn.appendChild(img);
+      btn.addEventListener("click", function () {
+        if (state.suppressClick) { state.suppressClick = false; return; }
+        openLightbox(index, photos);
+      });
+      img.addEventListener("load", function () {
+        if (!clone) {
+          state.pending -= 1;
+          if (state.pending <= 0) state.ready = true;
+        }
+        measure();
+      });
+      if (!clone) img.addEventListener("error", function () {
+        state.pending -= 1;
+        if (state.pending <= 0) state.ready = true;
+      });
+      return btn;
+    }
+
+    track.innerHTML = "";
+    photos.forEach(function (p, i) { track.appendChild(buildSlide(p, i, false)); });
+    photos.forEach(function (p, i) { track.appendChild(buildSlide(p, i, true)); });
+
+    function measure() {
+      var slides = $$(".strip-slide", track);
+      if (slides.length < count + 1) return;
+      var starts = [];
+      for (var i = 0; i <= count; i++) starts.push(slides[i].offsetLeft);
+      state.starts = starts;
+      state.setWidth = starts[count] - starts[0];
+      normalize();
+    }
+
+    function normalize() {
+      var w = state.setWidth;
+      if (!w) return;
+      while (state.offset >= w) state.offset -= w;
+      while (state.offset < 0) state.offset += w;
+    }
+
+    function render() {
+      track.style.transform = "translate3d(" + (-state.offset).toFixed(2) + "px, 0, 0)";
+    }
+
+    function isPaused() {
+      if (state.hover || state.focus || state.dragging) return true;
+      var lb = $("#lightbox");
+      if (lb && !lb.hidden) return true;
+      return false;
+    }
+
+    function tick(ts) {
+      if (!state.lastTs) state.lastTs = ts;
+      var dt = Math.min(0.06, Math.max(0, (ts - state.lastTs) / 1000));
+      state.lastTs = ts;
+
+      if (state.anim) {
+        var a = state.anim;
+        var t = Math.min(1, (ts - a.start) / a.dur);
+        var e = 1 - Math.pow(1 - t, 3);
+        state.offset = a.from + (a.to - a.from) * e;
+        if (t >= 1) { state.offset = a.to; state.anim = null; }
+      } else if (!reduceMotion && state.ready && !isPaused() && state.setWidth > 0) {
+        state.offset += state.speed * dt;
+      }
+      normalize();
+      render();
+      state.raf = window.requestAnimationFrame(tick);
+    }
+
+    function goTo(target) {
+      if (!state.setWidth) return;
+      if (reduceMotion) {
+        state.offset = target;
+        normalize();
+        render();
+        return;
+      }
+      state.anim = { from: state.offset, to: target, start: performance.now(), dur: 520 };
+    }
+
+    function currentIndex() {
+      var cur = 0;
+      for (var i = 0; i < count; i++) {
+        if (state.starts[i] <= state.offset + 2) cur = i;
+      }
+      return cur;
+    }
+
+    function step(dir) {
+      if (!state.setWidth || state.starts.length < count) return;
+      var cur = currentIndex();
+      var target;
+      if (dir > 0) {
+        target = (cur < count - 1) ? state.starts[cur + 1] : state.setWidth;                   // 마지막 사진 다음은 처음으로
+      } else {
+        target = (cur > 0) ? state.starts[cur - 1] : (state.starts[count - 1] - state.setWidth); // 첫 사진 이전은 마지막으로
+      }
+      goTo(target);
+    }
+
+    function onPointerDown(e) {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      state.dragging = true;
+      state.anim = null;
+      state.dragMoved = false;
+      state.suppressClick = false;
+      state.dragStartX = e.clientX;
+      state.dragStartOffset = state.offset;
+      state.dragPointer = e.pointerId;
+      viewport.classList.add("is-dragging");
+    }
+    function onPointerMove(e) {
+      if (!state.dragging || e.pointerId !== state.dragPointer) return;
+      var dx = e.clientX - state.dragStartX;
+      if (!state.dragMoved && Math.abs(dx) > 5) state.dragMoved = true;
+      if (!state.dragMoved) return;
+      state.offset = state.dragStartOffset - dx;
+      normalize();
+      render();
+    }
+    function endDrag(e) {
+      if (!state.dragging) return;
+      if (e && e.pointerId != null && e.pointerId !== state.dragPointer) return;
+      state.dragging = false;
+      viewport.classList.remove("is-dragging");
+      if (state.dragMoved) {
+        /* 끌기를 마친 뒤 사진 클릭(라이트박스)으로 이어지지 않게 잠깐 막아요 */
+        state.suppressClick = true;
+        window.setTimeout(function () { state.suppressClick = false; }, 80);
+      }
+    }
+
+    viewport.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("pointerup", endDrag);
+    window.addEventListener("pointercancel", endDrag);
+    viewport.addEventListener("dragstart", function (e) { e.preventDefault(); });
+    viewport.addEventListener("mouseenter", function () { state.hover = true; });
+    viewport.addEventListener("mouseleave", function () { state.hover = false; });
+    viewport.addEventListener("focusin", function () { state.focus = state.lastInputWasKey; });
+    viewport.addEventListener("focusout", function () { state.focus = false; });
+    viewport.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+    });
+    document.addEventListener("keydown", function () { state.lastInputWasKey = true; }, true);
+    document.addEventListener("pointerdown", function () { state.lastInputWasKey = false; }, true);
+
+    var prevBtn = $("#workPrev"), nextBtn = $("#workNext");
+    if (prevBtn) prevBtn.addEventListener("click", function () { step(-1); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { step(1); });
+    window.addEventListener("resize", measure);
+    window.addEventListener("load", function () { state.ready = true; measure(); });
+    window.setTimeout(function () { state.ready = true; measure(); }, 2500);   // 사진이 늦게 와도 멈춰 있지 않게
+
+    measure();
+    render();
+    state.raf = window.requestAnimationFrame(tick);
   }
 
   /* ------------------------------------------------------------------
@@ -1164,28 +1396,33 @@
   function initEvents() {
     var lb = $("#lightbox");
     if (lb) {
-      $("#lightboxClose").addEventListener("click", closeLightbox);
-      $("#lightboxPrev").addEventListener("click", function () { stepLightbox(-1); });
-      $("#lightboxNext").addEventListener("click", function () { stepLightbox(1); });
+      var lbClose = $("#lightboxClose"), lbPrev = $("#lightboxPrev"), lbNext = $("#lightboxNext");
+      if (lbClose) lbClose.addEventListener("click", closeLightbox);
+      if (lbPrev) lbPrev.addEventListener("click", function () { stepLightbox(-1); });
+      if (lbNext) lbNext.addEventListener("click", function () { stepLightbox(1); });
       lb.addEventListener("click", function (e) {
         if (e.target === lb) closeLightbox();
       });
     }
 
-    $("#reviewOpenBtn").addEventListener("click", openReviewModal);
+    /* 페이지마다 있는 요소만 골라 연결해요 (없는 요소는 조용히 건너뜀) */
+    var reviewOpenBtn = $("#reviewOpenBtn");
+    if (reviewOpenBtn) reviewOpenBtn.addEventListener("click", openReviewModal);
     var modal = $("#reviewModal");
     if (modal) {
-      $("#reviewModalClose").addEventListener("click", closeReviewModal);
+      var reviewModalClose = $("#reviewModalClose");
+      if (reviewModalClose) reviewModalClose.addEventListener("click", closeReviewModal);
       modal.addEventListener("click", function (e) {
-        if (e.target.closest("[data-close-modal]")) closeReviewModal();
+        if (e.target && e.target.closest && e.target.closest("[data-close-modal]")) closeReviewModal();
       });
     }
 
     var evModal = $("#eventModal");
     if (evModal) {
-      $("#eventModalClose").addEventListener("click", function () { closeEventModal(); });
+      var eventModalClose = $("#eventModalClose");
+      if (eventModalClose) eventModalClose.addEventListener("click", function () { closeEventModal(); });
       evModal.addEventListener("click", function (e) {
-        if (e.target.closest("[data-close-modal]")) closeEventModal();
+        if (e.target && e.target.closest && e.target.closest("[data-close-modal]")) closeEventModal();
       });
     }
 
@@ -1195,7 +1432,7 @@
         closeReviewModal();
         closeEventModal();
         var nav = $("#siteNav"), toggle = $("#menuToggle");
-        if (nav && nav.classList.contains("is-open")) {
+        if (nav && toggle && nav.classList.contains("is-open")) {
           nav.classList.remove("is-open");
           toggle.setAttribute("aria-expanded", "false");
         }
@@ -1212,6 +1449,7 @@
   renderHero();
   renderFeatures();
   renderGallery();
+  setupWorkStrip();
   renderEvents();
   renderProducts();
   renderFaq();
