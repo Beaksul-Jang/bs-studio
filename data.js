@@ -48,8 +48,9 @@ window.SITE_DATA = {
     title: "빛과 여백으로,\n그날의 장면을 남깁니다",
     description:
       "경남 진주·사천에서 월·화요일에 촬영하는 백설 사진공방입니다. 과한 연출보다 자연스러운 빛의 결, 시간이 지나도 다시 꺼내 보게 되는 한 장면을 찍습니다.",
-    primaryCta: { label: "촬영 상품 보기", href: "products.html" },
-    secondaryCta: { label: "예약하기", href: "https://bs-studio.pixpics.io" },
+    /* 히어로 버튼은 "예약하기" 하나로 통일 — 누르면 촬영 상품 페이지(products.html)로 이동하고,
+       각 상품의 예약하기 버튼에서 픽스픽스 예약 페이지로 이어져요. */
+    primaryCta: { label: "예약하기", href: "products.html" },
   },
 
   /* ---------- 히어로 아래 한 줄 특징 (01~04 텍스트 인덱스로 표시) ---------- */

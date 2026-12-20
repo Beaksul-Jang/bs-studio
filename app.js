@@ -59,7 +59,6 @@
     });
   }
   bindLink("#navBookingLink", D.links.bookingMain);
-  bindLink("#heroSecondary", D.links.bookingMain);
   bindLink("#guideBookingLink", D.links.bookingMain);
   bindLink("#contactBookingLink", D.links.bookingMain);
   bindLink("#footerBookingLink", D.links.bookingMain);
@@ -86,13 +85,15 @@
     var t = $("#heroTitle"); if (t) t.textContent = h.title || "";
     var d = $("#heroDesc"); if (d) d.textContent = h.description || "";
     var p = $("#heroPrimary");
-    if (p && h.primaryCta) { p.textContent = h.primaryCta.label; p.setAttribute("href", h.primaryCta.href); }
-    var s = $("#heroSecondary");
-    if (s && h.secondaryCta) {
-      s.textContent = h.secondaryCta.label;
-      s.setAttribute("href", h.secondaryCta.href);
-      s.removeAttribute("target");
-      s.removeAttribute("rel");
+    if (p && h.primaryCta) {
+      p.textContent = "";
+      p.appendChild(document.createTextNode(h.primaryCta.label));
+      var pa = el("span", "arrow", "→");
+      pa.setAttribute("aria-hidden", "true");
+      p.appendChild(pa);
+      p.setAttribute("href", h.primaryCta.href);
+      p.removeAttribute("target");
+      p.removeAttribute("rel");
     }
   }
 

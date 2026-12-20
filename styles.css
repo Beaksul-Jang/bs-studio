@@ -91,6 +91,50 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .btn-paper { background: #fff; color: var(--ink); border-color: #fff; }
 .btn-paper:hover { background: transparent; color: #fff; }
 
+/* 히어로 "예약하기" 버튼 — 먹색 바탕에 바깥 헤어라인 테두리와 은은한 그림자를 둘러
+   본문 글자와 확실히 구분되는 "누르는 버튼"으로 보이게 한다 */
+.hero-cta {
+  position: relative;
+  justify-content: space-between;
+  gap: 34px;
+  min-width: 228px;
+  padding: 17px 24px 17px 32px;
+  font-size: 0.98rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  box-shadow: 0 2px 0 rgba(17, 17, 17, 0.14), 0 14px 26px -16px rgba(17, 17, 17, 0.6);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.hero-cta::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 1px solid rgba(17, 17, 17, 0.28);
+  pointer-events: none;
+  transition: inset 0.2s ease, border-color 0.2s ease;
+}
+.hero-cta .arrow {
+  display: inline-block;
+  padding-left: 18px;
+  border-left: 1px solid rgba(255, 255, 255, 0.4);
+  font-size: 1.05em;
+  line-height: 1;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.hero-cta:hover {
+  background: #fff;
+  color: var(--ink);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 0 rgba(17, 17, 17, 0.12), 0 18px 28px -16px rgba(17, 17, 17, 0.5);
+}
+.hero-cta:hover::before { inset: -8px; border-color: var(--ink); }
+.hero-cta:hover .arrow { border-color: rgba(17, 17, 17, 0.3); transform: translateX(4px); }
+.hero-cta:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 0 rgba(17, 17, 17, 0.16), 0 8px 14px -12px rgba(17, 17, 17, 0.55);
+}
+.hero-cta:focus-visible { outline-offset: 8px; }
+
 .link-underline {
   display: inline-block;
   font-size: 0.82rem;
@@ -248,18 +292,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   margin-bottom: 30px;
 }
 .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 28px; }
-.hero-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.86rem;
-  font-weight: 500;
-  color: var(--ink);
-  border-bottom: 1px solid var(--ink);
-  padding-bottom: 4px;
-}
-.hero-link::after { content: "→"; transition: transform 0.2s ease; }
-.hero-link:hover::after { transform: translateX(3px); }
 
 .hero-figure { margin: 0; min-width: 0; }
 .hero-frame { position: relative; }
