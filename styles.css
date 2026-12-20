@@ -1792,8 +1792,12 @@ button.event-link {
   .site-nav > a:not(.nav-cta)::after { display: none; }
   .nav-cta { margin-top: 16px; padding: 14px 20px; justify-content: center; }
 
-  .hero-lower { grid-template-columns: 1fr; gap: 34px; align-items: start; }
-  .hero-desc { max-width: 560px; }
+  /* 모바일 1열: 소개 문단 → 대표 사진 → 예약하기 버튼 순서로 적층 */
+  .hero-lower { grid-template-columns: 1fr; gap: 0; align-items: start; }
+  .hero-copy { display: contents; }
+  .hero-desc { order: 1; max-width: 560px; margin-bottom: 28px; }
+  .hero-figure { order: 2; }
+  .hero-actions { order: 3; margin-top: 28px; margin-bottom: 4px; }
   .hero-emblem { left: -14px; top: 22px; transform: none; width: 78px; }
 
   .features-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1834,7 +1838,7 @@ button.event-link {
   .hero-title { font-size: clamp(2.05rem, 9.6vw, 2.6rem); line-height: 1.4; }
   .hero-frame #heroImage { aspect-ratio: 4 / 3; object-position: 80% center; }
   .hero-desc { font-size: 0.9rem; line-height: 1.9; margin-bottom: 24px; }
-  .hero-actions { gap: 14px 20px; }
+  .hero-actions { gap: 14px 20px; margin-top: 24px; margin-bottom: 2px; }
   .hero-actions .btn { flex: 1; min-width: 150px; }
 
   .feature-item { gap: 12px; padding: 20px 12px 20px 16px; }
