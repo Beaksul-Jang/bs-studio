@@ -971,6 +971,26 @@
   }
 
   /* ------------------------------------------------------------------
+     갤러리 가이드 목차 — 누르면 해당 단계로 부드럽게 이동 (URL 해시도 갱신)
+     ------------------------------------------------------------------ */
+  function initTocJump() {
+    var links = $$(".gg-toc a[href^='#']");
+    if (!links.length) return;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    links.forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        var hash = a.getAttribute("href");
+        var target = hash && hash.length > 1 ? document.getElementById(hash.slice(1)) : null;
+        if (!target) return;
+        e.preventDefault();
+        target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+        if (window.history && history.pushState) history.pushState(null, "", hash);
+        else window.location.hash = hash;
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------
      스크롤 등장 효과
      ------------------------------------------------------------------ */
   function initReveal() {
@@ -1039,6 +1059,7 @@
   renderFaq();
   renderReviews();
   initChrome();
+  initTocJump();
   initReveal();
   initEvents();
 })();

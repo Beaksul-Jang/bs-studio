@@ -566,6 +566,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   max-height: 78svh;
   max-width: 100%;
   width: auto;
+  height: auto;
   object-fit: contain;
   background: #111;
 }
@@ -960,62 +961,99 @@ button.event-link {
 }
 .gg-head .section-lead { max-width: 470px; }
 
-/* 단계 바로가기 목차 (gallery-guide.html) — 01~04 한 줄 앵커 */
+/* 단계 바로가기 목차 (gallery-guide.html) — 눌러서 이동하는 01~04 타일 */
+.gg-toc-title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-bottom: 12px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+}
+.gg-toc-title strong {
+  font-family: var(--serif);
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
 .gg-toc {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 1px solid var(--ink);
-  border-bottom: 1px solid var(--line);
+  gap: 10px;
 }
 .gg-toc a {
   position: relative;
   display: flex;
-  align-items: baseline;
-  gap: 10px;
-  padding: 15px 0 14px;
-  color: var(--ink-soft);
-  transition: color 0.2s ease;
+  align-items: center;
+  gap: 12px;
+  min-height: 62px;
+  padding: 15px 16px 15px 18px;
+  border: 1px solid var(--line-mid);
+  background: var(--paper-soft);
+  color: var(--ink);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
-.gg-toc a + a {
-  padding-left: clamp(14px, 2vw, 26px);
-  border-left: 1px solid var(--line);
-}
-.gg-toc a::after {
+.gg-toc a::before {
   content: "";
   position: absolute;
   left: 0;
-  right: 0;
+  top: -1px;
   bottom: -1px;
-  height: 1px;
+  width: 3px;
   background: var(--ink);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.25s ease;
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.2s ease;
 }
-.gg-toc a + a::after { left: clamp(14px, 2vw, 26px); }
 .gg-toc a:hover,
-.gg-toc a:focus-visible { color: var(--ink); }
-.gg-toc a:hover::after,
-.gg-toc a:focus-visible::after { transform: scaleX(1); }
+.gg-toc a:focus-visible {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+.gg-toc a:hover::before,
+.gg-toc a:focus-visible::before { transform: scaleY(1); background: #fff; }
 .gg-toc-no {
+  flex: none;
   font-family: var(--latin);
-  font-size: 1.02rem;
-  font-weight: 500;
+  font-size: 1.22rem;
+  font-weight: 600;
   line-height: 1;
-  letter-spacing: 0.04em;
-  color: var(--muted);
+  letter-spacing: 0.02em;
+  color: var(--ink);
   transition: color 0.2s ease;
 }
-.gg-toc a:hover .gg-toc-no,
-.gg-toc a:focus-visible .gg-toc-no { color: var(--ink); }
 .gg-toc-label {
-  font-family: var(--serif);
-  font-size: 0.9rem;
-  font-weight: 700;
-  line-height: 1.35;
+  min-width: 0;
+  font-family: var(--sans);
+  font-size: 0.96rem;
+  font-weight: 500;
+  line-height: 1.4;
   letter-spacing: -0.01em;
   white-space: nowrap;
 }
+.gg-toc-arrow {
+  flex: none;
+  margin-left: auto;
+  font-family: var(--sans);
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--muted);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+.gg-toc a:hover .gg-toc-no,
+.gg-toc a:focus-visible .gg-toc-no,
+.gg-toc a:hover .gg-toc-label,
+.gg-toc a:focus-visible .gg-toc-label,
+.gg-toc a:hover .gg-toc-arrow,
+.gg-toc a:focus-visible .gg-toc-arrow { color: #fff; }
+.gg-toc a:hover .gg-toc-arrow,
+.gg-toc a:focus-visible .gg-toc-arrow { transform: translateY(3px); }
 
 .gg-steps {
   margin-top: clamp(30px, 3.6vw, 48px);
@@ -1026,11 +1064,11 @@ button.event-link {
   display: grid;
   grid-template-columns: 84px minmax(0, 1fr);
   column-gap: clamp(16px, 2.4vw, 32px);
-  padding: clamp(28px, 3.4vw, 46px) 0 clamp(30px, 3.6vw, 50px);
+  padding: clamp(30px, 3.6vw, 48px) 0 clamp(32px, 3.8vw, 52px);
   border-top: 1px solid var(--line);
-  /* 상단 고정 헤더(--header-h)와 html의 scroll-padding-top에 더해지는 여유 —
-     #step-1~4 앵커로 이동할 때 단계가 헤더에 가리지 않게 함 */
-  scroll-margin-top: 28px;
+  /* 상단 고정 헤더(--header-h)는 html의 scroll-padding-top이 비켜 주고,
+     여기에 24px 여유를 더해 제목이 헤더에 가리지 않게 함 */
+  scroll-margin-top: 24px;
 }
 .gg-step:first-child { border-top: 0; }
 .gg-step-no {
@@ -1043,35 +1081,46 @@ button.event-link {
 }
 .gg-step-title {
   font-family: var(--serif);
-  font-size: clamp(1.16rem, 1.9vw, 1.5rem);
+  font-size: clamp(1.24rem, 2vw, 1.58rem);
   font-weight: 700;
-  line-height: 1.45;
+  line-height: 1.42;
   letter-spacing: -0.02em;
   color: var(--ink);
 }
 .gg-step-text {
-  margin-top: 12px;
+  margin-top: 14px;
   max-width: 760px;
-  font-size: 0.9rem;
-  line-height: 1.95;
+  font-size: 1rem;
+  line-height: 1.9;
+  letter-spacing: -0.005em;
   color: var(--ink-soft);
 }
-.gg-points { margin-top: 12px; display: grid; gap: 5px; }
+.gg-step-text + .gg-step-text { margin-top: 12px; }
+.gg-step-text strong,
+.gg-points strong { font-weight: 700; color: var(--ink); }
+.gg-points {
+  margin-top: 18px;
+  display: grid;
+  gap: 8px;
+  padding: 14px 16px;
+  background: var(--paper-soft);
+  border-left: 1px solid var(--ink);
+}
 .gg-points li {
   position: relative;
   padding-left: 14px;
-  font-size: 0.82rem;
+  font-size: 0.95rem;
   line-height: 1.8;
-  color: var(--muted);
+  color: var(--ink-soft);
 }
 .gg-points li::before {
   content: "";
   position: absolute;
   left: 0;
-  top: 0.82em;
+  top: 0.86em;
   width: 6px;
   height: 1px;
-  background: var(--muted);
+  background: var(--ink);
 }
 
 .gg-shots {
@@ -1089,25 +1138,32 @@ button.event-link {
   transition: border-color 0.2s ease;
 }
 .gg-shot a:hover { border-color: var(--ink); }
-.gg-shot img { display: block; width: 100%; height: auto; }
+/* 캡처 이미지는 원본 비율(780×1688) 그대로 — width/height 속성 비율을 height:auto가 지켜요 */
+.gg-shot img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
 .gg-shot figcaption {
   margin-top: 8px;
-  font-size: 0.72rem;
-  line-height: 1.55;
+  font-size: 0.8rem;
+  line-height: 1.6;
   color: var(--muted);
 }
 
 .gg-note {
-  margin-top: 24px;
-  font-size: 0.78rem;
-  line-height: 1.85;
+  margin-top: 28px;
+  font-size: 0.86rem;
+  line-height: 1.9;
   color: var(--muted);
 }
 
 /* 별도 페이지(gallery-guide.html)에서는 머리말 아래에서 시작 */
 .gg-page-body { padding-top: 0; }
-.gg-page-body .gg-steps { margin-top: 0; }
-.gg-page-body .gg-toc + .gg-steps { border-top: 0; }   /* 목차 아랫선이 첫 단계 구분선 역할 */
+.gg-page-body .gg-steps { margin-top: clamp(26px, 3.2vw, 40px); }
+.gg-lead { font-size: 0.95rem; line-height: 1.85; color: var(--ink-soft); }
 
 @media (max-width: 1120px) {
   .gg-shots { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -1116,30 +1172,34 @@ button.event-link {
   .gg-shots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
-  .gg-toc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .gg-toc a { padding: 12px 0 11px; }
-  .gg-toc a + a { padding-left: 0; border-left: 0; }
-  .gg-toc a:nth-child(even) { padding-left: 14px; border-left: 1px solid var(--line); }
-  .gg-toc a:nth-child(n + 3) { border-top: 1px solid var(--line); }
-  .gg-toc a + a::after { left: 0; }
-  .gg-toc a:nth-child(even)::after { left: 14px; }
-  .gg-toc-label { font-size: 0.86rem; }
+  .gg-toc-title { margin-bottom: 10px; font-size: 0.8rem; }
+  .gg-toc-title strong { font-size: 0.95rem; }
+  .gg-toc { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .gg-toc a { min-height: 54px; padding: 12px 11px 12px 13px; gap: 8px; }
+  .gg-toc-no { font-size: 1.06rem; }
+  .gg-toc-label { font-size: 0.92rem; }
+  .gg-toc-arrow { font-size: 0.82rem; }
   .gg-head-row { margin-top: 14px; }
+  .gg-lead { font-size: 0.95rem; }
   .gg-step {
     grid-template-columns: 44px minmax(0, 1fr);
     column-gap: 12px;
-    padding: 26px 0 30px;
+    padding: 30px 0 38px;
   }
-  .gg-step-no { font-size: 1.7rem; }
-  .gg-step-text { font-size: 0.86rem; }
+  .gg-step-no { font-size: 1.75rem; }
+  .gg-step-title { font-size: 1.22rem; line-height: 1.46; }
+  .gg-step-text { margin-top: 12px; font-size: 1rem; line-height: 1.88; }
+  .gg-step-text + .gg-step-text { margin-top: 12px; }
+  .gg-points { margin-top: 16px; padding: 12px 13px; gap: 7px; }
+  .gg-points li { font-size: 0.95rem; line-height: 1.8; }
   .gg-shots {
     grid-column: 1 / -1;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px 10px;
-    margin-top: 20px;
+    gap: 14px 10px;
+    margin-top: 22px;
   }
-  .gg-shot figcaption { font-size: 0.68rem; }
-  .gg-note { font-size: 0.74rem; }
+  .gg-shot figcaption { font-size: 0.76rem; }
+  .gg-note { margin-top: 24px; font-size: 0.84rem; }
 }
 
 /* =====================================================================
