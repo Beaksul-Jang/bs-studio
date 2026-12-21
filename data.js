@@ -67,7 +67,7 @@ window.SITE_DATA = {
      · caption(사진 아래 캡션 문구)은 쓰지 않아요. 비워 두면 캡션이 표시되지 않아요.
      · alt: 화면에는 안 보이는 사진 설명(검색·화면 읽기용)
      · objectPosition: 예전 3:4 썸네일 크롭 기준점 (지금은 원본 비율 그대로 보여서 쓰지 않아요)
-     · 지금은 커플 3장 · 홈스냅 3장 · 개인프로필 6장 · 맞춤 스냅 5장, 실제 촬영 사진 17장이 들어 있어요.
+     · 지금은 커플 3장 · 홈스냅 3장 · 개인프로필 21장 · 맞춤 스냅 8장, 실제 촬영 사진 35장이 들어 있어요.
        (hero 배경은 hero.image 에 따로 들어 있어요.)
      · 사진이 아직 없는 분류는 아래 galleryPlaceholders 카드가 대신 보여요. */
   gallery: [
@@ -83,11 +83,29 @@ window.SITE_DATA = {
     { src: "images/profile-4.jpg", category: "개인프로필", caption: "", alt: "야외 테라스에서 두 손을 포갠 채 위를 올려다보는 여성" },
     { src: "images/profile-5.jpg", category: "개인프로필", caption: "", alt: "창가 빛을 등진 채 옆모습을 보이는 여성", objectPosition: "100% center" },
     { src: "images/profile-6.jpg", category: "개인프로필", caption: "", alt: "어두운 배경 앞에서 카메라를 바라보는 얼굴 클로즈업", objectPosition: "25% center" },
+    { src: "images/profile-7.jpg", category: "개인프로필", caption: "", alt: "초록 나무가 우거진 산책길에서 밀짚모자를 쓰고 걸어가는 여성" },
+    { src: "images/profile-8.jpg", category: "개인프로필", caption: "", alt: "벤치에 앉아 밀짚모자 양옆을 두 손으로 잡고 위를 바라보는 여성" },
+    { src: "images/profile-9.jpg", category: "개인프로필", caption: "", alt: "숲 피크닉 돗자리와 캠핑 의자 옆에 앉아 책을 읽는 여성" },
+    { src: "images/profile-10.jpg", category: "개인프로필", caption: "", alt: "체크 돗자리에 누워 손 사이로 햇빛을 받으며 웃는 여성의 얼굴 클로즈업" },
+    { src: "images/profile-11.jpg", category: "개인프로필", caption: "", alt: "나무 옆에 앉아 머리를 묶으며 옆을 바라보는 여성" },
+    { src: "images/profile-12.jpg", category: "개인프로필", caption: "", alt: "강가 풀밭에 서서 흰 꽃을 쥔 여성의 뒷모습" },
+    { src: "images/profile-13.jpg", category: "개인프로필", caption: "", alt: "초록 들판에서 하얀 꽃다발을 두 손으로 쥐고 카메라를 바라보는 여성" },
+    { src: "images/profile-14.jpg", category: "개인프로필", caption: "", alt: "잔디에 누워 바구니 옆에서 책을 읽는 여성" },
+    { src: "images/profile-15.jpg", category: "개인프로필", caption: "", alt: "피크닉 바구니 옆에서 책장을 넘기며 웃는 여성의 상반신 클로즈업" },
+    { src: "images/profile-16.jpg", category: "개인프로필", caption: "", alt: "초록 배경 앞에서 카메라를 바라보는 여성의 정면 클로즈업" },
+    { src: "images/profile-17.jpg", category: "개인프로필", caption: "", alt: "돗자리에 앉아 레몬을 양볼에 대고 환하게 웃는 여성" },
+    { src: "images/profile-18.jpg", category: "개인프로필", caption: "", alt: "레이스 두건을 쓰고 엎드려 책 위에 턱을 괸 채 카메라를 바라보는 여성" },
+    { src: "images/profile-19.jpg", category: "개인프로필", caption: "", alt: "레이스 두건을 쓰고 돗자리에 누워 책을 읽으며 웃는 여성" },
+    { src: "images/profile-20.jpg", category: "개인프로필", caption: "", alt: "레이스 두건을 쓰고 흰 토끼 인형을 들고 웃는 여성" },
+    { src: "images/profile-21.jpg", category: "개인프로필", caption: "", alt: "메타세쿼이아 가로수길 한가운데에 서서 미소 짓는 여성" },
     { src: "images/custom-1.jpg", category: "맞춤 스냅", caption: "", alt: "가을 들판에서 손을 잡고 걸어가는 두 아이의 뒷모습" },
     { src: "images/custom-2.jpg", category: "맞춤 스냅", caption: "", alt: "햇살 내린 오솔길에서 다정하게 선 두 아이" },
     { src: "images/custom-3.jpg", category: "맞춤 스냅", caption: "", alt: "역광 속에서 서로를 꼭 안고 카메라를 바라보는 두 아이" },
     { src: "images/custom-4.jpg", category: "맞춤 스냅", caption: "", alt: "나무가 우거진 오솔길을 아이와 손잡고 걸어가는 엄마의 뒷모습", objectPosition: "45% center" },
     { src: "images/custom-5.jpg", category: "맞춤 스냅", caption: "", alt: "물가에서 나란히 선 여섯 가족 (얼굴은 흐림 처리)" },
+    { src: "images/custom-6.jpg", category: "맞춤 스냅", caption: "", alt: "물가 바위에 나란히 앉아 셀카를 찍는 두 여성" },
+    { src: "images/custom-7.jpg", category: "맞춤 스냅", caption: "", alt: "나무 아래 캠핑 의자와 돗자리에 나란히 앉아 꽃을 든 두 여성" },
+    { src: "images/custom-8.jpg", category: "맞춤 스냅", caption: "", alt: "빨간 니트 보넷을 쓴 아기 다섯 명이 둥글게 누워 카메라를 바라보는 단체 부감 컷" },
   ],
 
   /* ---------- 사진이 아직 없는 분류의 플레이스홀더 카드 ----------
