@@ -48,10 +48,13 @@
     $$(selector).forEach(function (a) {
       if (!url) return;
       a.setAttribute("href", url);
-      /* 픽스픽스 예약·채팅은 같은 창에서 바로 이동하고, 인스타그램만 새 창으로 열어요 */
+      /* 예약 페이지는 같은 창에서 바로 이동하고, 카카오톡 상담·인스타그램은 새 창으로 열어요 */
       if (/instagram\.com/i.test(url)) {
         a.setAttribute("target", "_blank");
         a.setAttribute("rel", "noopener");
+      } else if (/open\.kakao\.com/i.test(url)) {
+        a.setAttribute("target", "_blank");
+        a.setAttribute("rel", "noopener noreferrer");
       } else {
         a.removeAttribute("target");
         a.removeAttribute("rel");
@@ -68,6 +71,8 @@
   bindLink("#contactChatLink2", D.links.chat);
   bindLink("#footerChatLink", D.links.chat);
   bindLink("#mobileChatLink", D.links.chat);
+  bindLink("#productsChatLink", D.links.chat);
+  bindLink("#galleryGuideChatLink", D.links.chat);
   bindLink("#guideInstaLink", D.links.instagram);
   bindLink("#contactInstaLink", D.links.instagram);
   bindLink("#footerInstaLink", D.links.instagram);

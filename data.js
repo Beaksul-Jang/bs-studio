@@ -35,7 +35,7 @@ window.SITE_DATA = {
 
   links: {
     bookingMain: "https://bs-studio.pixpics.io",              // 픽스픽스 예약 메인
-    chat: "https://bs-studio.pixpics.io/?tab=chat",           // 픽스픽스 채팅 상담
+    chat: "https://open.kakao.com/o/sZBjHp2i",               // 카카오톡 1:1 오픈채팅 상담
     instagram: "https://www.instagram.com/beaksul_photo/",   // 인스타그램 @beaksul_photo
   },
 

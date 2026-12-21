@@ -1427,7 +1427,7 @@ button.event-link {
 
 
 /* =====================================================================
-   문의 (Contact) — 먹색 한 면에 놓인 큰 명조와 픽스픽스 채팅 상담
+   문의 (Contact) — 먹색 한 면에 놓인 큰 명조와 카카오톡 1:1 상담
    ===================================================================== */
 .contact {
   padding: clamp(64px, 7vw, 104px) 0;
@@ -1497,7 +1497,7 @@ button.event-link {
     border-bottom: 0;
     gap: 0;
   }
-  /* '채팅 상담' 버튼과 같은 곳이라 PC 에서는 버튼만 보여 줘요 */
+  /* '카카오톡 1:1 상담' 버튼과 같은 곳이라 PC 에서는 버튼만 보여 줘요 */
   .contact-links li:first-child { display: none; }
   .contact-link-label { display: none; }
   .contact-links a {

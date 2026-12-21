@@ -178,7 +178,7 @@ galleryPlaceholders: {
 
 > `sample: true` 로 넣으면 카드에 `예시 후기` 표시가 붙어요.
 > `reviewsNote` 문구는 후기 목록 위에 한 줄로 보여요.
-> 인스타 주소는 `links.instagram`, 예약 메인 주소는 `links.bookingMain`, 픽스픽스 채팅 상담 주소는 `links.chat` 에서 바꿔요. (채팅 상담 버튼은 하단 문의 영역 · 이용 안내 · 푸터 · 모바일 하단 바에 연결돼 있어요.)
+> 인스타 주소는 `links.instagram`, 예약 메인 주소는 `links.bookingMain`, 카카오톡 1:1 상담 주소는 `links.chat` 에서 바꿔요. (카카오톡 1:1 상담 버튼은 하단 문의 영역 · 이용 안내 · 푸터 · 모바일 하단 바 · 촬영 상품/갤러리 가이드 하단에 연결돼 있어요.)
 
 ---
 
