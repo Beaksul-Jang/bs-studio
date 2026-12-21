@@ -141,7 +141,7 @@ galleryPlaceholders: {
   priceNote: "2시간 · 기본 2인",
   specs: [
     { label: "촬영 시간", value: "2시간 (120분)" },
-    { label: "원본", value: "약 300장 전체 제공" },
+    { label: "원본", value: "150~200장 전체 제공" },
     { label: "수정본", value: "5장 · SNS 동의 시 +2장 (총 7장)" },
   ],
   points: ["야외·카페 등 장소 상의", "..."],
