@@ -34,7 +34,7 @@ window.SITE_DATA = {
   },
 
   links: {
-    bookingMain: "https://bs-studio.pixpics.io",              // 픽스픽스 예약 메인
+    bookingMain: "products.html",                            // 공통 예약하기 버튼(헤더·모바일 바·이용 안내·문의·푸터) → 촬영 상품 페이지. 상품 카드의 예약하기(bookingUrl)만 픽스픽스로 이동
     chat: "https://open.kakao.com/o/sZBjHp2i",               // 카카오톡 1:1 오픈채팅 상담
     instagram: "https://www.instagram.com/beaksul_photo/",   // 인스타그램 @beaksul_photo
   },
@@ -260,7 +260,7 @@ window.SITE_DATA = {
       name: "커플스냅",
       en: "Couple",
       tag: "커플·우정 2인 · 야외·카페·자택",
-      tagline: "서로를 바라보는 시선과 그날의 공기까지, 두 사람만의 장면으로 남깁니다. 친구와의 우정 촬영, 신혼부부의 자택 촬영도 함께해요.",
+      tagline: "서로를 바라보는 시선과 그날의 공기까지, 두 사람만의 장면으로 남깁니다.\n친구와의 우정 촬영, 신혼부부의 자택 촬영도 함께해요.",
       price: "250,000원",
       priceNote: "2시간 · 커플·우정 2인",
       specs: [

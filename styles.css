@@ -811,6 +811,7 @@ button.event-link {
   line-height: 1.8;
   color: var(--ink-soft);
   margin-bottom: 16px;
+  white-space: pre-line;   /* data.js tagline의 줄바꿈(\n)을 화면에 그대로 표시 */
 }
 .product-points { display: grid; gap: 5px; }
 .product-points li {
@@ -1835,7 +1836,10 @@ button.event-link {
   .hero { padding-top: 34px; }
   .hero-eyebrow { font-size: 0.68rem; letter-spacing: 0.1em; gap: 10px; }
   .hero-eyebrow::before { width: 20px; }
-  .hero-title { font-size: clamp(2.05rem, 9.6vw, 2.6rem); line-height: 1.4; }
+  /* 375~390px 폭에서도 "그날의 향기와 온도까지," / "당신만의 한 장면을 남겨드립니다"가
+     줄바꿈 없이 딱 2줄로 떨어지도록 실측(둘째 줄 13.35em) 기준으로 맞춘 값.
+     375px→23.4px, 576px 이상→36px 고정 (641px 이상 데스크톱 규칙은 그대로) */
+  .hero-title { font-size: clamp(19px, 6.25vw, 36px); line-height: 1.42; }
   .hero-frame #heroImage { aspect-ratio: 4 / 3; object-position: 80% center; }
   .hero-desc { font-size: 0.9rem; line-height: 1.9; margin-bottom: 24px; }
   .hero-actions { gap: 14px 20px; margin-top: 24px; margin-bottom: 2px; }
