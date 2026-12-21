@@ -67,7 +67,7 @@ window.SITE_DATA = {
      · caption(사진 아래 캡션 문구)은 쓰지 않아요. 비워 두면 캡션이 표시되지 않아요.
      · alt: 화면에는 안 보이는 사진 설명(검색·화면 읽기용)
      · objectPosition: 예전 3:4 썸네일 크롭 기준점 (지금은 원본 비율 그대로 보여서 쓰지 않아요)
-     · 지금은 커플 3장 · 홈스냅 3장 · 개인프로필 21장 · 맞춤 스냅 9장, 실제 촬영 사진 36장이 들어 있어요.
+     · 지금은 커플 3장 · 홈스냅 3장 · 개인프로필 23장 · 맞춤 스냅 9장, 실제 촬영 사진 38장이 들어 있어요.
        (hero 배경은 hero.image 에 따로 들어 있어요.)
      · 사진이 아직 없는 분류는 아래 galleryPlaceholders 카드가 대신 보여요. */
   gallery: [
@@ -98,6 +98,8 @@ window.SITE_DATA = {
     { src: "images/profile-19.jpg", category: "개인프로필", caption: "", alt: "레이스 두건을 쓰고 돗자리에 누워 책을 읽으며 웃는 여성" },
     { src: "images/profile-20.jpg", category: "개인프로필", caption: "", alt: "레이스 두건을 쓰고 흰 토끼 인형을 들고 웃는 여성" },
     { src: "images/profile-21.jpg", category: "개인프로필", caption: "", alt: "메타세쿼이아 가로수길 한가운데에 서서 미소 짓는 여성" },
+    { src: "images/profile-22.jpg", category: "개인프로필", caption: "", alt: "가을 단풍이 내려앉은 숲 벤치에 앉아 카메라를 옆에 두고 옆을 바라보는 버건디 자켓 남성" },
+    { src: "images/profile-23.jpg", category: "개인프로필", caption: "", alt: "노란 단풍나무를 올려다보며 카메라를 들어 촬영하는 버건디 자켓 남성의 뒷모습" },
     { src: "images/custom-1.jpg", category: "맞춤 스냅", caption: "", alt: "가을 들판에서 손을 잡고 걸어가는 두 아이의 뒷모습" },
     { src: "images/custom-2.jpg", category: "맞춤 스냅", caption: "", alt: "햇살 내린 오솔길에서 다정하게 선 두 아이" },
     { src: "images/custom-3.jpg", category: "맞춤 스냅", caption: "", alt: "역광 속에서 서로를 꼭 안고 카메라를 바라보는 두 아이" },
