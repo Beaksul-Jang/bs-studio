@@ -76,7 +76,7 @@ window.SITE_DATA = {
     { src: "images/couple-3.jpg", category: "커플", caption: "", alt: "놀이터 사다리에 앉아 옆을 바라보는 흰 원피스 여성", objectPosition: "55% center" },
     { src: "images/home-1.jpg", category: "홈스냅", caption: "", alt: "밝은 창가에 마주 앉아 만삭인 배에 글씨를 쓰고 지켜보는 세 여성" },
     { src: "images/home-2.jpg", category: "홈스냅", caption: "", alt: "만삭인 배에 붉은 펜으로 연두 하트와 D-27을 쓰고 있는 손 클로즈업" },
-    { src: "images/home-3.jpg", category: "홈스냅", caption: "", alt: "창가에 서서 초음파 사진 띠를 들어 보이며 웃는 만삭의 여성" },
+    { src: "images/home-3.jpg?v=20261221-1", category: "홈스냅", caption: "", alt: "앞쪽 인물들이 초음파 사진 띠를 들어 올린 사이로 거실 창가에 서서 배를 감싼 만삭의 여성이 보이는 홈스냅 컷" },
     { src: "images/profile-1.jpg", category: "개인프로필", caption: "", alt: "역광이 비치는 정원에서 어깨너머로 돌아보는 여성", objectPosition: "15% center" },
     { src: "images/profile-2.jpg", category: "개인프로필", caption: "", alt: "창가 햇살을 받으며 왼쪽을 바라보는 여성", objectPosition: "35% center" },
     { src: "images/profile-3.jpg", category: "개인프로필", caption: "", alt: "머리카락 사이로 카메라를 응시하는 눈 클로즈업", objectPosition: "40% center" },
