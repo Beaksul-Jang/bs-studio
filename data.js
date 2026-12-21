@@ -67,7 +67,7 @@ window.SITE_DATA = {
      · caption(사진 아래 캡션 문구)은 쓰지 않아요. 비워 두면 캡션이 표시되지 않아요.
      · alt: 화면에는 안 보이는 사진 설명(검색·화면 읽기용)
      · objectPosition: 예전 3:4 썸네일 크롭 기준점 (지금은 원본 비율 그대로 보여서 쓰지 않아요)
-     · 지금은 커플 3장 · 홈스냅 3장 · 개인프로필 21장 · 맞춤 스냅 8장, 실제 촬영 사진 35장이 들어 있어요.
+     · 지금은 커플 3장 · 홈스냅 3장 · 개인프로필 21장 · 맞춤 스냅 9장, 실제 촬영 사진 36장이 들어 있어요.
        (hero 배경은 hero.image 에 따로 들어 있어요.)
      · 사진이 아직 없는 분류는 아래 galleryPlaceholders 카드가 대신 보여요. */
   gallery: [
@@ -106,6 +106,7 @@ window.SITE_DATA = {
     { src: "images/custom-6.jpg", category: "맞춤 스냅", caption: "", alt: "물가 바위에 나란히 앉아 셀카를 찍는 두 여성" },
     { src: "images/custom-7.jpg", category: "맞춤 스냅", caption: "", alt: "나무 아래 캠핑 의자와 돗자리에 나란히 앉아 꽃을 든 두 여성" },
     { src: "images/custom-8.jpg", category: "맞춤 스냅", caption: "", alt: "빨간 니트 보넷을 쓴 아기 다섯 명이 둥글게 누워 카메라를 바라보는 단체 부감 컷" },
+    { src: "images/custom-9.jpg", category: "맞춤 스냅", caption: "", alt: "크리스마스 트리와 벽난로 앞에 빨간 옷을 입고 나란히 앉은 아기 다섯 명" },
   ],
 
   /* ---------- 사진이 아직 없는 분류의 플레이스홀더 카드 ----------
