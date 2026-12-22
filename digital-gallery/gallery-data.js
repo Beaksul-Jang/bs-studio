@@ -174,8 +174,8 @@ window.GALLERY_DATA = {
           "height": 1201,
           "orientation": "landscape",
           "bytes": 27533,
-          "title": "터널 끝의 대각선",
-          "note": "어둠이 길수록 빛은 짧고 선명한 한 줄기로 남는다.",
+          "title": "터널 끝",
+          "note": "터널은 언제든 끝이 난다. 지나는 길이 어두울 뿐이다.",
           "alt": "검은 터널 끝에서 대각선으로 빛이 들어오는 장면"
         },
         {
