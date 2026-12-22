@@ -518,8 +518,8 @@ window.GALLERY_DATA = {
           "height": 1200,
           "orientation": "landscape",
           "bytes": 647523,
-          "title": "편백이 하늘을 켜는 곳",
-          "note": "곧게 뻗은 줄기들이 위로 모이며 하늘로 향하는 길을 만든다.",
+          "title": "숲",
+          "note": "생각을 멈추다 보면",
           "alt": "하늘을 향해 곧게 뻗은 편백나무 숲"
         },
         {
