@@ -340,28 +340,6 @@ window.GALLERY_DATA = {
           "alt": "전선들이 교차하는 하늘에 작게 떠 있는 낮달"
         },
         {
-          "file": "images/ch4-04.jpg",
-          "source": "IMG_4469-e92446d974a04907b000cfbb10741613.jpg",
-          "width": 1800,
-          "height": 1201,
-          "orientation": "landscape",
-          "bytes": 281463,
-          "title": "기다림의 무게",
-          "note": "짐을 세워 두고 누군가를 기다리는 시간을 흑백으로 붙잡았다.",
-          "alt": "버스 정류장에서 캐리어를 세워 두고 서 있는 사람들의 흑백 사진"
-        },
-        {
-          "file": "images/ch4-05.jpg",
-          "source": "IMG_4492-c3d1c5bcd8fc4e50b265006bdcfbd3a3.jpg",
-          "width": 1800,
-          "height": 1201,
-          "orientation": "landscape",
-          "bytes": 300688,
-          "title": "버스에 오르는 순간",
-          "note": "계단 위로 스치는 치맛자락과 구두 한 켤레, 도시의 하루가 오르내린다.",
-          "alt": "버스 문 계단 위로 오르는 사람의 치맛자락과 구두, 흑백"
-        },
-        {
           "file": "images/ch4-06.jpg",
           "source": "IMG_8368-394d22dd9dbd4be980520edb29ef7480.jpg",
           "width": 1800,
@@ -382,6 +360,17 @@ window.GALLERY_DATA = {
           "title": "겹겹의 흰 리듬",
           "note": "쌓아 올린 접시의 가장자리가 가까이에서 규칙적인 가로줄의 추상이 된다.",
           "alt": "가까이에서 본 하얗게 쌓인 접시들의 규칙적인 가로 무늬"
+        },
+        {
+          "file": "images/ch4-08.jpg",
+          "source": "IMG_8371-9c1f7b00d59f41ae891cc3561d40adff.jpg",
+          "width": 1800,
+          "height": 1350,
+          "orientation": "landscape",
+          "bytes": 215875,
+          "title": "그릇 위에 핀 붉은 꽃",
+          "note": "하얀 그릇의 한쪽 귀퉁이에 붉은 꽃이 피어난다. 비워 둔 자리에서 그 붉음은 더 선명해진다.",
+          "alt": "흰 그릇 위 붉은 꽃 문양이 왼쪽 위에 놓이고 오른쪽은 넓은 여백으로 비어 있는 사진"
         }
       ]
     },
@@ -435,6 +424,28 @@ window.GALLERY_DATA = {
           "title": "부러진 모서리",
           "note": "끊어진 선과 검은 구멍, 자주빛 페인트의 마지막 가장자리.",
           "alt": "부러진 자주빛 패널의 모서리와 검은 구멍"
+        },
+        {
+          "file": "images/ch4-04.jpg",
+          "source": "IMG_4469-e92446d974a04907b000cfbb10741613.jpg",
+          "width": 1800,
+          "height": 1201,
+          "orientation": "landscape",
+          "bytes": 281463,
+          "title": "기다림의 무게",
+          "note": "짐을 세워 두고 누군가를 기다리는 시간을 흑백으로 붙잡았다.",
+          "alt": "버스 정류장에서 캐리어를 세워 두고 서 있는 사람들의 흑백 사진"
+        },
+        {
+          "file": "images/ch4-05.jpg",
+          "source": "IMG_4492-c3d1c5bcd8fc4e50b265006bdcfbd3a3.jpg",
+          "width": 1800,
+          "height": 1201,
+          "orientation": "landscape",
+          "bytes": 300688,
+          "title": "버스에 오르는 순간",
+          "note": "계단 위로 스치는 치맛자락과 구두 한 켤레, 도시의 하루가 오르내린다.",
+          "alt": "버스 문 계단 위로 오르는 사람의 치맛자락과 구두, 흑백"
         }
       ]
     },
@@ -558,7 +569,7 @@ window.GALLERY_DATA = {
       ]
     }
   ],
-  "photoCount": 45,
-  "totalSourceBytes": 43629454,
-  "totalImageBytes": 14481698
+  "photoCount": 46,
+  "totalSourceBytes": 44485915,
+  "totalImageBytes": 14697573
 };

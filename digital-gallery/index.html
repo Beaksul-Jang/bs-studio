@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Sans+KR:wght@200;300;400;500;600;700&family=Noto+Serif+KR:wght@200;300;400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261222-curate2">
+  <link rel="stylesheet" href="styles.css?v=20261222-curate3">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -23,6 +23,7 @@
   <header class="topbar" id="topbar">
     <a class="topbar__brand" href="#home">백설 사진공방</a>
     <nav class="topbar__nav" id="topbar-nav" aria-label="전시관 이동"></nav>
+    <a class="topbar__studio" href="../" aria-label="백설 사진공방 스튜디오 홈페이지로 이동">스튜디오 <span class="topbar__studioarrow" aria-hidden="true">↗</span></a>
   </header>
 
   <main id="gallery" tabindex="-1">
@@ -64,6 +65,7 @@
         <img src="images/thumbs/ch4-05.jpg" alt="" decoding="async">
         <img src="images/thumbs/ch4-06.jpg" alt="" decoding="async">
         <img src="images/thumbs/ch4-07.jpg" alt="" decoding="async">
+        <img src="images/thumbs/ch4-08.jpg" alt="" decoding="async">
         <img src="images/thumbs/ch5-01.jpg" alt="" decoding="async">
         <img src="images/thumbs/ch5-02.jpg" alt="" decoding="async">
         <img src="images/thumbs/ch5-03.jpg" alt="" decoding="async">
@@ -95,7 +97,11 @@
         <ol class="index__list" id="index-list"></ol>
         <a class="index__all" href="#all">
           <span class="index__alllabel">전체 사진</span>
-          <span class="index__allmeta"><span id="index-all-count">45</span> photographs <span class="index__arrow" aria-hidden="true">→</span></span>
+          <span class="index__allmeta"><span id="index-all-count">46</span> photographs <span class="index__arrow" aria-hidden="true">→</span></span>
+        </a>
+        <a class="index__studio" href="../">
+          <span class="index__studiolabel">백설 사진공방 스튜디오</span>
+          <span class="index__studioarrow" aria-hidden="true">→</span>
         </a>
       </div>
     </section>
@@ -104,13 +110,13 @@
     <!-- 챕터 페이지: app.js가 gallery-data.js를 읽어 해시 라우트(#ch-1 ~ #ch-6)마다 이곳에 다시 그림 -->
     <section class="view view--chapter" id="view-chapter" aria-label="챕터" hidden></section>
 
-    <!-- 전체 사진(콘택트 시트): app.js가 45장 그리드와 챕터 필터를 구성 -->
+    <!-- 전체 사진(콘택트 시트): app.js가 46장 그리드와 챕터 필터를 구성 -->
     <section class="view view--all" id="view-all" aria-label="전체 사진" hidden>
       <div class="all">
         <div class="all__inner">
           <p class="all__eyebrow">Contact sheet</p>
           <h2 class="all__title">전체 사진</h2>
-          <p class="all__meta" id="all-meta">45 photographs · 01 — 45</p>
+          <p class="all__meta" id="all-meta">46 photographs · 01 — 46</p>
           <div class="all__filter" id="all-filter" role="group" aria-label="챕터 필터"></div>
           <ul class="contact" id="contact-grid"></ul>
         </div>
@@ -121,7 +127,7 @@
   <footer class="footer">
     <p class="footer__mark">- Digital gallery -</p>
     <p class="footer__line">
-      <a href="https://beaksul-jang.github.io/bs-studio/" target="_blank" rel="noopener">백설 사진공방</a>
+      <a href="../">스튜디오 홈페이지 <span aria-hidden="true">→</span></a>
     </p>
     <p class="footer__note">모든 사진의 저작권은 백설에게 있습니다.</p>
     <p class="footer__bgm">BGM · Chopin Nocturne Op. 9 No. 1 (Public Domain / CC0 · Musopen)</p>
@@ -167,7 +173,7 @@
     <p class="noscript">이 전시관 초안은 자바스크립트로 작품 목록을 불러옵니다. 자바스크립트를 켜고 다시 열어 주세요.</p>
   </noscript>
 
-  <script src="gallery-data.js?v=20261222-ch1-13-ch3-sat"></script>
-  <script src="app.js?v=20261222-curate2"></script>
+  <script src="gallery-data.js?v=20261222-curate3"></script>
+  <script src="app.js?v=20261222-curate3"></script>
 </body>
 </html>

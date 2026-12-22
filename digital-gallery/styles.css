@@ -137,6 +137,7 @@ a { color: inherit; }
   display: flex;
   align-items: center;
   gap: clamp(11px, 1.9vw, 26px);
+  margin-left: auto;
   min-width: 0;
   overflow-x: auto;
   overflow-y: hidden;
@@ -193,9 +194,33 @@ a { color: inherit; }
   letter-spacing: 0.06em;
   margin-left: 2px;
 }
+.topbar__studio {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 13px 6px;
+  border: 1px solid rgba(236, 231, 220, 0.2);
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  color: rgba(236, 231, 220, 0.62);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+.topbar__studio:hover {
+  color: var(--paper-bright);
+  border-color: rgba(236, 231, 220, 0.5);
+  background: rgba(236, 231, 220, 0.04);
+}
+.topbar__studioarrow { font-size: 0.78rem; letter-spacing: 0; }
 
 /* --------------------------------------------------------------------------
-   Hero — - Digital gallery - over a full-bleed wall of all 45 photographs
+   Hero — - Digital gallery - over a full-bleed wall of all 46 photographs
    -------------------------------------------------------------------------- */
 
 .hero {
@@ -237,9 +262,9 @@ a { color: inherit; }
   user-select: none;
   -webkit-user-drag: none;
 }
-/* 45 photos fill 8 × 6 = 48 cells: the last tile spans four columns */
+/* 46 photos fill 8 × 6 = 48 cells: the last tile spans three columns */
 .hero__mosaic img:last-child {
-  grid-column: span 4;
+  grid-column: span 3;
 }
 
 @keyframes hero-mosaic-drift {
@@ -431,6 +456,26 @@ a { color: inherit; }
   color: rgba(236, 231, 220, 0.7);
 }
 .index__arrow { display: inline-block; margin-left: 6px; color: rgba(236, 231, 220, 0.7); }
+
+.index__studio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: fit-content;
+  margin: clamp(16px, 2.2vh, 22px) auto 0;
+  padding: 4px 2px 6px;
+  border-bottom: 1px solid rgba(236, 231, 220, 0.18);
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(0.88rem, 1.2vw, 1rem);
+  letter-spacing: 0.18em;
+  color: rgba(236, 231, 220, 0.62);
+  text-decoration: none;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+.index__studio:hover { color: var(--paper-bright); border-color: rgba(236, 231, 220, 0.6); }
+.index__studioarrow { font-family: var(--font-sans); font-size: 0.86em; letter-spacing: 0; }
 
 .hero__cue {
   position: relative;
@@ -794,7 +839,7 @@ a.pager__link:hover { border-color: rgba(236, 231, 220, 0.46); background: rgba(
 }
 
 /* --------------------------------------------------------------------------
-   #all — contact sheet: all 45 thumbnails, filterable by chapter
+   #all — contact sheet: all 46 thumbnails, filterable by chapter
    -------------------------------------------------------------------------- */
 
 .all {
@@ -1260,6 +1305,7 @@ a.pager__link:hover { border-color: rgba(236, 231, 220, 0.46); background: rgba(
   .topbar__nav { gap: 12px; }
   .topbar__link { font-size: 0.95rem; }
   .topbar__link--all { font-size: 0.66rem; letter-spacing: 0.1em; }
+  .topbar__studio { display: none; }
 
   .index { padding-left: 18px; padding-right: 18px; }
   .index__link { grid-template-columns: 30px minmax(0, 1fr) auto; column-gap: 10px; padding-left: 4px; padding-right: 4px; }
@@ -1294,6 +1340,7 @@ a.pager__link:hover { border-color: rgba(236, 231, 220, 0.46); background: rgba(
 @media (max-height: 560px) and (orientation: landscape) {
   .hero { padding-top: 56px; }
   .hero__mosaic { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px; }
+  .hero__mosaic img:last-child { grid-column: span 5; }
   .hero__sub { margin-top: 10px; }
   .hero__cue { display: none; }
 }

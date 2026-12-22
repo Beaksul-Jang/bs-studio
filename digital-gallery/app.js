@@ -1,9 +1,9 @@
 /* ==========================================================================
    - Digital gallery -  |  app.js
    Hash-routed single page exhibition. One index.html holds every view:
-     #home           mosaic hero + chapter index (I — VI · 전체 사진 45)
+     #home           mosaic hero + chapter index (I — VI · 전체 사진 46)
      #ch-1 … #ch-6   one chapter on its own page (plates + ← / 전체 / → pager)
-     #all            contact sheet of all 45 photographs, filterable by chapter
+     #all            contact sheet of all 46 photographs, filterable by chapter
      #ch-N-pNN       deep link to a single plate (used by the lightbox jump)
    The audio element, top bar, footer and lightbox live outside the views,
    so the background music keeps playing across every route change.
@@ -115,7 +115,7 @@
   });
 
   /* ----------------------------------------------------------------------
-     Persistent chrome: top bar tabs (I — VI · 전체 (45))
+     Persistent chrome: top bar tabs (I — VI · 전체 (46))
      ---------------------------------------------------------------------- */
 
   var topbarLinks = [];
@@ -161,7 +161,7 @@
   if (homeAllCount) homeAllCount.textContent = String(ALL.length);
 
   /* ----------------------------------------------------------------------
-     #all — contact sheet of all 45 photographs with chapter filter chips
+     #all — contact sheet of all 46 photographs with chapter filter chips
      ---------------------------------------------------------------------- */
 
   var allFilterId = 'all';
