@@ -82,17 +82,6 @@ window.GALLERY_DATA = {
           "alt": "어두운 물속을 나란히 지나는 노란 잉어와 주황빛 잉어"
         },
         {
-          "file": "images/ch1-07.jpg",
-          "source": "IMG_0333-dd60d656e60148848166353ff144bdfd.jpg",
-          "width": 1800,
-          "height": 1201,
-          "orientation": "landscape",
-          "bytes": 135351,
-          "title": "生",
-          "note": "숨 쉬기 위해 수면을 가르는 찰나.",
-          "alt": "흑백 물속에서 수면 파문을 일으키며 헤엄치는 잉어들"
-        },
-        {
           "file": "images/ch1-08.jpg",
           "source": "IMG_0386-cb46a723acaf4214ae3407d80987ee72.jpg",
           "width": 1800,
@@ -104,15 +93,26 @@ window.GALLERY_DATA = {
           "alt": "은빛 톤의 물결이 소용돌이처럼 번지는 수면"
         },
         {
-          "file": "images/ch1-09.jpg",
-          "source": "4월20일_0440-2919ba186e75434996c020d9bd3df2bc.jpg",
+          "file": "images/ch1-07.jpg",
+          "source": "IMG_0333-dd60d656e60148848166353ff144bdfd.jpg",
+          "width": 1800,
+          "height": 1201,
+          "orientation": "landscape",
+          "bytes": 135351,
+          "title": "生",
+          "note": "숨 쉬기 위해 수면을 가르는 찰나.",
+          "alt": "흑백 물속에서 수면 파문을 일으키며 헤엄치는 잉어들"
+        },
+        {
+          "file": "images/ch1-13.jpg",
+          "source": "4월20일_0484-02532658d39a40b1af4e0b4846ea74ed.jpg",
           "width": 1201,
           "height": 1800,
           "orientation": "portrait",
-          "bytes": 424795,
+          "bytes": 393303,
           "title": "카오스 이론",
           "note": "무질서 속의 질서. 다 지나고 보면 이유가 있다.",
-          "alt": "세피아 톤의 바다 앞, 물가에 홀로 서 있는 사람"
+          "alt": "먹구름 틈에서 빛줄기가 쏟아지는 바다와 등대"
         },
         {
           "file": "images/ch1-10.jpg",
@@ -148,15 +148,15 @@ window.GALLERY_DATA = {
           "alt": "바위 위에서 바람에 기울어 선 작은 소나무"
         },
         {
-          "file": "images/ch1-13.jpg",
-          "source": "4월20일_0484-02532658d39a40b1af4e0b4846ea74ed.jpg",
+          "file": "images/ch1-09.jpg",
+          "source": "4월20일_0440-2919ba186e75434996c020d9bd3df2bc.jpg",
           "width": 1201,
           "height": 1800,
           "orientation": "portrait",
-          "bytes": 393303,
+          "bytes": 424795,
           "title": "카오스 이론",
           "note": "먹구름 틈으로 빛줄기가 내려와, 하루의 마지막 장면을 비춘다.",
-          "alt": "먹구름 틈에서 빛줄기가 쏟아지는 바다와 등대"
+          "alt": "세피아 톤의 바다 앞, 물가에 홀로 서 있는 사람"
         }
       ]
     },
