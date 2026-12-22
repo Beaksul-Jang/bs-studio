@@ -243,17 +243,6 @@ window.GALLERY_DATA = {
       "lead": "돌은 제 무게만큼 오래 침묵하고, 능선은 하늘을 천천히 가른다.",
       "photos": [
         {
-          "file": "images/ch3-03.jpg",
-          "source": "IMG_0121-c73cce9afc934b18a777a88b33ec5dd0.jpg",
-          "width": 1201,
-          "height": 1800,
-          "orientation": "portrait",
-          "bytes": 725470,
-          "title": "절벽 아래 작은 부처",
-          "note": "거대한 바위 벽 앞에서 금빛 불상은 겨우 한 점이지만, 시선은 그곳에 닿는다.",
-          "alt": "거대한 바위 절벽 아래 놓인 작은 금빛 불상"
-        },
-        {
           "file": "images/ch3-04.jpg",
           "source": "JANG8205-39f1ed9f35c44203a007f4b047d197e0.jpg",
           "width": 1200,
@@ -265,15 +254,26 @@ window.GALLERY_DATA = {
           "alt": "화면 오른쪽 아래에 작게 놓인 세피아 톤의 바위산과 넓은 여백"
         },
         {
-          "file": "images/ch3-06.jpg",
-          "source": "JANG8186-2795f6a3db924f2186bb472493ca47ac.jpg",
-          "width": 1200,
+          "file": "images/ch3-08.jpg",
+          "source": "JANG8220-8x8-df6f3cdf9bed414b9a3f96ce936acfd7.jpg",
+          "width": 1800,
+          "height": 1800,
+          "orientation": "square",
+          "bytes": 422163,
+          "title": "분홍 노을이 지나간 자리",
+          "note": "어둠이 내려앉기 직전, 하늘 끝에만 한 줄기 온기가 남아 있다.",
+          "alt": "어두운 능선 위로 분홍빛 노을이 번지는 하늘"
+        },
+        {
+          "file": "images/ch3-03.jpg",
+          "source": "IMG_0121-c73cce9afc934b18a777a88b33ec5dd0.jpg",
+          "width": 1201,
           "height": 1800,
           "orientation": "portrait",
-          "bytes": 192945,
-          "title": "하늘을 받친 억새",
-          "note": "황금빛 억새 언덕 너머로 병풍 같은 봉우리가 걸려 있다.",
-          "alt": "황금빛 억새 능선 너머 파란 하늘과 뾰족한 봉우리"
+          "bytes": 725470,
+          "title": "절벽 아래 작은 부처",
+          "note": "거대한 바위 벽 앞에서 금빛 불상은 겨우 한 점이지만, 시선은 그곳에 닿는다.",
+          "alt": "거대한 바위 절벽 아래 놓인 작은 금빛 불상"
         },
         {
           "file": "images/ch3-07.jpg",
@@ -287,15 +287,15 @@ window.GALLERY_DATA = {
           "alt": "푸른 겨울 하늘 아래 잎을 떠나보낸 나무들과 황금빛 풀밭"
         },
         {
-          "file": "images/ch3-08.jpg",
-          "source": "JANG8220-8x8-df6f3cdf9bed414b9a3f96ce936acfd7.jpg",
-          "width": 1800,
+          "file": "images/ch3-06.jpg",
+          "source": "JANG8186-2795f6a3db924f2186bb472493ca47ac.jpg",
+          "width": 1200,
           "height": 1800,
-          "orientation": "square",
-          "bytes": 422163,
-          "title": "분홍 노을이 지나간 자리",
-          "note": "어둠이 내려앉기 직전, 하늘 끝에만 한 줄기 온기가 남아 있다.",
-          "alt": "어두운 능선 위로 분홍빛 노을이 번지는 하늘"
+          "orientation": "portrait",
+          "bytes": 192945,
+          "title": "하늘을 받친 억새",
+          "note": "황금빛 억새 언덕 너머로 병풍 같은 봉우리가 걸려 있다.",
+          "alt": "황금빛 억새 능선 너머 파란 하늘과 뾰족한 봉우리"
         }
       ]
     },
