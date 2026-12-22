@@ -195,7 +195,7 @@ a { color: inherit; }
 }
 
 /* --------------------------------------------------------------------------
-   Hero — - Digital gallery - over a full-bleed wall of all 47 photographs
+   Hero — - Digital gallery - over a full-bleed wall of all 45 photographs
    -------------------------------------------------------------------------- */
 
 .hero {
@@ -237,9 +237,9 @@ a { color: inherit; }
   user-select: none;
   -webkit-user-drag: none;
 }
-/* 47 photos fill 8 × 6 = 48 cells: the last tile spans two columns */
+/* 45 photos fill 8 × 6 = 48 cells: the last tile spans four columns */
 .hero__mosaic img:last-child {
-  grid-column: span 2;
+  grid-column: span 4;
 }
 
 @keyframes hero-mosaic-drift {
@@ -794,7 +794,7 @@ a.pager__link:hover { border-color: rgba(236, 231, 220, 0.46); background: rgba(
 }
 
 /* --------------------------------------------------------------------------
-   #all — contact sheet: all 47 thumbnails, filterable by chapter
+   #all — contact sheet: all 45 thumbnails, filterable by chapter
    -------------------------------------------------------------------------- */
 
 .all {

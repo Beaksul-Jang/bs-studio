@@ -163,8 +163,8 @@ window.GALLERY_DATA = {
     {
       "id": "ch-2",
       "roman": "II",
-      "title": "빛의 틈과 프레임",
-      "en": "Thresholds & Frames",
+      "title": "스페이스 오딧세이",
+      "en": "공간 유랑",
       "lead": "어둠은 빛이 통과하는 틈을 오래 기억한다.",
       "photos": [
         {
@@ -223,17 +223,6 @@ window.GALLERY_DATA = {
           "alt": "어두운 숲길 계단 끝에 서 있는 모자이크 기둥"
         },
         {
-          "file": "images/ch2-06.jpg",
-          "source": "IMG_0504-92413bbd04224b399b52bb93b34abb13.jpg",
-          "width": 1800,
-          "height": 1201,
-          "orientation": "landscape",
-          "bytes": 447782,
-          "title": "바람의 결",
-          "note": "갈대가 한 방향으로 기울며 바람의 모양을 대신 그린다.",
-          "alt": "바람에 한 방향으로 기울어진 갈대 이삭"
-        },
-        {
           "file": "images/ch2-07.jpg",
           "source": "IMG_5614-49bef92400a7413d8c06f5a2d4df9c8e.jpg",
           "width": 1201,
@@ -243,28 +232,6 @@ window.GALLERY_DATA = {
           "title": "문틀 너머의 절",
           "note": "어두운 문틀이 액자가 되어, 마당과 처마와 하늘을 한 장에 담는다.",
           "alt": "어두운 사찰 문틀 너머로 보이는 마당과 처마"
-        },
-        {
-          "file": "images/ch2-08.jpg",
-          "source": "IMG_1074-a4488ea4f47c4a079bd09fa3a0262b5c.jpg",
-          "width": 1201,
-          "height": 1800,
-          "orientation": "portrait",
-          "bytes": 375385,
-          "title": "검은 물 위 둥근 나무",
-          "note": "물과 맞닿은 둥근 수관이 하늘의 푸른 기운을 그대로 받는다.",
-          "alt": "검은 물가 위로 둥근 수관을 드러낸 버드나무와 푸른 하늘"
-        },
-        {
-          "file": "images/ch2-09.jpg",
-          "source": "IMG_6800-b8d2e56d12514fb98c862e87454190ff.jpg",
-          "width": 1800,
-          "height": 1200,
-          "orientation": "landscape",
-          "bytes": 647523,
-          "title": "편백이 하늘을 켜는 곳",
-          "note": "곧게 뻗은 줄기들이 위로 모이며 하늘로 향하는 길을 만든다.",
-          "alt": "하늘을 향해 곧게 뻗은 편백나무 숲"
         }
       ]
     },
@@ -275,28 +242,6 @@ window.GALLERY_DATA = {
       "en": "Stone & Horizon",
       "lead": "돌은 제 무게만큼 오래 침묵하고, 능선은 하늘을 천천히 가른다.",
       "photos": [
-        {
-          "file": "images/ch3-01.jpg",
-          "source": "IMG_0025-db32b36911d54fa6acbbda73592c8dfc.jpg",
-          "width": 1201,
-          "height": 1800,
-          "orientation": "portrait",
-          "bytes": 272038,
-          "title": "마주 보는 봉우리",
-          "note": "산과 그 그림자가 위아래로 마주 보며 한 쌍의 풍경이 된다.",
-          "alt": "흑백 하늘 아래 위아래로 마주 보는 바위 봉우리"
-        },
-        {
-          "file": "images/ch3-02.jpg",
-          "source": "IMG_0027-570921d65aea4a5ea1daa7c2bb970784.jpg",
-          "width": 1800,
-          "height": 1201,
-          "orientation": "landscape",
-          "bytes": 221496,
-          "title": "마이산의 뾰족한 잠",
-          "note": "말 등처럼 솟은 봉우리가 옅은 하늘에 검은 실루엣을 남긴다.",
-          "alt": "옅은 하늘 아래 검은 실루엣으로 솟은 마이산 암봉"
-        },
         {
           "file": "images/ch3-03.jpg",
           "source": "IMG_0121-c73cce9afc934b18a777a88b33ec5dd0.jpg",
@@ -318,17 +263,6 @@ window.GALLERY_DATA = {
           "title": "세피아의 여백",
           "note": "화면의 대부분을 비운 자리에서 산은 더 또렷해진다.",
           "alt": "화면 오른쪽 아래에 작게 놓인 세피아 톤의 바위산과 넓은 여백"
-        },
-        {
-          "file": "images/ch3-05.jpg",
-          "source": "JANG8162-22f953710f134bc4a99a5656a926dd36.jpg",
-          "width": 1200,
-          "height": 1800,
-          "orientation": "portrait",
-          "bytes": 292596,
-          "title": "물결의 문양",
-          "note": "눈인지 모래인지 알 수 없는 결이 흑백의 리듬으로 흐른다.",
-          "alt": "눈이나 모래처럼 보이는 흑백 물결의 무늬"
         },
         {
           "file": "images/ch3-06.jpg",
@@ -384,15 +318,15 @@ window.GALLERY_DATA = {
           "alt": "구름이 비친 바닥 위에 드리운 사람의 푸른 그림자"
         },
         {
-          "file": "images/ch4-02.jpg",
-          "source": "IMG_0010-a5bf9831f1c9485e8b50180b237d5cf1.jpg",
+          "file": "images/ch3-01.jpg",
+          "source": "IMG_0025-db32b36911d54fa6acbbda73592c8dfc.jpg",
           "width": 1201,
           "height": 1800,
           "orientation": "portrait",
-          "bytes": 429645,
-          "title": "뒤집힌 중앙동",
-          "note": "거리를 거꾸로 세우자 익숙한 풍경이 낯선 도시의 높이가 된다.",
-          "alt": "위아래가 뒤집힌 진주 중앙동 거리와 간판들"
+          "bytes": 272038,
+          "title": "마주 보는 봉우리",
+          "note": "산과 그 그림자가 위아래로 마주 보며 한 쌍의 풍경이 된다.",
+          "alt": "흑백 하늘 아래 위아래로 마주 보는 바위 봉우리"
         },
         {
           "file": "images/ch4-03.jpg",
@@ -556,6 +490,39 @@ window.GALLERY_DATA = {
           "alt": "양귀비 들판, 초록 들판, 파란 하늘이 세 줄로 나뉜 풍경"
         },
         {
+          "file": "images/ch2-08.jpg",
+          "source": "IMG_1074-a4488ea4f47c4a079bd09fa3a0262b5c.jpg",
+          "width": 1201,
+          "height": 1800,
+          "orientation": "portrait",
+          "bytes": 375385,
+          "title": "검은 물 위 둥근 나무",
+          "note": "물과 맞닿은 둥근 수관이 하늘의 푸른 기운을 그대로 받는다.",
+          "alt": "검은 물가 위로 둥근 수관을 드러낸 버드나무와 푸른 하늘"
+        },
+        {
+          "file": "images/ch2-09.jpg",
+          "source": "IMG_6800-b8d2e56d12514fb98c862e87454190ff.jpg",
+          "width": 1800,
+          "height": 1200,
+          "orientation": "landscape",
+          "bytes": 647523,
+          "title": "편백이 하늘을 켜는 곳",
+          "note": "곧게 뻗은 줄기들이 위로 모이며 하늘로 향하는 길을 만든다.",
+          "alt": "하늘을 향해 곧게 뻗은 편백나무 숲"
+        },
+        {
+          "file": "images/ch2-06.jpg",
+          "source": "IMG_0504-92413bbd04224b399b52bb93b34abb13.jpg",
+          "width": 1800,
+          "height": 1201,
+          "orientation": "landscape",
+          "bytes": 447782,
+          "title": "바람의 결",
+          "note": "갈대가 한 방향으로 기울며 바람의 모양을 대신 그린다.",
+          "alt": "바람에 한 방향으로 기울어진 갈대 이삭"
+        },
+        {
           "file": "images/ch6-05.jpg",
           "source": "BKS_4712 복사-011064495c1542a2a1881bc9f143318b.jpg",
           "width": 1508,
@@ -576,11 +543,22 @@ window.GALLERY_DATA = {
           "title": "은행잎의 금빛",
           "note": "바닥 가득 쌓인 은행잎이 한 장의 금빛 모자이크가 된다.",
           "alt": "바닥 가득 쌓인 노란 은행잎"
+        },
+        {
+          "file": "images/ch3-05.jpg",
+          "source": "JANG8162-22f953710f134bc4a99a5656a926dd36.jpg",
+          "width": 1200,
+          "height": 1800,
+          "orientation": "portrait",
+          "bytes": 292596,
+          "title": "물결의 문양",
+          "note": "눈인지 모래인지 알 수 없는 결이 흑백의 리듬으로 흐른다.",
+          "alt": "눈이나 모래처럼 보이는 흑백 물결의 무늬"
         }
       ]
     }
   ],
-  "photoCount": 47,
-  "totalSourceBytes": 45486160,
-  "totalImageBytes": 15132839
+  "photoCount": 45,
+  "totalSourceBytes": 43629454,
+  "totalImageBytes": 14481698
 };
