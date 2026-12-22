@@ -207,7 +207,7 @@ window.GALLERY_DATA = {
           "height": 1201,
           "orientation": "landscape",
           "bytes": 123638,
-          "title": "벽 사이 숲",
+          "title": "우주",
           "note": "거의 닫힌 화면, 그 좁은 틈만으로 숲은 충분하다.",
           "alt": "하얀 벽의 좁은 틈 사이로 보이는 푸른 숲"
         },
@@ -218,7 +218,7 @@ window.GALLERY_DATA = {
           "height": 1800,
           "orientation": "portrait",
           "bytes": 340597,
-          "title": "사각의 초록",
+          "title": "우주",
           "note": "새하얀 벽에 뚫린 창 하나가 녹음의 깊이를 건져 올린다.",
           "alt": "하얀 벽에 낸 사각 창으로 보이는 초록 나무"
         },
