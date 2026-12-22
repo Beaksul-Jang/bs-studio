@@ -529,8 +529,8 @@ window.GALLERY_DATA = {
           "height": 1201,
           "orientation": "landscape",
           "bytes": 447782,
-          "title": "바람의 결",
-          "note": "갈대가 한 방향으로 기울며 바람의 모양을 대신 그린다.",
+          "title": "가을소리",
+          "note": "스쳐가는 계절을 붙잡는 마음으로",
           "alt": "바람에 한 방향으로 기울어진 갈대 이삭"
         },
         {
@@ -540,8 +540,8 @@ window.GALLERY_DATA = {
           "height": 1800,
           "orientation": "portrait",
           "bytes": 895866,
-          "title": "단풍의 겹",
-          "note": "물감을 겹쳐 바른 듯, 계절의 붉음과 노랑이 화면을 채운다.",
+          "title": "단풍의 지평선",
+          "note": "빠져나올 수 없는 색의 중심으로",
           "alt": "붉고 노란 단풍이 유화처럼 겹겹이 번진 숲"
         },
         {
