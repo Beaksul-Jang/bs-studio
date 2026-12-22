@@ -179,6 +179,17 @@ window.GALLERY_DATA = {
           "alt": "검은 터널 끝에서 대각선으로 빛이 들어오는 장면"
         },
         {
+          "file": "images/ch2-07.jpg",
+          "source": "IMG_5614-49bef92400a7413d8c06f5a2d4df9c8e.jpg",
+          "width": 1201,
+          "height": 1800,
+          "orientation": "portrait",
+          "bytes": 224071,
+          "title": "문틀 너머의 절",
+          "note": "어두운 문틀이 액자가 되어, 마당과 처마와 하늘을 한 장에 담는다.",
+          "alt": "어두운 사찰 문틀 너머로 보이는 마당과 처마"
+        },
+        {
           "file": "images/ch2-02.jpg",
           "source": "IMG_0624-2699f0f3c4f343c4a0f24cf464563644.jpg",
           "width": 1800,
@@ -221,17 +232,6 @@ window.GALLERY_DATA = {
           "title": "숲속의 모자이크",
           "note": "어두운 숲길 끝, 조각조각 빛나는 기둥이 길의 끝을 표시한다.",
           "alt": "어두운 숲길 계단 끝에 서 있는 모자이크 기둥"
-        },
-        {
-          "file": "images/ch2-07.jpg",
-          "source": "IMG_5614-49bef92400a7413d8c06f5a2d4df9c8e.jpg",
-          "width": 1201,
-          "height": 1800,
-          "orientation": "portrait",
-          "bytes": 224071,
-          "title": "문틀 너머의 절",
-          "note": "어두운 문틀이 액자가 되어, 마당과 처마와 하늘을 한 장에 담는다.",
-          "alt": "어두운 사찰 문틀 너머로 보이는 마당과 처마"
         }
       ]
     },
