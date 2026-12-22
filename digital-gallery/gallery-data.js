@@ -154,7 +154,7 @@ window.GALLERY_DATA = {
           "height": 1800,
           "orientation": "portrait",
           "bytes": 393303,
-          "title": "빛이 내려앉은 바다",
+          "title": "카오스 이론",
           "note": "먹구름 틈으로 빛줄기가 내려와, 하루의 마지막 장면을 비춘다.",
           "alt": "먹구름 틈에서 빛줄기가 쏟아지는 바다와 등대"
         }
