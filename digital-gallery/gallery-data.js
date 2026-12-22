@@ -165,7 +165,7 @@ window.GALLERY_DATA = {
       "roman": "II",
       "title": "스페이스 오딧세이",
       "en": "공간 유랑",
-      "lead": "어둠은 빛이 통과하는 틈을 오래 기억한다.",
+      "lead": "보이는 공간, 보지 못한 공간. 그 틈 사이에서",
       "photos": [
         {
           "file": "images/ch2-01.jpg",
