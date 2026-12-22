@@ -452,9 +452,9 @@ window.GALLERY_DATA = {
     {
       "id": "ch-6",
       "roman": "VI",
-      "title": "계절의 온도",
-      "en": "Warmth of Seasons",
-      "lead": "흑백의 들판을 지나, 계절은 천천히 색과 온도를 얻는다.",
+      "title": "輪廻",
+      "en": "Samsara",
+      "lead": "다시 돌아올 오늘의 아름다움",
       "photos": [
         {
           "file": "images/ch6-01.jpg",
