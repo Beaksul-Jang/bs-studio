@@ -271,8 +271,8 @@ window.GALLERY_DATA = {
           "height": 1800,
           "orientation": "square",
           "bytes": 422163,
-          "title": "분홍 노을이 지나간 자리",
-          "note": "어둠이 내려앉기 직전, 하늘 끝에만 한 줄기 온기가 남아 있다.",
+          "title": "인상, 일몰",
+          "note": "모네를 생각하며",
           "alt": "어두운 능선 위로 분홍빛 노을이 번지는 하늘"
         },
         {
