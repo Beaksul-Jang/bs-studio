@@ -249,8 +249,8 @@ window.GALLERY_DATA = {
           "height": 1800,
           "orientation": "portrait",
           "bytes": 725470,
-          "title": "절벽 아래 작은 부처",
-          "note": "거대한 바위 벽 앞에서 금빛 불상은 겨우 한 점이지만, 시선은 그곳에 닿는다.",
+          "title": "무제1",
+          "note": "소인이 어찌 대인을 논하리오-부처에게",
           "alt": "거대한 바위 절벽 아래 놓인 작은 금빛 불상"
         },
         {
