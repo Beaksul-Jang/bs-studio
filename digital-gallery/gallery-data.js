@@ -243,6 +243,17 @@ window.GALLERY_DATA = {
       "lead": "돌은 제 무게만큼 오래 침묵하고, 능선은 하늘을 천천히 가른다.",
       "photos": [
         {
+          "file": "images/ch3-03.jpg",
+          "source": "IMG_0121-c73cce9afc934b18a777a88b33ec5dd0.jpg",
+          "width": 1201,
+          "height": 1800,
+          "orientation": "portrait",
+          "bytes": 725470,
+          "title": "절벽 아래 작은 부처",
+          "note": "거대한 바위 벽 앞에서 금빛 불상은 겨우 한 점이지만, 시선은 그곳에 닿는다.",
+          "alt": "거대한 바위 절벽 아래 놓인 작은 금빛 불상"
+        },
+        {
           "file": "images/ch3-04.jpg",
           "source": "JANG8205-39f1ed9f35c44203a007f4b047d197e0.jpg",
           "width": 1200,
@@ -263,17 +274,6 @@ window.GALLERY_DATA = {
           "title": "분홍 노을이 지나간 자리",
           "note": "어둠이 내려앉기 직전, 하늘 끝에만 한 줄기 온기가 남아 있다.",
           "alt": "어두운 능선 위로 분홍빛 노을이 번지는 하늘"
-        },
-        {
-          "file": "images/ch3-03.jpg",
-          "source": "IMG_0121-c73cce9afc934b18a777a88b33ec5dd0.jpg",
-          "width": 1201,
-          "height": 1800,
-          "orientation": "portrait",
-          "bytes": 725470,
-          "title": "절벽 아래 작은 부처",
-          "note": "거대한 바위 벽 앞에서 금빛 불상은 겨우 한 점이지만, 시선은 그곳에 닿는다.",
-          "alt": "거대한 바위 절벽 아래 놓인 작은 금빛 불상"
         },
         {
           "file": "images/ch3-07.jpg",
