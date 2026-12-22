@@ -562,8 +562,8 @@ window.GALLERY_DATA = {
           "height": 1800,
           "orientation": "portrait",
           "bytes": 292596,
-          "title": "물결의 문양",
-          "note": "눈인지 모래인지 알 수 없는 결이 흑백의 리듬으로 흐른다.",
+          "title": "沙雪",
+          "note": "",
           "alt": "눈이나 모래처럼 보이는 흑백 물결의 무늬"
         }
       ]
