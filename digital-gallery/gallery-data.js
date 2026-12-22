@@ -335,8 +335,8 @@ window.GALLERY_DATA = {
           "height": 1800,
           "orientation": "square",
           "bytes": 391719,
-          "title": "전선 위의 낮달",
-          "note": "낮의 하늘에서 달은 전선의 격자 안에 조용히 걸려 있다.",
+          "title": "무기수 4460의 창살",
+          "note": "무한한 감옥에서의 안녕",
           "alt": "전선들이 교차하는 하늘에 작게 떠 있는 낮달"
         },
         {
