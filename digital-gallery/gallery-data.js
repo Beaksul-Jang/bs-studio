@@ -313,8 +313,8 @@ window.GALLERY_DATA = {
           "height": 1201,
           "orientation": "landscape",
           "bytes": 453425,
-          "title": "구름 속 자화상",
-          "note": "바닥에 비친 하늘과 그림자만으로 작가는 스스로를 초상화로 남긴다.",
+          "title": "자화상",
+          "note": "주차장 바닥 위에 구름",
           "alt": "구름이 비친 바닥 위에 드리운 사람의 푸른 그림자"
         },
         {
