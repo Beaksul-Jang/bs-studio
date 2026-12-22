@@ -11,8 +11,8 @@ window.GALLERY_DATA = {
     {
       "id": "ch-1",
       "roman": "I",
-      "title": "물과 정적",
-      "en": "Water & Stillness",
+      "title": "건너온 뒤",
+      "en": "After the Crossing",
       "lead": "물이 빛을 삼키는 자리, 소리 없는 움직임만 남는다.",
       "photos": [
         {
