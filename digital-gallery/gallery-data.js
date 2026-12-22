@@ -282,8 +282,8 @@ window.GALLERY_DATA = {
           "height": 1800,
           "orientation": "portrait",
           "bytes": 331220,
-          "title": "겨울의 푸른 울림",
-          "note": "잎을 떠나보낸 나무들 뒤로, 겨울 하늘은 오히려 더 깊게 푸르다.",
+          "title": "소슬",
+          "note": "황매산에서 지구 반대편의 고독을 보다",
           "alt": "푸른 겨울 하늘 아래 잎을 떠나보낸 나무들과 황금빛 풀밭"
         },
         {
@@ -293,7 +293,7 @@ window.GALLERY_DATA = {
           "height": 1800,
           "orientation": "portrait",
           "bytes": 192945,
-          "title": "하늘을 받친 억새",
+          "title": "소슬",
           "note": "황금빛 억새 언덕 너머로 병풍 같은 봉우리가 걸려 있다.",
           "alt": "황금빛 억새 능선 너머 파란 하늘과 뾰족한 봉우리"
         }
