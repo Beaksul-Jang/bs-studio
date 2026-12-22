@@ -507,9 +507,9 @@ window.GALLERY_DATA = {
           "height": 1800,
           "orientation": "portrait",
           "bytes": 375385,
-          "title": "검은 물 위 둥근 나무",
-          "note": "물과 맞닿은 둥근 수관이 하늘의 푸른 기운을 그대로 받는다.",
-          "alt": "검은 물가 위로 둥근 수관을 드러낸 버드나무와 푸른 하늘"
+          "title": "Nest",
+          "note": "생명의 기원",
+          "alt": "검은 물가 위로 둥근 수관을 드러낸 이팝나무와 푸른 하늘"
         },
         {
           "file": "images/ch2-09.jpg",
