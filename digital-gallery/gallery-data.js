@@ -260,8 +260,8 @@ window.GALLERY_DATA = {
           "height": 1800,
           "orientation": "portrait",
           "bytes": 146165,
-          "title": "세피아의 여백",
-          "note": "화면의 대부분을 비운 자리에서 산은 더 또렷해진다.",
+          "title": "무제2",
+          "note": "정점(頂點)을 맞추며",
           "alt": "화면 오른쪽 아래에 작게 놓인 세피아 톤의 바위산과 넓은 여백"
         },
         {
