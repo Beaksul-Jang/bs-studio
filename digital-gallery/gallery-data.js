@@ -238,9 +238,9 @@ window.GALLERY_DATA = {
     {
       "id": "ch-3",
       "roman": "III",
-      "title": "바위와 능선",
-      "en": "Stone & Horizon",
-      "lead": "돌은 제 무게만큼 오래 침묵하고, 능선은 하늘을 천천히 가른다.",
+      "title": "숭고",
+      "en": "Sublime",
+      "lead": "인간의 보통 이해력으로는 알 수 없는 놀랍고 신기함, 공경하면서 두려워 함, 위대함 따위의 느낌을 주는, 사물의 아름다움에 관한 범주의 하나.",
       "photos": [
         {
           "file": "images/ch3-03.jpg",
