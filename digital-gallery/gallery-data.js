@@ -324,8 +324,8 @@ window.GALLERY_DATA = {
           "height": 1800,
           "orientation": "portrait",
           "bytes": 272038,
-          "title": "마주 보는 봉우리",
-          "note": "산과 그 그림자가 위아래로 마주 보며 한 쌍의 풍경이 된다.",
+          "title": "천지창조",
+          "note": "",
           "alt": "흑백 하늘 아래 위아래로 마주 보는 바위 봉우리"
         },
         {
