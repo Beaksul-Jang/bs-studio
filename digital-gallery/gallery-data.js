@@ -196,8 +196,8 @@ window.GALLERY_DATA = {
           "height": 1201,
           "orientation": "landscape",
           "bytes": 171925,
-          "title": "원 안의 하늘",
-          "note": "어둠이 오려낸 동그란 창에 소나무와 하늘이 걸린다.",
+          "title": "우주",
+          "note": "넓기도, 좁기도한 누군가의 우주",
           "alt": "검은 원형 틈 안으로 소나무 가지와 푸른 하늘이 보인다"
         },
         {
