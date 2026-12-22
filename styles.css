@@ -186,6 +186,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 
 .site-nav { display: flex; align-items: center; gap: 34px; }
+.site-nav > a { white-space: nowrap; flex-shrink: 0; }
 .site-nav > a:not(.nav-cta) {
   position: relative;
   font-size: 0.84rem;
@@ -1765,6 +1766,15 @@ button.event-link {
   .guide-cta-actions .btn { width: auto; }
   .guide-cta-actions .link-underline { margin-top: 0; }
   .contact-actions .contact-links { margin-top: 30px; }   /* 버튼 아래에 붙는 모바일·태블릿 목록 간격 */
+}
+
+@media (min-width: 861px) and (max-width: 950px) {
+  /* 메뉴 6개(디지털 전시관 포함)일 때 데스크톱 헤더가 넘치지 않도록 간격 축소 */
+  .site-nav { gap: 20px; }
+}
+
+@media (min-width: 861px) and (max-width: 900px) {
+  .site-nav { gap: 14px; }
 }
 
 @media (max-width: 860px) {

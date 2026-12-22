@@ -12,6 +12,7 @@
 - [이용 안내 · FAQ](https://beaksul-jang.github.io/bs-studio/guide.html): 촬영 요일, 예약 기한, 출장비, 의상·준비물, 우천, 대관, 환불, 결제 안내
 - [갤러리 가이드](https://beaksul-jang.github.io/bs-studio/gallery-guide.html): 고객용 갤러리 이용 방법(입장 · 사진 선택 · 원본 다운로드 · 인화·액자 주문)
 - [고객 후기](https://beaksul-jang.github.io/bs-studio/reviews.html): 촬영 고객 후기
+- [디지털 전시관](https://beaksul-jang.github.io/bs-studio/digital-gallery/): 백설의 파인아트 디지털 전시관(- Digital gallery -). 6개 챕터·46점 — I 건너온 뒤 · II 스페이스 오딧세이 · III 숭고 · IV 양자역학과 상대성 이론 · V 母 · VI 輪廻
 
 ## 촬영 상품
 
