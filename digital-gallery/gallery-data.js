@@ -551,8 +551,8 @@ window.GALLERY_DATA = {
           "height": 1201,
           "orientation": "landscape",
           "bytes": 452256,
-          "title": "은행잎의 금빛",
-          "note": "바닥 가득 쌓인 은행잎이 한 장의 금빛 모자이크가 된다.",
+          "title": "金碑",
+          "note": "자연에 맞선 그들의 서사시",
           "alt": "바닥 가득 쌓인 노란 은행잎"
         },
         {
