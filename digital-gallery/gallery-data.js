@@ -302,9 +302,9 @@ window.GALLERY_DATA = {
     {
       "id": "ch-4",
       "roman": "IV",
-      "title": "시선과 뒤집힘",
-      "en": "Mirrors & City",
-      "lead": "고개를 돌리고 뒤집어 보면, 도시는 낯선 거울이 된다.",
+      "title": "양자역학과 상대성 이론",
+      "en": "Quantum & Relativity",
+      "lead": "마주할 수 없는 것에 대한 융합",
       "photos": [
         {
           "file": "images/ch4-01.jpg",
