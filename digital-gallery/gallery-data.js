@@ -294,7 +294,7 @@ window.GALLERY_DATA = {
           "orientation": "portrait",
           "bytes": 192945,
           "title": "소슬",
-          "note": "황금빛 억새 언덕 너머로 병풍 같은 봉우리가 걸려 있다.",
+          "note": "",
           "alt": "황금빛 억새 능선 너머 파란 하늘과 뾰족한 봉우리"
         }
       ]
