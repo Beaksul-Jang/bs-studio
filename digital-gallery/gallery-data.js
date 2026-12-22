@@ -377,9 +377,9 @@ window.GALLERY_DATA = {
     {
       "id": "ch-5",
       "roman": "V",
-      "title": "버려진 자주",
-      "en": "Abandoned Magenta",
-      "lead": "버려진 자리에 남은 단 하나의 색은 아직 말을 걸어온다.",
+      "title": "母",
+      "en": "Mother",
+      "lead": "우리는 그들의 희생으로 살아간다",
       "photos": [
         {
           "file": "images/ch5-01.jpg",
@@ -388,8 +388,8 @@ window.GALLERY_DATA = {
           "height": 1201,
           "orientation": "landscape",
           "bytes": 498320,
-          "title": "Stump anatomy",
-          "note": "마름모 벽돌의 벽 앞에 스쿠터 한 대가 기대어 버려져 있다.",
+          "title": "Stump Anatomy",
+          "note": "남겨진 그루터기의 고통을 마주한적이 있는가",
           "alt": "마름모 무늬 옹벽 앞에 기대어 버려진 자주빛 스쿠터"
         },
         {
@@ -399,8 +399,8 @@ window.GALLERY_DATA = {
           "height": 1201,
           "orientation": "landscape",
           "bytes": 280590,
-          "title": "버려진 핸들",
-          "note": "한때 붙잡혔던 핸들과 계기판이 차가운 벽에 기대어 있다.",
+          "title": "Stump Anatomy",
+          "note": "",
           "alt": "벽에 기대어 버려진 스쿠터의 핸들과 계기판"
         },
         {
@@ -410,8 +410,8 @@ window.GALLERY_DATA = {
           "height": 1800,
           "orientation": "portrait",
           "bytes": 160218,
-          "title": "깨진 껍질 속",
-          "note": "부서진 카울 틈으로 녹슨 속살이 드러난다.",
+          "title": "Stump Anatomy",
+          "note": "",
           "alt": "부서진 자주빛 카울 틈으로 드러난 녹슨 내부"
         },
         {
@@ -421,8 +421,8 @@ window.GALLERY_DATA = {
           "height": 1800,
           "orientation": "portrait",
           "bytes": 145677,
-          "title": "부러진 모서리",
-          "note": "끊어진 선과 검은 구멍, 자주빛 페인트의 마지막 가장자리.",
+          "title": "Stump Anatomy",
+          "note": "",
           "alt": "부러진 자주빛 패널의 모서리와 검은 구멍"
         },
         {
@@ -432,8 +432,8 @@ window.GALLERY_DATA = {
           "height": 1201,
           "orientation": "landscape",
           "bytes": 281463,
-          "title": "기다림의 무게",
-          "note": "짐을 세워 두고 누군가를 기다리는 시간을 흑백으로 붙잡았다.",
+          "title": "집으로",
+          "note": "부모의 집으로, 자식의 집으로",
           "alt": "버스 정류장에서 캐리어를 세워 두고 서 있는 사람들의 흑백 사진"
         },
         {
@@ -443,8 +443,8 @@ window.GALLERY_DATA = {
           "height": 1201,
           "orientation": "landscape",
           "bytes": 300688,
-          "title": "버스에 오르는 순간",
-          "note": "계단 위로 스치는 치맛자락과 구두 한 켤레, 도시의 하루가 오르내린다.",
+          "title": "집으로",
+          "note": "",
           "alt": "버스 문 계단 위로 오르는 사람의 치맛자락과 구두, 흑백"
         }
       ]
@@ -463,7 +463,7 @@ window.GALLERY_DATA = {
           "height": 1800,
           "orientation": "portrait",
           "bytes": 497735,
-          "title": "논의 물길",
+          "title": "녹음을 준비하며",
           "note": "발자국이 남긴 인상파 같은 물길이 흑백의 진흙 위에 흐른다.",
           "alt": "진흙 논에 발자국이 남긴 굽이치는 물길, 흑백"
         },
@@ -474,7 +474,7 @@ window.GALLERY_DATA = {
           "height": 1201,
           "orientation": "landscape",
           "bytes": 400866,
-          "title": "나무 사이 볏짚단",
+          "title": "녹음을 준비하며",
           "note": "두 줄기의 검은 나무가 만든 V자 틈에 볏짚단 하나가 놓여 있다.",
           "alt": "두 나무 줄기 사이 V자 틈 너머 들판의 볏짚단, 흑백"
         },
@@ -485,8 +485,8 @@ window.GALLERY_DATA = {
           "height": 1800,
           "orientation": "portrait",
           "bytes": 301910,
-          "title": "양귀비 들판의 외나무",
-          "note": "붉게 번진 들판 한가운데, 나무 하나가 작은 수평선이 되어 선다.",
+          "title": "봄의 삼원색",
+          "note": "R G B",
           "alt": "붉은 양귀비 들판 한가운데 홀로 선 나무"
         },
         {
@@ -496,8 +496,8 @@ window.GALLERY_DATA = {
           "height": 1800,
           "orientation": "portrait",
           "bytes": 465118,
-          "title": "세 줄의 색",
-          "note": "파랑, 초록, 빨강 — 들판이 세 겹의 색면으로 단순해진다.",
+          "title": "봄의 삼원색",
+          "note": "",
           "alt": "양귀비 들판, 초록 들판, 파란 하늘이 세 줄로 나뉜 풍경"
         },
         {
