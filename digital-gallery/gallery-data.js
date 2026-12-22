@@ -13,7 +13,7 @@ window.GALLERY_DATA = {
       "roman": "I",
       "title": "건너온 뒤",
       "en": "After the Crossing",
-      "lead": "물이 빛을 삼키는 자리, 소리 없는 움직임만 남는다.",
+      "lead": "나아가는 한 걸음, 지나온 한 걸음",
       "photos": [
         {
           "file": "images/ch1-01.jpg",
