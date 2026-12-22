@@ -464,7 +464,7 @@ window.GALLERY_DATA = {
           "orientation": "portrait",
           "bytes": 497735,
           "title": "녹음을 준비하며",
-          "note": "발자국이 남긴 인상파 같은 물길이 흑백의 진흙 위에 흐른다.",
+          "note": "",
           "alt": "진흙 논에 발자국이 남긴 굽이치는 물길, 흑백"
         },
         {
@@ -475,7 +475,7 @@ window.GALLERY_DATA = {
           "orientation": "landscape",
           "bytes": 400866,
           "title": "녹음을 준비하며",
-          "note": "두 줄기의 검은 나무가 만든 V자 틈에 볏짚단 하나가 놓여 있다.",
+          "note": "",
           "alt": "두 나무 줄기 사이 V자 틈 너머 들판의 볏짚단, 흑백"
         },
         {
