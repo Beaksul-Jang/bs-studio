@@ -44,8 +44,8 @@ window.GALLERY_DATA = {
           "height": 1800,
           "orientation": "portrait",
           "bytes": 39413,
-          "title": "빛이 모이는 자리",
-          "note": "어두운 물 위에서 빛은 떠다니는 한 점에만 닿는다.",
+          "title": "몽우리",
+          "note": "목이 메이는 몽우리가 마음속을 떠다닌다.\n흘러가게 두는게 맞지만 계속 손에 잡혀 잊을 수가 없다.",
           "alt": "어두운 물 위 빛이 닿은 자리에 떠 있는 낙엽 한 장"
         },
         {
@@ -55,8 +55,8 @@ window.GALLERY_DATA = {
           "height": 1800,
           "orientation": "portrait",
           "bytes": 171204,
-          "title": "연못의 등불",
-          "note": "검은 수면 위 노란 수련 한 송이, 그곳에만 작은 불이 켜져 있다.",
+          "title": "기도",
+          "note": "두려움의 기도, 외로움의 기도, 절실함의 기도, 희망의 기도",
           "alt": "어두운 연못 위에 홀로 피어 있는 노란 수련"
         },
         {
@@ -67,7 +67,7 @@ window.GALLERY_DATA = {
           "orientation": "landscape",
           "bytes": 129443,
           "title": "生",
-          "note": "어두운 수면 위를 나란히 지나가는, 살아 있는 시간.",
+          "note": "생존의 치열함과 아름다움의 경계에서",
           "alt": "칠흑 같은 물속을 헤엄치는 빨간색과 노란색 잉어 두 마리"
         },
         {

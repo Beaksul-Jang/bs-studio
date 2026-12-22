@@ -14,19 +14,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Sans+KR:wght@200;300;400;500;600;700&family=Noto+Serif+KR:wght@200;300;400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261222-bgm1">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <a class="skip-link" href="#hero">전시관으로 건너뛰기</a>
+  <a class="skip-link" href="#gallery">전시관으로 건너뛰기</a>
 
   <header class="topbar" id="topbar">
-    <a class="topbar__brand" href="#hero">- Digital gallery -</a>
-    <nav class="topbar__nav" id="topbar-nav" aria-label="챕터 목차"></nav>
+    <a class="topbar__brand" href="#home">백설 사진공방</a>
+    <nav class="topbar__nav" id="topbar-nav" aria-label="전시관 이동"></nav>
   </header>
 
-  <main id="gallery">
-    <section class="hero" id="hero" aria-labelledby="hero-title">
+  <main id="gallery" tabindex="-1">
+    <section class="view view--home" id="view-home" aria-label="홈">
+    <div class="hero" id="hero" aria-labelledby="hero-title">
       <div class="hero__mosaic" aria-hidden="true">
         <img src="images/thumbs/ch1-01.jpg" alt="" decoding="async">
         <img src="images/thumbs/ch1-02.jpg" alt="" decoding="async">
@@ -83,16 +84,40 @@
         <p class="hero__sub"><span class="hero__dash" aria-hidden="true">-</span> Digital gallery <span class="hero__dash" aria-hidden="true">-</span></p>
       </div>
 
-      <nav class="hero__nav" id="hero-nav" aria-label="챕터 바로가기"></nav>
-
       <div class="hero__cue" aria-hidden="true">
         <span class="hero__cuelabel">scroll</span>
         <span class="hero__cueline"></span>
       </div>
+    </div>
+
+    <section class="index" aria-labelledby="index-heading">
+      <div class="index__inner">
+        <p class="index__eyebrow">Index</p>
+        <h2 class="index__heading" id="index-heading">챕터</h2>
+        <ol class="index__list" id="index-list"></ol>
+        <a class="index__all" href="#all">
+          <span class="index__alllabel">전체 사진</span>
+          <span class="index__allmeta"><span id="index-all-count">47</span> photographs <span class="index__arrow" aria-hidden="true">→</span></span>
+        </a>
+      </div>
+    </section>
     </section>
 
-    <!-- 챕터와 작품 섹션은 app.js가 gallery-data.js를 읽어 생성 -->
-    <div id="exhibition"></div>
+    <!-- 챕터 페이지: app.js가 gallery-data.js를 읽어 해시 라우트(#ch-1 ~ #ch-6)마다 이곳에 다시 그림 -->
+    <section class="view view--chapter" id="view-chapter" aria-label="챕터" hidden></section>
+
+    <!-- 전체 사진(콘택트 시트): app.js가 47장 그리드와 챕터 필터를 구성 -->
+    <section class="view view--all" id="view-all" aria-label="전체 사진" hidden>
+      <div class="all">
+        <div class="all__inner">
+          <p class="all__eyebrow">Contact sheet</p>
+          <h2 class="all__title">전체 사진</h2>
+          <p class="all__meta" id="all-meta">47 photographs · 01 — 47</p>
+          <div class="all__filter" id="all-filter" role="group" aria-label="챕터 필터"></div>
+          <ul class="contact" id="contact-grid"></ul>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -101,9 +126,18 @@
       <a href="https://beaksul-jang.github.io/bs-studio/" target="_blank" rel="noopener">백설 사진공방</a>
     </p>
     <p class="footer__note">모든 사진의 저작권은 백설에게 있습니다.</p>
+    <p class="footer__bgm">BGM · Chopin Nocturne Op. 9 No. 1 (Public Domain / CC0 · Musopen)</p>
     <p class="footer__copy">© 2026 백설 사진공방. All rights reserved.</p>
-    <a class="footer__top" href="#hero">— top —</a>
+    <a class="footer__top" href="#top" id="footer-top">— top —</a>
   </footer>
+
+  <!-- 배경음악: 쇼팽 녹턴 1번(Op. 9 No. 1, 내림나단조) · CC0 1.0 Universal (Musopen) · 선행 무음 구간을 잘라 이어 듣기 좋게 편집 -->
+  <audio id="gallery-bgm" src="assets/chopin-nocturne-op9-no1.mp3" preload="metadata" loop playsinline></audio>
+
+  <button type="button" class="sound" id="sound-toggle" aria-pressed="false" aria-label="배경음악 켜기">
+    <span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="sound__label" id="sound-label">SOUND OFF</span>
+  </button>
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden>
     <figure class="lightbox__stage" id="lb-stage">
@@ -115,6 +149,7 @@
         <p class="lightbox__index" id="lb-index"></p>
         <h2 class="lightbox__title" id="lb-title"></h2>
         <p class="lightbox__note" id="lb-note"></p>
+        <a class="lightbox__jump" id="lb-jump" href="#all" hidden>챕터에서 보기 →</a>
       </div>
       <p class="lightbox__counter" id="lb-counter" aria-hidden="true"></p>
     </div>
@@ -135,6 +170,6 @@
   </noscript>
 
   <script src="gallery-data.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=20261222-bgm1"></script>
 </body>
 </html>
