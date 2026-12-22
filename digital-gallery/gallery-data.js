@@ -110,8 +110,8 @@ window.GALLERY_DATA = {
           "height": 1800,
           "orientation": "portrait",
           "bytes": 424795,
-          "title": "바다를 걷는 사람",
-          "note": "세피아 빛 바다 앞에서 사람은 하나의 수직선이 된다.",
+          "title": "카오스 이론",
+          "note": "무질서 속의 질서. 다 지나고 보면 이유가 있다.",
           "alt": "세피아 톤의 바다 앞, 물가에 홀로 서 있는 사람"
         },
         {
@@ -121,7 +121,7 @@ window.GALLERY_DATA = {
           "height": 1201,
           "orientation": "landscape",
           "bytes": 310805,
-          "title": "물 위로 번지는 빛",
+          "title": "카오스 이론",
           "note": "긴 노출의 물결이 회화처럼 화면 가득 번진다.",
           "alt": "긴 노출로 물결이 흰 빛으로 번진 바다"
         },
@@ -132,7 +132,7 @@ window.GALLERY_DATA = {
           "height": 1201,
           "orientation": "landscape",
           "bytes": 476259,
-          "title": "격자 사이 바다",
+          "title": "카오스 이론",
           "note": "빛과 어둠이 교차하는 틈으로 잠깐, 바다와 하늘이 보인다.",
           "alt": "어두운 격자 구조 사이로 바다와 하늘이 보이는 풍경"
         },
@@ -143,7 +143,7 @@ window.GALLERY_DATA = {
           "height": 1800,
           "orientation": "portrait",
           "bytes": 419188,
-          "title": "바람이 꺾은 가지",
+          "title": "카오스 이론",
           "note": "거센 바람을 한 몸으로 견디고, 혼자 서서 하늘을 가리킨다.",
           "alt": "바위 위에서 바람에 기울어 선 작은 소나무"
         },
