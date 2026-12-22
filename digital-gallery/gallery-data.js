@@ -229,7 +229,7 @@ window.GALLERY_DATA = {
           "height": 1800,
           "orientation": "portrait",
           "bytes": 316107,
-          "title": "숲속의 모자이크",
+          "title": "우주",
           "note": "어두운 숲길 끝, 조각조각 빛나는 기둥이 길의 끝을 표시한다.",
           "alt": "어두운 숲길 계단 끝에 서 있는 모자이크 기둥"
         }
