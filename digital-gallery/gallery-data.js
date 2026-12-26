@@ -45,7 +45,7 @@ window.GALLERY_DATA = {
           "orientation": "portrait",
           "bytes": 39413,
           "title": "몽우리",
-          "note": "목이 메이는 몽우리가 마음속을 떠다닌다.\n흘러가게 두는게 맞지만 계속 손에 잡혀 잊을 수가 없다.",
+          "note": "목이 메이는 몽우리가 마음속을 떠다닌다.\n흘러가게 두는 게 맞지만 계속 손에 잡혀 잊을 수가 없다.",
           "alt": "어두운 물 위 빛이 닿은 자리에 떠 있는 낙엽 한 장"
         },
         {
@@ -186,7 +186,7 @@ window.GALLERY_DATA = {
           "orientation": "portrait",
           "bytes": 224071,
           "title": "관문",
-          "note": "사천왕문을 지나 마주하는 건 광명이 아니라 또다른 관문이다",
+          "note": "사천왕문을 지나 마주하는 건 광명이 아니라 또 다른 관문이다",
           "alt": "어두운 사찰 문틀 너머로 보이는 마당과 처마"
         },
         {
@@ -197,7 +197,7 @@ window.GALLERY_DATA = {
           "orientation": "landscape",
           "bytes": 171925,
           "title": "우주",
-          "note": "넓기도, 좁기도한 누군가의 우주",
+          "note": "넓기도, 좁기도 한 누군가의 우주",
           "alt": "검은 원형 틈 안으로 소나무 가지와 푸른 하늘이 보인다"
         },
         {
@@ -389,7 +389,7 @@ window.GALLERY_DATA = {
           "orientation": "landscape",
           "bytes": 498320,
           "title": "Stump Anatomy",
-          "note": "남겨진 그루터기의 고통을 마주한적이 있는가",
+          "note": "남겨진 그루터기의 고통을 마주한 적이 있는가",
           "alt": "마름모 무늬 옹벽 앞에 기대어 버려진 자주빛 스쿠터"
         },
         {

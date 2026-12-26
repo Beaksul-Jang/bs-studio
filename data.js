@@ -106,7 +106,7 @@ window.SITE_DATA = {
     { src: "images/custom-2.jpg", category: "맞춤 스냅", caption: "", alt: "햇살 내린 오솔길에서 다정하게 선 두 아이" },
     { src: "images/custom-3.jpg", category: "맞춤 스냅", caption: "", alt: "역광 속에서 서로를 꼭 안고 카메라를 바라보는 두 아이" },
     { src: "images/custom-4.jpg", category: "맞춤 스냅", caption: "", alt: "나무가 우거진 오솔길을 아이와 손잡고 걸어가는 엄마의 뒷모습", objectPosition: "45% center" },
-    { src: "images/custom-5.jpg", category: "맞춤 스냅", caption: "", alt: "물가에서 나란히 선 여섯 가족 (얼굴은 흐림 처리)" },
+    { src: "images/custom-5.jpg", category: "맞춤 스냅", caption: "", alt: "물가에서 나란히 선 여섯 식구(얼굴은 흐림 처리)" },
     { src: "images/custom-6.jpg", category: "맞춤 스냅", caption: "", alt: "물가 바위에 나란히 앉아 셀카를 찍는 두 여성" },
     { src: "images/custom-7.jpg", category: "맞춤 스냅", caption: "", alt: "나무 아래 캠핑 의자와 돗자리에 나란히 앉아 꽃을 든 두 여성" },
     { src: "images/custom-8.jpg", category: "맞춤 스냅", caption: "", alt: "빨간 니트 보넷을 쓴 아기 다섯 명이 둥글게 누워 카메라를 바라보는 단체 부감 컷" },
@@ -300,7 +300,7 @@ window.SITE_DATA = {
         { label: "원본", value: "100~150장 전체 제공" },
         { label: "수정본", value: "5장 제공 · SNS 동의 시 +2장 (총 7장) · 추가 구매 가능" },
       ],
-      points: ["증명사진이 아닌 개인 프로필 화보", "90분 안 가벼운 착장 변경 1~2벌", "작가·브랜드·SNS 프로필에", "지인 소개 시 10% 할인 (기존 고객 실명 확인 · 다른 할인·특가 중복 불가)"],
+      points: ["증명사진이 아닌 개인 프로필 화보", "90분 안 가벼운 착장 변경 1~2벌", "작가·브랜드·SNS 프로필에 활용", "지인 소개 시 10% 할인 (기존 고객 실명 확인 · 다른 할인·특가 중복 불가)"],
       bookingUrl: "https://bs-studio.pixpics.io/booking/" + encodeURIComponent("개인프로필"),
     },
     {
